@@ -1,0 +1,3 @@
+# Windows betikleri CRLF, Mac/Linux betikleri LF kalsin
+*.cmd text eol=crlf
+mvnw text eol=lf

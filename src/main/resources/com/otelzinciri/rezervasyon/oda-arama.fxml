@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <fx:include source="../ortak/ust-bar.fxml"/>
+    </top>
+    <center>
+        <VBox styleClass="icerik">
+            <Label styleClass="baslik" text="Oda ara"/>
+            <Label styleClass="soluk" text="Şehir, tarih ve kişi sayısı seçip boş odaları bulun."/>
+            <VBox styleClass="kart">
+                <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Ayşe)."/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

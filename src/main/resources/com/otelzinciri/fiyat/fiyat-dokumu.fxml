@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox styleClass="icerik" prefWidth="480" prefHeight="560" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <Label styleClass="baslik" text="Fiyat dökümü"/>
+    <Label styleClass="soluk" text="Her gecenin fiyatı ve uygulanan kurallar."/>
+    <VBox styleClass="kart">
+        <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Kadir)."/>
+    </VBox>
+</VBox>

@@ -1,0 +1,21 @@
+# Derleme çıktısı
+target/
+
+# mvnw'nin indirdiği Maven
+.mvn/dist/
+
+# Program çalışırken yazılan veri (herkeste ayrı)
+calisma-verisi/
+
+# Editör ayarları
+.vscode/
+.idea/
+*.iml
+nbproject/
+nb-configuration.xml
+nbactions.xml
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini

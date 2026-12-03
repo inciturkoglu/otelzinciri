@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <VBox styleClass="kart,giris-kart" maxWidth="380" maxHeight="-Infinity">
+        <Label styleClass="baslik" text="Kayıt ol"/>
+        <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Kadir)."/>
+    </VBox>
+</StackPane>

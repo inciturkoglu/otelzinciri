@@ -1,0 +1,301 @@
+/* Uygulamanın tek stil dosyası. FXML ve Java'da style="..." / setStyle kullanılmaz; sadece buradaki sınıflar. */
+
+/* ---------- Renkler ---------- */
+.root {
+    -renk-ana: #1F3A5F;
+    -renk-ana-koyu: #162B47;
+    -renk-vurgu: #C9A227;
+    -renk-zemin: #F5F3EE;
+    -renk-yuzey: #FFFFFF;
+    -renk-cizgi: #E2DED6;
+    -renk-yazi: #1F2328;
+    -renk-yazi-soluk: #6B7280;
+    -renk-basari: #2E7D5B;
+    -renk-hata: #B3261E;
+    -renk-uyari: #B7791F;
+
+    -fx-font-size: 13px;
+    -fx-accent: -renk-ana;
+    -fx-focus-color: -renk-ana;
+    -fx-faint-focus-color: transparent;
+}
+
+.label {
+    -fx-text-fill: -renk-yazi;
+}
+
+/* ---------- Sayfa iskeleti ---------- */
+.sayfa {
+    -fx-background-color: -renk-zemin;
+}
+
+.icerik {
+    -fx-padding: 24;
+    -fx-spacing: 16;
+    -fx-background-color: -renk-zemin;
+}
+
+.kart {
+    -fx-background-color: -renk-yuzey;
+    -fx-background-radius: 10;
+    -fx-border-color: -renk-cizgi;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+    -fx-spacing: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 12, 0, 0, 2);
+}
+
+.giris-kart {
+    -fx-padding: 32;
+}
+
+/* ---------- Yazı ---------- */
+.baslik {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.alt-baslik {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.soluk {
+    -fx-font-size: 12px;
+    -fx-text-fill: -renk-yazi-soluk;
+    -fx-wrap-text: true;
+}
+
+.fiyat-buyuk {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -renk-vurgu;
+}
+
+.logo-buyuk {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -renk-ana;
+}
+
+.bos-durum {
+    -fx-text-fill: -renk-yazi-soluk;
+    -fx-padding: 24 0;
+}
+
+.form-etiket {
+    -fx-font-size: 12px;
+    -fx-text-fill: -renk-yazi-soluk;
+}
+
+.hata-yazisi {
+    -fx-font-size: 12px;
+    -fx-text-fill: -renk-hata;
+}
+
+/* ---------- Üst bar ---------- */
+.ust-bar {
+    -fx-background-color: -renk-ana;
+    -fx-padding: 0 24;
+    -fx-pref-height: 56;
+    -fx-min-height: 56;
+    -fx-alignment: center-left;
+    -fx-spacing: 8;
+}
+
+.ust-bar .label {
+    -fx-text-fill: white;
+}
+
+.ust-bar .logo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -renk-vurgu;
+}
+
+.ust-bar .kullanici-adi {
+    -fx-padding: 0 8 0 16;
+    -fx-opacity: 0.85;
+}
+
+.ust-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+
+.ust-link:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-background-radius: 8;
+}
+
+/* ---------- Yönetici yan menüsü ---------- */
+.yan-menu {
+    -fx-background-color: -renk-yuzey;
+    -fx-border-color: transparent -renk-cizgi transparent transparent;
+    -fx-padding: 16 0;
+    -fx-spacing: 2;
+    -fx-pref-width: 220;
+}
+
+.menu-oge {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-alignment: center-left;
+    -fx-padding: 10 24;
+    -fx-text-fill: -renk-yazi;
+    -fx-cursor: hand;
+}
+
+.menu-oge:hover {
+    -fx-background-color: -renk-zemin;
+}
+
+.menu-oge-secili {
+    -fx-background-color: -renk-zemin;
+    -fx-border-color: transparent transparent transparent -renk-vurgu;
+    -fx-border-width: 0 0 0 3;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Butonlar ---------- */
+.button {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-birincil {
+    -fx-background-color: -renk-ana;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.btn-birincil:hover {
+    -fx-background-color: -renk-ana-koyu;
+}
+
+.btn-ikincil {
+    -fx-background-color: -renk-yuzey;
+    -fx-border-color: -renk-ana;
+    -fx-text-fill: -renk-ana;
+}
+
+.btn-ikincil:hover {
+    -fx-background-color: -renk-zemin;
+}
+
+.btn-tehlike {
+    -fx-background-color: -renk-yuzey;
+    -fx-border-color: -renk-hata;
+    -fx-text-fill: -renk-hata;
+}
+
+.btn-tehlike:hover {
+    -fx-background-color: #FBEDEC;
+}
+
+/* ---------- Giriş alanları ---------- */
+.text-field,
+.password-field,
+.combo-box,
+.date-picker,
+.spinner {
+    -fx-background-color: -renk-yuzey;
+    -fx-background-radius: 8;
+    -fx-border-color: -renk-cizgi;
+    -fx-border-radius: 8;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused,
+.date-picker:focused,
+.spinner:focused {
+    -fx-border-color: -renk-ana;
+}
+
+.text-field,
+.password-field {
+    -fx-padding: 8 10;
+}
+
+/* ---------- Tablolar ---------- */
+.table-view {
+    -fx-background-color: -renk-yuzey;
+    -fx-border-color: -renk-cizgi;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -renk-zemin;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -renk-yazi-soluk;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: rgba(31, 58, 95, 0.12);
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: -renk-yazi;
+}
+
+/* ---------- Durum rozetleri ---------- */
+.rozet {
+    -fx-padding: 2 10;
+    -fx-background-radius: 999;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.rozet-basari {
+    -fx-background-color: #E3F1EA;
+    -fx-text-fill: -renk-basari;
+}
+
+.rozet-hata {
+    -fx-background-color: #F6DEDC;
+    -fx-text-fill: -renk-hata;
+}
+
+.rozet-uyari {
+    -fx-background-color: #F6EBD8;
+    -fx-text-fill: -renk-uyari;
+}
+
+/* ---------- Doluluk takvimi ---------- */
+.takvim-hucre {
+    -fx-min-width: 36;
+    -fx-min-height: 28;
+    -fx-alignment: center;
+    -fx-border-color: -renk-yuzey;
+}
+
+.takvim-dolu {
+    -fx-background-color: #F3D4D1;
+}
+
+.takvim-bos {
+    -fx-background-color: #DCEFE5;
+}
+
+.takvim-bugun {
+    -fx-border-color: -renk-vurgu;
+    -fx-border-width: 2;
+}
+
+/* ---------- Uyarı pencereleri (Bildirim) ---------- */
+.bildirim {
+    -fx-background-color: -renk-yuzey;
+}
+
+.bildirim .content.label {
+    -fx-padding: 16;
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox styleClass="yan-menu" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otelzinciri.ortak.YoneticiMenuController">
+    <Button styleClass="menu-oge" text="Panel" maxWidth="Infinity" onAction="#panel"/>
+    <Button styleClass="menu-oge" text="Otel ve oda yönetimi" maxWidth="Infinity" onAction="#odaYonetimi"/>
+    <Button styleClass="menu-oge" text="Doluluk takvimi" maxWidth="Infinity" onAction="#dolulukTakvimi"/>
+    <Button styleClass="menu-oge" text="Fiyat kuralları" maxWidth="Infinity" onAction="#fiyatKurallari"/>
+    <Button styleClass="menu-oge" text="Gelir raporu" maxWidth="Infinity" onAction="#gelirRaporu"/>
+</VBox>

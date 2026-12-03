@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <fx:include source="../ortak/ust-bar.fxml"/>
+    </top>
+    <left>
+        <fx:include source="../ortak/yonetici-menu.fxml"/>
+    </left>
+    <center>
+        <VBox styleClass="icerik">
+            <Label styleClass="baslik" text="Fiyat kuralları"/>
+            <Label styleClass="soluk" text="Sezon, hafta sonu, doluluk ve erken rezervasyon kuralları."/>
+            <VBox styleClass="kart">
+                <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Kadir)."/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
