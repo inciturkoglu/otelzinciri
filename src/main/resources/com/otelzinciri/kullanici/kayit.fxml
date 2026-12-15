@@ -3,9 +3,20 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<StackPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<StackPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.otelzinciri.kullanici.KayitController">
     <VBox styleClass="kart,giris-kart" maxWidth="380" maxHeight="-Infinity">
         <Label styleClass="baslik" text="Kayıt ol"/>
-        <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Kadir)."/>
+        <Label styleClass="soluk" text="Yeni müşteri hesabı oluşturun."/>
+        <Label styleClass="form-etiket" text="Kullanıcı adı"/>
+        <TextField fx:id="kullaniciAdiAlani"/>
+        <Label styleClass="form-etiket" text="Şifre"/>
+        <PasswordField fx:id="sifreAlani"/>
+        <Label styleClass="form-etiket" text="Ad soyad"/>
+        <TextField fx:id="adSoyadAlani"/>
+        <Label styleClass="form-etiket" text="E-posta"/>
+        <TextField fx:id="epostaAlani" onAction="#kayitOl"/>
+        <Button styleClass="btn-birincil" text="Kayıt ol" maxWidth="Infinity" onAction="#kayitOl"/>
+        <Button styleClass="btn-ikincil" text="Zaten hesabım var, giriş yap" maxWidth="Infinity" onAction="#girisEkraninaDon"/>
     </VBox>
 </StackPane>

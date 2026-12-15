@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.fiyat.GelirRaporuController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
@@ -13,10 +15,82 @@
     <center>
         <VBox styleClass="icerik">
             <Label styleClass="baslik" text="Gelir raporu"/>
-            <Label styleClass="soluk" text="Otellere göre gelir."/>
+            <Label styleClass="soluk" text="Otellere ve rezervasyonlara göre gelir özeti."/>
+
             <VBox styleClass="kart">
-                <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Kadir)."/>
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Başlangıç tarihi"/>
+                        <DatePicker fx:id="baslangicTarihiSecici" prefWidth="155"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Bitiş tarihi"/>
+                        <DatePicker fx:id="bitisTarihiSecici" prefWidth="155"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button styleClass="btn-birincil" text="Filtrele" onAction="#filtrele"/>
+                    <Button styleClass="btn-ikincil" text="Tümünü göster" onAction="#tumunuGoster"/>
+                </HBox>
             </VBox>
+
+            <HBox spacing="16">
+                <VBox styleClass="kart" HBox.hgrow="ALWAYS">
+                    <Label styleClass="form-etiket" text="Toplam gelir"/>
+                    <Label fx:id="toplamGelirEtiketi" styleClass="fiyat-buyuk" text="0,00 ₺"/>
+                    <Label fx:id="gelirNotEtiketi" styleClass="soluk" text="İptal edilen rezervasyonlar hariç"/>
+                </VBox>
+                <VBox styleClass="kart" HBox.hgrow="ALWAYS">
+                    <Label styleClass="form-etiket" text="Geçerli rezervasyon"/>
+                    <Label fx:id="rezervasyonSayisiEtiketi" styleClass="alt-baslik" text="0"/>
+                    <Label fx:id="iptalSayisiEtiketi" styleClass="soluk" text="İptal (hariç): 0"/>
+                </VBox>
+                <VBox styleClass="kart" HBox.hgrow="ALWAYS">
+                    <Label styleClass="form-etiket" text="En yüksek gelirli otel"/>
+                    <Label fx:id="enYuksekOtelEtiketi" styleClass="alt-baslik" text="-"/>
+                    <Label fx:id="ortalamaGelirEtiketi" styleClass="soluk" text="Ortalama: 0,00 ₺"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="16" VBox.vgrow="ALWAYS">
+                <VBox styleClass="kart" prefWidth="340" minWidth="300">
+                    <Label styleClass="alt-baslik" text="Otel bazında gelir grafiği"/>
+                    <BarChart fx:id="gelirGrafigi" VBox.vgrow="ALWAYS">
+                        <xAxis>
+                            <CategoryAxis fx:id="otelEkseni" label="Otel"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="gelirEkseni" label="Gelir (₺)"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox styleClass="kart" HBox.hgrow="ALWAYS">
+                    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                        <Tab text="Otel bazında gelir">
+                            <TableView fx:id="otelTablosu">
+                                <columns>
+                                    <TableColumn fx:id="otelAdSutunu" text="Otel" prefWidth="150"/>
+                                    <TableColumn fx:id="otelSehirSutunu" text="Şehir" prefWidth="95"/>
+                                    <TableColumn fx:id="otelAdetSutunu" text="Rezervasyon" prefWidth="90"/>
+                                    <TableColumn fx:id="otelGelirSutunu" text="Toplam gelir" prefWidth="120"/>
+                                </columns>
+                            </TableView>
+                        </Tab>
+                        <Tab text="Rezervasyon bazında gelir">
+                            <TableView fx:id="rezervasyonTablosu">
+                                <columns>
+                                    <TableColumn fx:id="rezNoSutunu" text="No" prefWidth="55"/>
+                                    <TableColumn fx:id="rezOtelSutunu" text="Otel" prefWidth="115"/>
+                                    <TableColumn fx:id="rezMusteriSutunu" text="Müşteri" prefWidth="110"/>
+                                    <TableColumn fx:id="rezTarihSutunu" text="Giriş - Çıkış" prefWidth="135"/>
+                                    <TableColumn fx:id="rezDurumSutunu" text="Durum" prefWidth="85"/>
+                                    <TableColumn fx:id="rezTutarSutunu" text="Tutar" prefWidth="95"/>
+                                </columns>
+                            </TableView>
+                        </Tab>
+                    </TabPane>
+                </VBox>
+            </HBox>
         </VBox>
     </center>
 </BorderPane>

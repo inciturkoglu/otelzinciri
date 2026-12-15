@@ -2,9 +2,10 @@ package com.otelzinciri.fiyat;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-// BAŞLANGIÇ: Fiyat dökümündeki bir satır (bir gece). Kadir geliştirecek.
+/** Fiyat dökümündeki tek bir geceye ait tarih, hesaplanan tutar ve uygulanan kuralları tutar. */
 public class GeceFiyati {
 
     private final LocalDate tarih;
@@ -14,7 +15,9 @@ public class GeceFiyati {
     public GeceFiyati(LocalDate tarih, double tutar, List<String> uygulananKurallar) {
         this.tarih = tarih;
         this.tutar = tutar;
-        this.uygulananKurallar = new ArrayList<>(uygulananKurallar);
+        this.uygulananKurallar = uygulananKurallar == null
+                ? List.of()
+                : Collections.unmodifiableList(new ArrayList<>(uygulananKurallar));
     }
 
     public LocalDate getTarih() {
@@ -27,5 +30,10 @@ public class GeceFiyati {
 
     public List<String> getUygulananKurallar() {
         return uygulananKurallar;
+    }
+
+    /** Uygulanan kuralları tablo gösterimi için tek metin olarak döndürür. */
+    public String getKurallarMetni() {
+        return uygulananKurallar.isEmpty() ? "Standart tarife" : String.join(", ", uygulananKurallar);
     }
 }
