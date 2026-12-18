@@ -3,9 +3,11 @@ package com.otelzinciri.rezervasyon;
 import com.otelzinciri.kullanici.Musteri;
 import com.otelzinciri.ortak.OtelSistemiException;
 import com.otelzinciri.ortak.RezervasyonDefteri;
+import com.otelzinciri.ortak.Servisler;
 import com.otelzinciri.otel.Oda;
 import com.otelzinciri.otel.Otel;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,42 +16,129 @@ public class RezervasyonServisi implements RezervasyonDefteri {
     private final List<Rezervasyon> rezervasyonlar = new ArrayList<>();
     @Override
     public boolean odaMusaitMi(Oda oda, LocalDate giris, LocalDate cikis) {
+         for (Rezervasyon r : rezervasyonlar) {
+                    if (r.getOda().getOtelNo() == oda.getOtelNo() && r.getOda().getOdaNo() == oda.getOdaNo() && r.getDurum() == RezervasyonDurumu.AKTIF && 
+                        giris.isBefore(r.getCikis()) && cikis.isAfter(r.getGiris())) {
+                            return false;
+                        }
+                    }
         return true;
     }
 
     @Override
     public List<Oda> musaitOdalariBul(String sehir, LocalDate giris, LocalDate cikis, int kisi) {
-        return new ArrayList<>();
+        List<Oda> musaitOdalar = new ArrayList<>();
+        List<Otel> oteller = Servisler.otel().sehreGoreOteller(sehir);
+        for (Otel otel : oteller) {
+            for (Oda oda : otel.getOdalar()) {
+                if (oda.getKapasite() >= kisi && odaMusaitMi(oda, giris, cikis)) {
+                    musaitOdalar.add(oda);
+                }
+            }
+        }
+        return musaitOdalar;
     }
 
     @Override
     public double dolulukOrani(Otel otel, LocalDate gece) {
-        return 0.5;
+        int toplamOda = otel.getOdalar().size();
+        if (toplamOda == 0) {
+            return 0.0;
+        }
+        int doluSayisi = 0;
+        for (Rezervasyon r : rezervasyonlar) {
+            if (r.getOda().getOtelNo() == otel.getNo()
+                    && r.getDurum() == RezervasyonDurumu.AKTIF
+                    && !gece.isBefore(r.getGiris())
+                    && gece.isBefore(r.getCikis())) {
+                doluSayisi++;
+            }
+        }
+        return (double) doluSayisi / toplamOda;
     }
 
     @Override
     public Rezervasyon rezervasyonYap(Musteri musteri, Oda oda, LocalDate giris, LocalDate cikis, int kisi)
             throws OtelSistemiException {
-                tarihleriKontrolEt(giris, cikis);
-                return null;
+        tarihleriKontrolEt(giris, cikis);
+
+        if (kisi <= 0 || kisi > oda.getKapasite()) {
+            throw new OtelSistemiException("Kişi sayısı bu odanın kapasitesine uygun değil. En fazla "
+            + oda.getKapasite() + " kişi seçebilirsiniz.");
+        }   
+
+        if (!odaMusaitMi(oda, giris, cikis)) {
+            throw new OdaMusaitDegilException("Seçtiğiniz oda bu tarihlerde dolu. Başka bir oda veya tarih seçin.");
+        }
+
+        double toplamFiyat = Servisler.fiyat().toplamFiyat(oda, giris, cikis);
+
+        int enBuyukNo = 0;
+        for (Rezervasyon r : rezervasyonlar) {
+            if (r.getNo() > enBuyukNo) {
+                enBuyukNo = r.getNo();
+            }
+        }
+        int yeniNo = enBuyukNo + 1;
+
+        Rezervasyon yeni = new Rezervasyon(yeniNo, musteri, oda, giris, cikis, kisi, toplamFiyat);
+        rezervasyonlar.add(yeni);
+        return yeni;
     }
+
 
     @Override
     public void iptalEt(int rezervasyonNo) throws OtelSistemiException {
-        throw new OtelSistemiException("İptal özelliği henüz hazır değil.");
+        Rezervasyon bulunan = null;
+        for (Rezervasyon r : rezervasyonlar) {
+            if (r.getNo() == rezervasyonNo) {
+                bulunan = r;
+                break;
+            }
+        }
+
+        if (bulunan == null) {
+            throw new IptalEdilemezException("Rezervasyon bulunamadı. Listeyi yenileyip tekrar deneyin.");
+        }
+
+        if (bulunan.getDurum() != RezervasyonDurumu.AKTIF) {
+            throw new IptalEdilemezException("Sadece aktif rezervasyonlar iptal edilebilir.");
+        }
+
+        long kalanGun = ChronoUnit.DAYS.between(LocalDate.now(), bulunan.getGiris());
+        if (kalanGun < 1) {
+            throw new IptalEdilemezException("Girişe 1 günden az kaldığı için bu rezervasyon iptal edilemez.");
+        }
+
+        bulunan.iptalEt();
     }
 
     @Override
     public List<Rezervasyon> musterininRezervasyonlari(Musteri musteri) {
-        return new ArrayList<>();
+        List<Rezervasyon> sonuc = new ArrayList<>();
+        for (Rezervasyon r : rezervasyonlar) {
+            if (r.getMusteri().getKullaniciAdi().equals(musteri.getKullaniciAdi())) {
+                sonuc.add(r);
+            }
+        }
+        sonuc.sort((a, b) -> b.getGiris().compareTo(a.getGiris()));
+        return sonuc;
     }
 
     @Override
     public List<Rezervasyon> oteldekiRezervasyonlar(Otel otel) {
-        return new ArrayList<>();
-    }
-
+        List<Rezervasyon> sonuc = new ArrayList<>();
+        for (Rezervasyon r : rezervasyonlar) {
+            if (r.getOda().getOtelNo() == otel.getNo()) {
+                sonuc.add(r);
+                }
+            }
+            return sonuc;
+        }
     private void tarihleriKontrolEt(LocalDate giris, LocalDate cikis) throws GecersizTarihException {
+        if (giris == null || cikis == null) {
+            throw new GecersizTarihException("Giriş ve çıkış tarihlerini seçmelisiniz. Lütfen tarihleri kontrol edin.");
+        }
         if (!cikis.isAfter(giris)) {
             throw new GecersizTarihException("Giriş tarihi, çıkış tarihinden sonra veya aynı gün olamaz. Lütfen tarihleri kontrol edin.");
         }
