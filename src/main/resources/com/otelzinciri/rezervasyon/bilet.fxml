@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Rezervasyon bileti (Ayşe). Hangi rezervasyon: Secim.sonRezervasyon -->
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <fx:include source="../ortak/ust-bar.fxml"/>
+    </top>
+    <center>
+        <VBox styleClass="icerik">
+            <Label styleClass="baslik" text="Rezervasyonunuz hazır"/>
+            <Label styleClass="soluk" text="Biletinizi kaydedebilir ya da yazdırabilirsiniz."/>
+            <VBox styleClass="kart">
+                <Label styleClass="bos-durum" text="Bilet burada olacak (Ayşe)."/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

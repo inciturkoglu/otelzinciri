@@ -23,6 +23,10 @@ public class EkranYoneticisi {
     public static final String DOLULUK_TAKVIMI = "otel/doluluk-takvimi.fxml";
     public static final String FIYAT_KURALLARI = "fiyat/fiyat-kurallari.fxml";
     public static final String GELIR_RAPORU = "fiyat/gelir-raporu.fxml";
+    public static final String KESFET = "otel/kesfet.fxml";
+    public static final String OTEL_DETAY = "otel/otel-detay.fxml";
+    public static final String BILET = "rezervasyon/bilet.fxml";
+    public static final String YORUM_YAZ = "kullanici/yorum-yaz.fxml";
 
     private static final String BASLIK = "Otel Zinciri";
     private static final double GENISLIK = 1100;
@@ -71,6 +75,20 @@ public class EkranYoneticisi {
         stilEkle(kucukSahne);
         pencere.setScene(kucukSahne);
         pencere.showAndWait();
+    }
+
+    /**
+     * Giriş isteyen bir işlemden önce çağrılır. Kullanıcı giriş yapmamışsa dönülecek ekranı
+     * Secim.girisSonrasiEkran'a yazar, giriş ekranını açar ve true döner; giriş yapılmışsa false döner.
+     * Kullanım: if (EkranYoneticisi.girisGerekiyorMu(EkranYoneticisi.REZERVASYON_ONAY)) { return; }
+     */
+    public static boolean girisGerekiyorMu(String donulecekEkran) {
+        if (Servisler.oturum().aktifKullanici() != null) {
+            return false;
+        }
+        Secim.girisSonrasiEkran = donulecekEkran;
+        ac(GIRIS);
+        return true;
     }
 
     public static Stage anaPencere() {

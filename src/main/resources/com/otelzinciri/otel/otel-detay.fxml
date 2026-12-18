@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Otel detay sayfası (İnci). Hangi otel gösterilecek: Secim.seciliOtel -->
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <fx:include source="../ortak/ust-bar.fxml"/>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="sayfa">
+            <VBox styleClass="icerik">
+                <Label styleClass="baslik" text="Otel"/>
+                <Label styleClass="soluk" text="Otel bilgileri, konum ve olanaklar."/>
+                <VBox styleClass="kart">
+                    <Label styleClass="bos-durum" text="Otel bilgileri burada olacak (İnci)."/>
+                </VBox>
+                <!-- Yorumlar ve puan dağılımı Kadir'in bileşeni; bu satıra dokunmadan kendi dosyasında geliştirir. -->
+                <fx:include source="../kullanici/otel-yorumlari.fxml"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
