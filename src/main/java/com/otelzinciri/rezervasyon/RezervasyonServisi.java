@@ -14,8 +14,10 @@ import java.util.List;
 // GEÇİCİ: Diğerleri hemen çalışabilsin diye sahte cevaplar veriyor. Ayşe gerçek halini yazacak.
 public class RezervasyonServisi implements RezervasyonDefteri {
     private final List<Rezervasyon> rezervasyonlar = new ArrayList<>();
+    private boolean yuklendiMi = false;
     @Override
     public boolean odaMusaitMi(Oda oda, LocalDate giris, LocalDate cikis) {
+        yukleGerekirse();
          for (Rezervasyon r : rezervasyonlar) {
                     if (r.getOda().getOtelNo() == oda.getOtelNo() && r.getOda().getOdaNo() == oda.getOdaNo() && r.getDurum() == RezervasyonDurumu.AKTIF && 
                         giris.isBefore(r.getCikis()) && cikis.isAfter(r.getGiris())) {
@@ -27,6 +29,7 @@ public class RezervasyonServisi implements RezervasyonDefteri {
 
     @Override
     public List<Oda> musaitOdalariBul(String sehir, LocalDate giris, LocalDate cikis, int kisi) {
+        yukleGerekirse();
         List<Oda> musaitOdalar = new ArrayList<>();
         List<Otel> oteller = Servisler.otel().sehreGoreOteller(sehir);
         for (Otel otel : oteller) {
@@ -41,6 +44,7 @@ public class RezervasyonServisi implements RezervasyonDefteri {
 
     @Override
     public double dolulukOrani(Otel otel, LocalDate gece) {
+        yukleGerekirse();
         int toplamOda = otel.getOdalar().size();
         if (toplamOda == 0) {
             return 0.0;
@@ -58,8 +62,8 @@ public class RezervasyonServisi implements RezervasyonDefteri {
     }
 
     @Override
-    public Rezervasyon rezervasyonYap(Musteri musteri, Oda oda, LocalDate giris, LocalDate cikis, int kisi)
-            throws OtelSistemiException {
+    public Rezervasyon rezervasyonYap(Musteri musteri, Oda oda, LocalDate giris, LocalDate cikis, int kisi) throws OtelSistemiException {
+        yukleGerekirse();
         tarihleriKontrolEt(giris, cikis);
 
         if (kisi <= 0 || kisi > oda.getKapasite()) {
@@ -83,12 +87,14 @@ public class RezervasyonServisi implements RezervasyonDefteri {
 
         Rezervasyon yeni = new Rezervasyon(yeniNo, musteri, oda, giris, cikis, kisi, toplamFiyat);
         rezervasyonlar.add(yeni);
+        RezervasyonDosyasi.kaydet(rezervasyonlar);
         return yeni;
     }
 
 
     @Override
     public void iptalEt(int rezervasyonNo) throws OtelSistemiException {
+        yukleGerekirse();
         Rezervasyon bulunan = null;
         for (Rezervasyon r : rezervasyonlar) {
             if (r.getNo() == rezervasyonNo) {
@@ -111,10 +117,12 @@ public class RezervasyonServisi implements RezervasyonDefteri {
         }
 
         bulunan.iptalEt();
+        RezervasyonDosyasi.kaydet(rezervasyonlar);
     }
 
     @Override
     public List<Rezervasyon> musterininRezervasyonlari(Musteri musteri) {
+        yukleGerekirse();
         List<Rezervasyon> sonuc = new ArrayList<>();
         for (Rezervasyon r : rezervasyonlar) {
             if (r.getMusteri().getKullaniciAdi().equals(musteri.getKullaniciAdi())) {
@@ -127,6 +135,7 @@ public class RezervasyonServisi implements RezervasyonDefteri {
 
     @Override
     public List<Rezervasyon> oteldekiRezervasyonlar(Otel otel) {
+        yukleGerekirse();
         List<Rezervasyon> sonuc = new ArrayList<>();
         for (Rezervasyon r : rezervasyonlar) {
             if (r.getOda().getOtelNo() == otel.getNo()) {
@@ -144,6 +153,26 @@ public class RezervasyonServisi implements RezervasyonDefteri {
         }
         if (giris.isBefore(LocalDate.now())) {
             throw new GecersizTarihException("Giriş tarihi bugünden önce olamaz. Lütfen tarihleri kontrol edin.");
+        }
+    }
+
+    private void yukleGerekirse() {
+        if (yuklendiMi) {
+            return;
+        }
+        yuklendiMi = true;
+        rezervasyonlar.addAll(RezervasyonDosyasi.yukle());
+
+        boolean degisti = false;
+        LocalDate bugun = LocalDate.now();
+        for (Rezervasyon r : rezervasyonlar) {
+            if (r.getDurum() == RezervasyonDurumu.AKTIF && r.getCikis().isBefore(bugun)) {
+                r.tamamla();
+                degisti = true;
+            }
+        }
+        if (degisti) {
+            RezervasyonDosyasi.kaydet(rezervasyonlar);
         }
     }
 }
