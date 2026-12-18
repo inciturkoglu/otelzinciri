@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Ana ekrandaki yorum vitrini bileşeni (Kadir). İnci'nin kesfet.fxml dosyasına fx:include ile eklenir. -->
+<VBox styleClass="kart" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <Label styleClass="alt-baslik" text="Misafirlerimiz ne diyor?"/>
+    <Label styleClass="bos-durum" text="Yorum vitrini hazırlanıyor (Kadir)."/>
+</VBox>

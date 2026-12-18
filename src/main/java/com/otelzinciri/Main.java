@@ -13,7 +13,7 @@ public class Main extends Application {
         VeriKlasoru.hazirla();
         Servisler.kur();
         EkranYoneticisi.baslat(stage);
-        EkranYoneticisi.ac(EkranYoneticisi.GIRIS);
+        EkranYoneticisi.ac(EkranYoneticisi.KESFET);
     }
 
     public static void main(String[] args) {

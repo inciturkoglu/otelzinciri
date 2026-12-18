@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Yorum yazma penceresi (Kadir). Ayşe'nin Rezervasyonlarım ekranından pencereAc ile açılır; rezervasyon: Secim.sonRezervasyon -->
+<VBox styleClass="icerik" prefWidth="480" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <Label styleClass="baslik" text="Konaklamanızı değerlendirin"/>
+    <VBox styleClass="kart">
+        <Label styleClass="bos-durum" text="Bu pencere hazırlanıyor (Kadir)."/>
+    </VBox>
+</VBox>
