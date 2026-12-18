@@ -3,7 +3,6 @@ package com.otelzinciri.kullanici;
 import com.otelzinciri.ortak.Bildirim;
 import com.otelzinciri.ortak.EkranYoneticisi;
 import com.otelzinciri.ortak.OtelSistemiException;
-import com.otelzinciri.ortak.Secim;
 import com.otelzinciri.ortak.Servisler;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
@@ -23,22 +22,10 @@ public class GirisController {
             Kullanici kullanici = Servisler.oturum().girisYap(
                     kullaniciAdiAlani.getText(),
                     sifreAlani.getText());
-            String donulecekEkran = Secim.girisSonrasiEkran;
-            Secim.girisSonrasiEkran = null;
-            if (donulecekEkran != null && kullanici instanceof Musteri) {
-                EkranYoneticisi.ac(donulecekEkran);
-            } else {
-                EkranYoneticisi.ac(kullanici.anaEkran());
-            }
+            EkranYoneticisi.ac(kullanici.anaEkran());
         } catch (OtelSistemiException e) {
             Bildirim.hata(e.getMessage());
         }
-    }
-
-    @FXML
-    private void anaSayfayaDon() {
-        Secim.girisSonrasiEkran = null;
-        EkranYoneticisi.ac(EkranYoneticisi.KESFET);
     }
 
     @FXML
