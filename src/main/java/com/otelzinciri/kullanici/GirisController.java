@@ -8,7 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
-// BAŞLANGIÇ: Test girişi için en basit hali. Kayıt bağlantısı ve gerisini Kadir yazacak.
+/** Kullanıcı giriş ekranını ve kayıt ekranına geçişi yönetir. */
 public class GirisController {
 
     @FXML
@@ -19,10 +19,17 @@ public class GirisController {
     @FXML
     private void girisYap() {
         try {
-            Kullanici kullanici = Servisler.oturum().girisYap(kullaniciAdiAlani.getText(), sifreAlani.getText());
+            Kullanici kullanici = Servisler.oturum().girisYap(
+                    kullaniciAdiAlani.getText(),
+                    sifreAlani.getText());
             EkranYoneticisi.ac(kullanici.anaEkran());
         } catch (OtelSistemiException e) {
             Bildirim.hata(e.getMessage());
         }
+    }
+
+    @FXML
+    private void kayitEkraniniAc() {
+        EkranYoneticisi.ac(EkranYoneticisi.KAYIT);
     }
 }

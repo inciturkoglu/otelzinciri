@@ -3,7 +3,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.fiyat.FiyatKurallariController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
@@ -14,9 +15,76 @@
         <VBox styleClass="icerik">
             <Label styleClass="baslik" text="Fiyat kuralları"/>
             <Label styleClass="soluk" text="Sezon, hafta sonu, doluluk ve erken rezervasyon kuralları."/>
+
             <VBox styleClass="kart">
-                <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Kadir)."/>
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox HBox.hgrow="ALWAYS" spacing="4">
+                        <Label fx:id="sezonAdEtiketi" styleClass="alt-baslik" text="Sezon kuralı"/>
+                        <Label styleClass="soluk" text="Yaz (Haziran–Ağustos) ve kış (Aralık–Şubat) ayları için fiyat değişim yüzdeleri."/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Yaz (%)"/>
+                        <TextField fx:id="sezonYazAlani" prefWidth="90"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Kış (%)"/>
+                        <TextField fx:id="sezonKisAlani" prefWidth="90"/>
+                    </VBox>
+                    <CheckBox fx:id="sezonAktifKutusu" text="Aktif"/>
+                </HBox>
             </VBox>
+
+            <VBox styleClass="kart">
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox HBox.hgrow="ALWAYS" spacing="4">
+                        <Label fx:id="haftaSonuAdEtiketi" styleClass="alt-baslik" text="Hafta sonu kuralı"/>
+                        <Label styleClass="soluk" text="Cuma ve Cumartesi geceleri için uygulanacak fiyat değişim yüzdesi."/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Hafta sonu (%)"/>
+                        <TextField fx:id="haftaSonuAlani" prefWidth="90"/>
+                    </VBox>
+                    <CheckBox fx:id="haftaSonuAktifKutusu" text="Aktif"/>
+                </HBox>
+            </VBox>
+
+            <VBox styleClass="kart">
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox HBox.hgrow="ALWAYS" spacing="4">
+                        <Label fx:id="dolulukAdEtiketi" styleClass="alt-baslik" text="Doluluk kuralı"/>
+                        <Label styleClass="soluk" text="Doluluk oranı %80 üzerindeyken veya %30 altındayken uygulanacak yüzdeler."/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Yüksek (%80 üstü)"/>
+                        <TextField fx:id="dolulukYuksekAlani" prefWidth="90"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Düşük (%30 altı)"/>
+                        <TextField fx:id="dolulukDusukAlani" prefWidth="90"/>
+                    </VBox>
+                    <CheckBox fx:id="dolulukAktifKutusu" text="Aktif"/>
+                </HBox>
+            </VBox>
+
+            <VBox styleClass="kart">
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox HBox.hgrow="ALWAYS" spacing="4">
+                        <Label fx:id="erkenRezervasyonAdEtiketi" styleClass="alt-baslik" text="Erken rezervasyon kuralı"/>
+                        <Label styleClass="soluk" text="Giriş tarihinden en az 60 gün önce yapılan rezervasyonlar için değişim yüzdesi."/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="60+ gün (%)"/>
+                        <TextField fx:id="erkenRezervasyonAlani" prefWidth="90"/>
+                    </VBox>
+                    <CheckBox fx:id="erkenRezervasyonAktifKutusu" text="Aktif"/>
+                </HBox>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <Label styleClass="soluk" HBox.hgrow="ALWAYS"
+                       text="Artış için pozitif (ör. 20), indirim için negatif (ör. -15) yüzde değeri girin."/>
+                <Button fx:id="kaydetButonu" styleClass="btn-birincil" text="Kaydet" onAction="#kaydet"/>
+            </HBox>
         </VBox>
     </center>
 </BorderPane>

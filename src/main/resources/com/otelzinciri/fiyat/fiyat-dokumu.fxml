@@ -3,10 +3,34 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox styleClass="icerik" prefWidth="480" prefHeight="560" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<VBox fx:id="kokKutu" styleClass="icerik" prefWidth="520" prefHeight="580" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml" fx:controller="com.otelzinciri.fiyat.FiyatDokumuController">
     <Label styleClass="baslik" text="Fiyat dökümü"/>
     <Label styleClass="soluk" text="Her gecenin fiyatı ve uygulanan kurallar."/>
+
     <VBox styleClass="kart">
-        <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Kadir)."/>
+        <Label fx:id="odaBilgiEtiketi" styleClass="alt-baslik"/>
+        <Label fx:id="tabanFiyatEtiketi" styleClass="soluk"/>
+        <Label fx:id="tarihAraligiEtiketi" styleClass="soluk"/>
+    </VBox>
+
+    <VBox styleClass="kart" VBox.vgrow="ALWAYS">
+        <TableView fx:id="dokumTablosu" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="tarihSutunu" text="Tarih" prefWidth="105"/>
+                <TableColumn fx:id="tutarSutunu" text="Gece fiyatı" prefWidth="115"/>
+                <TableColumn fx:id="kurallarSutunu" text="Uygulanan kurallar" prefWidth="240"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <VBox styleClass="kart">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                <Label styleClass="form-etiket" text="Toplam fiyat"/>
+                <Label fx:id="toplamFiyatEtiketi" styleClass="fiyat-buyuk" text="0,00 ₺"/>
+            </VBox>
+            <Button styleClass="btn-ikincil" text="Geri dön" onAction="#geriDon"/>
+        </HBox>
     </VBox>
 </VBox>

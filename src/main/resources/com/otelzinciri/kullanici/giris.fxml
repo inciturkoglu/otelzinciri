@@ -13,6 +13,6 @@
         <Label styleClass="form-etiket" text="Şifre"/>
         <PasswordField fx:id="sifreAlani" onAction="#girisYap"/>
         <Button styleClass="btn-birincil" text="Giriş yap" maxWidth="Infinity" onAction="#girisYap"/>
-        <Label styleClass="soluk" text="Test: &quot;admin&quot; yazarsanız yönetici, başka bir ad yazarsanız müşteri olarak girersiniz."/>
+        <Button styleClass="btn-ikincil" text="Hesabınız yok mu? Kayıt ol" maxWidth="Infinity" onAction="#kayitEkraniniAc"/>
     </VBox>
 </StackPane>

@@ -18,6 +18,11 @@ public abstract class Kullanici {
     /** Giriş yapınca açılacak ekranın yolu (EkranYoneticisi sabitlerinden biri). */
     public abstract String anaEkran();
 
+    /** Girilen şifrenin kullanıcının kayıtlı şifresiyle eşleşip eşleşmediğini kontrol eder. */
+    public boolean sifreDogruMu(String girilenSifre) {
+        return sifre != null && sifre.equals(girilenSifre);
+    }
+
     public String getKullaniciAdi() {
         return kullaniciAdi;
     }
