@@ -130,18 +130,6 @@
     -fx-background-radius: 8;
 }
 
-/* ---------- Metin bağlantısı (ör. "Ana sayfaya dön") ---------- */
-.metin-baglanti {
-    -fx-background-color: transparent;
-    -fx-text-fill: -renk-ana;
-    -fx-padding: 4 0;
-    -fx-cursor: hand;
-}
-
-.metin-baglanti:hover {
-    -fx-underline: true;
-}
-
 /* ---------- Yönetici yan menüsü ---------- */
 .yan-menu {
     -fx-background-color: -renk-yuzey;

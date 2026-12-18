@@ -14,6 +14,5 @@
         <PasswordField fx:id="sifreAlani" onAction="#girisYap"/>
         <Button styleClass="btn-birincil" text="Giriş yap" maxWidth="Infinity" onAction="#girisYap"/>
         <Button styleClass="btn-ikincil" text="Hesabınız yok mu? Kayıt ol" maxWidth="Infinity" onAction="#kayitEkraniniAc"/>
-        <Button styleClass="metin-baglanti" text="Ana sayfaya dön" onAction="#anaSayfayaDon"/>
     </VBox>
 </StackPane>

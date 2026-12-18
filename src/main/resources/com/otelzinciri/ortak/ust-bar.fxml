@@ -11,7 +11,5 @@
     <Button fx:id="odaAraButonu" styleClass="ust-link" text="Oda ara" onAction="#odaAra"/>
     <Button fx:id="rezervasyonlarimButonu" styleClass="ust-link" text="Rezervasyonlarım" onAction="#rezervasyonlarim"/>
     <Label fx:id="kullaniciEtiketi" styleClass="kullanici-adi"/>
-    <Button fx:id="girisButonu" styleClass="ust-link" text="Giriş yap" onAction="#girisYap"/>
-    <Button fx:id="kayitButonu" styleClass="ust-link" text="Kayıt ol" onAction="#kayitOl"/>
-    <Button fx:id="cikisButonu" styleClass="ust-link" text="Çıkış" onAction="#cikis"/>
+    <Button styleClass="ust-link" text="Çıkış" onAction="#cikis"/>
 </HBox>
