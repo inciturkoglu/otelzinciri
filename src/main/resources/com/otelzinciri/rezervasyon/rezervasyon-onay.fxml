@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.otelzinciri.rezervasyon.RezervasyonOnayController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
@@ -11,8 +11,17 @@
         <VBox styleClass="icerik">
             <Label styleClass="baslik" text="Rezervasyon onayı"/>
             <Label styleClass="soluk" text="Bilgileri kontrol edip rezervasyonu onaylayın."/>
-            <VBox styleClass="kart">
-                <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Ayşe)."/>
+            <VBox styleClass="kart" spacing="8">
+                <Label fx:id="otelEtiketi" styleClass="alt-baslik"/>
+                <Label fx:id="odaEtiketi" styleClass="soluk"/>
+                <Label fx:id="tarihEtiketi"/>
+                <Label fx:id="kisiEtiketi"/>
+                <Label fx:id="fiyatEtiketi" styleClass="fiyat-buyuk"/>
+                <HBox spacing="12">
+                    <Button text="Geri" styleClass="btn-ikincil" onAction="#geri"/>
+                    <Button text="Fiyat dökümü" styleClass="btn-ikincil" onAction="#fiyatDokumu"/>
+                    <Button text="Rezervasyonu onayla" styleClass="btn-birincil" onAction="#onayla"/>
+                </HBox>
             </VBox>
         </VBox>
     </center>
