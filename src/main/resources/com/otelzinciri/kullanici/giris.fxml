@@ -1,19 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 
-<StackPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+<!-- Giriş ekranı: açık pasaport. Görünüm İnci'nin (tasarım), kontrolcü Kadir'in. fx:id ve onAction adları değiştirilmez. -->
+<StackPane styleClass="giris-zemin" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.otelzinciri.kullanici.GirisController">
-    <VBox styleClass="kart,giris-kart" maxWidth="380" maxHeight="-Infinity">
-        <Label styleClass="logo-buyuk" text="Otel Zinciri"/>
-        <Label styleClass="soluk" text="Hesabınızla giriş yapın."/>
-        <Label styleClass="form-etiket" text="Kullanıcı adı"/>
-        <TextField fx:id="kullaniciAdiAlani"/>
-        <Label styleClass="form-etiket" text="Şifre"/>
-        <PasswordField fx:id="sifreAlani" onAction="#girisYap"/>
-        <Button styleClass="btn-birincil" text="Giriş yap" maxWidth="Infinity" onAction="#girisYap"/>
-        <Button styleClass="btn-ikincil" text="Hesabınız yok mu? Kayıt ol" maxWidth="Infinity" onAction="#kayitEkraniniAc"/>
-        <Button styleClass="metin-baglanti" text="Ana sayfaya dön" onAction="#anaSayfayaDon"/>
-    </VBox>
+        <Button styleClass="metin-baglanti, acik-yazi" text="← Keşfet'e dön" onAction="#anaSayfayaDon"
+                StackPane.alignment="TOP_LEFT">
+            <StackPane.margin><Insets top="22" left="28"/></StackPane.margin>
+        </Button>
+        <HBox styleClass="pasaport" maxWidth="840" maxHeight="540" minHeight="520">
+            <VBox styleClass="pasaport-sol" minWidth="400" maxWidth="400">
+                <Label styleClass="ust-etiket-acik" text="SEYAHAT PASAPORTU"/>
+                <Label styleClass="pasaport-logo" text="Otel"/>
+                <Label styleClass="pasaport-logo-italik" text="Zinciri">
+                    <VBox.margin><Insets top="-14"/></VBox.margin>
+                </Label>
+                <StackPane VBox.vgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <StackPane styleClass="foto-yer, organik" minWidth="240" minHeight="240" maxWidth="240" maxHeight="240">
+                        <Label styleClass="soluk" text="Otel fotoğrafı"/>
+                    </StackPane>
+                    <VBox styleClass="sayi-dairesi" StackPane.alignment="TOP_RIGHT" maxWidth="-Infinity" maxHeight="-Infinity">
+                        <Label styleClass="indirim-yuzde" text="10"/>
+                        <Label text="otel"/>
+                    </VBox>
+                    <SVGPath styleClass="dalga" StackPane.alignment="BOTTOM_LEFT"
+                             content="M0 70 C 60 20, 120 110, 200 60 S 300 20, 330 60"/>
+                </StackPane>
+            </VBox>
+            <Region styleClass="pasaport-cilt"/>
+            <VBox styleClass="pasaport-sag" HBox.hgrow="ALWAYS">
+                <Label styleClass="ust-etiket" text="PASAPORT KONTROLÜ"/>
+                <Label styleClass="baslik" text="Tekrar hoş geldin"/>
+                <Label styleClass="form-etiket" text="KULLANICI ADI">
+                    <VBox.margin><Insets top="10"/></VBox.margin>
+                </Label>
+                <TextField fx:id="kullaniciAdiAlani" styleClass="cizgi-alan"/>
+                <Label styleClass="form-etiket" text="ŞİFRE"/>
+                <PasswordField fx:id="sifreAlani" styleClass="cizgi-alan" onAction="#girisYap"/>
+                <Button styleClass="btn-birincil, btn-buyuk" text="Giriş yap" maxWidth="Infinity" onAction="#girisYap">
+                    <VBox.margin><Insets top="14"/></VBox.margin>
+                </Button>
+                <Button styleClass="metin-baglanti" text="Pasaportun yok mu? Kayıt ol" maxWidth="Infinity" onAction="#kayitEkraniniAc"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label styleClass="mrz" text="P&lt;TUR&lt;&lt;OTEL&lt;ZINCIRI&lt;&lt;&lt;&lt;&lt;&lt;"/>
+            </VBox>
+        </HBox>
 </StackPane>
