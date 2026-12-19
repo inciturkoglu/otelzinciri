@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"  fx:controller="com.otelzinciri.rezervasyon.RezervasyonlarimController">
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.otelzinciri.rezervasyon.RezervasyonlarimController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
@@ -11,8 +11,9 @@
         <VBox styleClass="icerik">
             <Label styleClass="baslik" text="Rezervasyonlarım"/>
             <Label styleClass="soluk" text="Yaptığınız rezervasyonlar ve durumları."/>
-            <VBox fx:id="listeKutusu" spacing="12"/>
-            </VBox>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                <VBox fx:id="listeKutusu" spacing="12"/>
+            </ScrollPane>
         </VBox>
     </center>
 </BorderPane>
