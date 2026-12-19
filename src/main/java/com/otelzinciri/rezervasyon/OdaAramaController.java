@@ -5,6 +5,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Spinner;
 import javafx.scene.layout.VBox;
+import com.otelzinciri.ortak.Secim;
+import com.otelzinciri.ortak.Servisler;
 
 public class OdaAramaController {
 
@@ -22,6 +24,15 @@ public class OdaAramaController {
 
     @FXML
     private VBox sonucKutusu;
+
+    @FXML
+    public void initialize() {
+        sehirKutusu.getItems().addAll(Servisler.otel().sehirler());
+
+        if (Secim.seciliOtel != null) {
+            sehirKutusu.setValue(Secim.seciliOtel.getSehir());
+        }
+    }
 
     @FXML
     private void ara() {
