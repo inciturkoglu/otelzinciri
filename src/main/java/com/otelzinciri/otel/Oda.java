@@ -43,4 +43,8 @@ public abstract class Oda {
     public List<String> getOzellikler() {
         return ozellikler;
     }
+    
+    public void ozellikEkle(String ozellik) {
+        ozellikler.add(ozellik);
+    }
 }
