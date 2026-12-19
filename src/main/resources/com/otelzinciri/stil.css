@@ -87,12 +87,22 @@
 .bolum-fume  { -fx-background-color: -renk-fume; }
 .bolum-erik  { -fx-background-color: -renk-erik; }
 
-.bolum-fume .label,
-.bolum-erik .label {
+/* Köşeleri çok yuvarlak büyük kutu (ana sayfanın mavi girişi) */
+/* Koyu zemin üstündeki yazılar */
+.acik-yazi {
     -fx-text-fill: -renk-krem;
 }
 
-/* Köşeleri çok yuvarlak büyük kutu (ana sayfanın mavi girişi) */
+.erik-yazi {
+    -fx-text-fill: -renk-erik;
+}
+
+/* Bölüm başlık satırı: "Bu hafta zincirde" gibi */
+.bolum-ust {
+    -fx-spacing: 10;
+    -fx-alignment: bottom-left;
+}
+
 .blok {
     -fx-background-radius: 40;
     -fx-padding: 28 44;
@@ -987,4 +997,282 @@
 .bildirim > .button-bar > .container > .button:default {
     -fx-background-color: -renk-koyu;
     -fx-text-fill: -renk-krem;
+}
+
+/* =====================================================================
+ * Keşfet (ana ekran) parçaları
+ * ===================================================================== */
+.kesfet-giris {
+    -fx-padding: 20 28 0 28;
+}
+
+.dev-italik {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 72px;
+    -fx-text-fill: -renk-erik;
+}
+
+.dev-italik-koyu {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 72px;
+    -fx-text-fill: -renk-koyu;
+}
+
+.bolum-italik {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 40px;
+    -fx-text-fill: -renk-erik;
+}
+
+.bolum-italik-yesil {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 40px;
+    -fx-text-fill: -renk-yesil;
+}
+
+.giris-metni {
+    -fx-font-size: 16px;
+    -fx-line-spacing: 3;
+}
+
+.ozet-rozeti {
+    -fx-font-family: "Courier Prime";
+    -fx-font-size: 12px;
+    -fx-padding: 7 14;
+}
+
+/* Organik (yuvarlak ama düzensiz) fotoğraf şekli ve arkasındaki erik leke */
+.organik {
+    -fx-shape: "M200 16 C 300 9 391 100 382 200 C 375 309 282 391 182 382 C 73 373 13 291 20 182 C 27 82 109 22 200 16 Z";
+}
+
+.organik-arka {
+    -fx-background-color: -renk-erik;
+    -fx-shape: "M200 10 C 320 14 392 92 388 196 C 384 318 300 394 196 388 C 84 382 12 306 14 196 C 16 84 96 6 200 10 Z";
+}
+
+.indirim-rozeti {
+    -fx-background-color: -renk-koyu;
+    -fx-background-radius: 999;
+    -fx-min-width: 92;
+    -fx-min-height: 92;
+    -fx-alignment: center;
+    -fx-rotate: 10;
+}
+
+.indirim-yuzde {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+    -fx-text-fill: -renk-krem;
+}
+
+.indirim-alt {
+    -fx-font-size: 11px;
+    -fx-text-fill: -renk-krem;
+}
+
+.mini-kart {
+    -fx-background-color: -renk-krem;
+    -fx-background-radius: 20;
+    -fx-padding: 10 16 10 10;
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.25), 30, 0, 0, 14);
+}
+
+.mini-foto {
+    -fx-min-width: 56;
+    -fx-min-height: 56;
+    -fx-max-width: 56;
+    -fx-max-height: 56;
+    -fx-background-radius: 14;
+}
+
+.hap-etiket {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.ok-isareti {
+    -fx-font-size: 18px;
+}
+
+.btn-buyuk {
+    -fx-min-height: 56;
+    -fx-padding: 0 26;
+    -fx-font-size: 14px;
+}
+
+.sehir-sutunu {
+    -fx-padding: 16 14;
+    -fx-spacing: 10;
+    -fx-min-width: 172;
+    -fx-max-width: 172;
+}
+
+.ust-etiket-acik {
+    -fx-font-family: "Courier Prime";
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: -renk-krem;
+}
+
+.ust-etiket-koyu {
+    -fx-font-family: "Courier Prime";
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: -renk-koyu;
+}
+
+.sehir-dugmesi,
+.sehir-dugmesi:hover {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.sehir-dugmesi .foto-yer {
+    -fx-border-color: transparent;
+    -fx-border-width: 3;
+    -fx-border-radius: 22;
+    -fx-border-insets: -5;
+}
+
+.sehir-dugmesi:hover .foto-yer {
+    -fx-border-color: rgba(238, 229, 229, 0.45);
+}
+
+.sehir-dugmesi.secili .foto-yer {
+    -fx-border-color: -renk-krem;
+}
+
+.sehir-dugmesi .label {
+    -fx-text-fill: -renk-krem;
+    -fx-font-weight: normal;
+}
+
+.one-cikan {
+    -fx-padding: 0;
+    -fx-spacing: 0;
+}
+
+.one-cikan-foto {
+    -fx-background-radius: 24 24 0 0;
+}
+
+.one-cikan-metin {
+    -fx-font-size: 15px;
+}
+
+.fiyat-koyu {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+}
+
+.canli-kutu {
+    -fx-padding: 18;
+    -fx-spacing: 10;
+    -fx-min-width: 280;
+    -fx-pref-width: 300;
+    -fx-max-width: 300;
+}
+
+.canli-baslik {
+    -fx-font-weight: bold;
+}
+
+.btn-saydam {
+    -fx-background-color: transparent;
+}
+
+.btn-saydam:hover {
+    -fx-background-color: rgba(238, 229, 229, 0.14);
+}
+
+.btn-oynat {
+    -fx-min-width: 56;
+    -fx-min-height: 56;
+    -fx-max-width: 56;
+    -fx-max-height: 56;
+}
+
+.ikon-acik {
+    -fx-fill: -renk-krem;
+}
+
+.liste-kart {
+    -fx-background-color: -renk-krem;
+    -fx-padding: 12;
+    -fx-spacing: 4;
+}
+
+.otel-satiri {
+    -fx-padding: 12;
+    -fx-background-radius: 20;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.otel-satiri:hover {
+    -fx-background-color: #E2D6D6;
+}
+
+.satir-baslik {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+}
+
+.harita-zemin {
+    -fx-padding: 20;
+    -fx-alignment: center;
+}
+
+.harita-nabiz {
+    -fx-fill: -renk-erik;
+}
+
+.pin-yazi {
+    -fx-font-family: "Courier Prime";
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: -renk-koyu;
+}
+
+.pin-yazi-acik {
+    -fx-font-family: "Courier Prime";
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: -renk-krem;
+}
+
+.kemer-arka {
+    -fx-background-color: -renk-pembe;
+}
+
+/* Harfli adımlar: soldan geçen erik çizgi harflerin ortasından geçer */
+.adimlar {
+    -fx-spacing: 22;
+    -fx-padding: 18 0 0 0;
+    -fx-border-color: transparent transparent transparent -renk-erik;
+    -fx-border-width: 0 0 0 2;
+    -fx-border-insets: 28 0 10 17;
+}
+
+.adim {
+    -fx-spacing: 18;
+    -fx-alignment: top-left;
+}
+
+.alt-bilgi {
+    -fx-background-color: -renk-fume;
+    -fx-background-radius: 32 32 0 0;
+    -fx-padding: 36 32;
+    -fx-spacing: 16;
+    -fx-alignment: center-left;
 }

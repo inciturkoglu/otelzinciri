@@ -1,23 +1,248 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 
-<!-- Müşterinin ana ekranı (İnci). Harita ve vitrin bölümleri burada yer alır. -->
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<!-- Müşterinin ana ekranı (İnci). Yorum vitrini Kadir'in bileşeni; fx:include satırına dokunulmaz. -->
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.otel.KesfetController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
     <center>
         <ScrollPane fitToWidth="true" styleClass="sayfa">
-            <VBox styleClass="icerik">
-                <Label styleClass="baslik" text="Keşfet"/>
-                <Label styleClass="soluk" text="Şehirlerimizdeki otelleri haritadan keşfedin."/>
-                <VBox styleClass="kart">
-                    <Label styleClass="bos-durum" text="Harita burada olacak (İnci)."/>
+            <VBox>
+
+                <!-- 1. Giriş: mavi blok + organik fotoğraf + üstüne binen arama paneli -->
+                <VBox styleClass="kesfet-giris">
+                    <StackPane fx:id="kahramanBlok" styleClass="blok, bolum-mavi">
+                        <Pane mouseTransparent="true" prefWidth="10" prefHeight="10" StackPane.alignment="TOP_LEFT">
+                            <SVGPath styleClass="dalga" layoutY="30"
+                                     content="M0 90 C 150 20, 300 150, 450 80 S 750 10, 900 90 S 1100 140, 1200 60"/>
+                            <SVGPath styleClass="dalga-koyu" layoutY="30"
+                                     content="M0 120 C 180 60, 320 170, 480 110 S 760 40, 920 120 S 1110 160, 1200 95"/>
+                        </Pane>
+                        <HBox spacing="28" alignment="CENTER_LEFT">
+                            <padding><Insets top="12" bottom="104"/></padding>
+                            <VBox spacing="18" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                                <Label fx:id="ozetEtiketi" styleClass="rozet, rozet-koyu, ozet-rozeti" text="ŞEHİR · OTEL · ODA"/>
+                                <VBox>
+                                    <Label styleClass="dev-baslik" text="Bu kış"/>
+                                    <Label styleClass="dev-baslik" text="nereye"/>
+                                    <Label styleClass="dev-italik" text="kaçıyoruz?"/>
+                                </VBox>
+                                <Label styleClass="giris-metni" wrapText="true" maxWidth="420"
+                                       text="Boğaz'a bakan bir çatı katı, taş evli bir köy ya da mağara oda. Tarihini seç, sana uygun odayı biz bulalım."/>
+                            </VBox>
+                            <StackPane minWidth="420" minHeight="420" maxWidth="420" maxHeight="420">
+                                <Region styleClass="organik-arka" minWidth="380" minHeight="380" maxWidth="380" maxHeight="380"
+                                        StackPane.alignment="BOTTOM_RIGHT"/>
+                                <StackPane fx:id="kahramanFoto" styleClass="foto-yer, organik"
+                                           minWidth="400" minHeight="400" maxWidth="400" maxHeight="400"
+                                           StackPane.alignment="TOP_LEFT">
+                                    <Label styleClass="soluk" text="Otel fotoğrafı"/>
+                                </StackPane>
+                                <VBox styleClass="indirim-rozeti" StackPane.alignment="TOP_RIGHT"
+                                      maxWidth="-Infinity" maxHeight="-Infinity">
+                                    <Label styleClass="indirim-yuzde" text="\%15"/>
+                                    <Label styleClass="indirim-alt" text="erken rez."/>
+                                </VBox>
+                                <HBox styleClass="mini-kart" StackPane.alignment="BOTTOM_LEFT"
+                                      maxWidth="-Infinity" maxHeight="-Infinity" translateX="-36" translateY="-24">
+                                    <StackPane styleClass="foto-yer, mini-foto"/>
+                                    <VBox spacing="2">
+                                        <Label fx:id="miniAd" styleClass="satir-baslik" text="Otel"/>
+                                        <Label fx:id="miniAlt" styleClass="soluk" text="gecelik"/>
+                                    </VBox>
+                                </HBox>
+                            </StackPane>
+                        </HBox>
+                    </StackPane>
+
+                    <HBox styleClass="arama-paneli">
+                        <VBox.margin><Insets top="-88" left="48" right="48"/></VBox.margin>
+                        <HBox styleClass="hap-alan" HBox.hgrow="ALWAYS">
+                            <VBox>
+                                <Label styleClass="hap-etiket" text="ŞEHİR"/>
+                                <ComboBox fx:id="sehirKutusu" prefWidth="130" onAction="#sehirKutusuDegisti"/>
+                            </VBox>
+                        </HBox>
+                        <HBox styleClass="hap-alan" HBox.hgrow="ALWAYS">
+                            <VBox>
+                                <Label styleClass="hap-etiket" text="GİRİŞ"/>
+                                <DatePicker fx:id="girisSecici" prefWidth="122"/>
+                            </VBox>
+                            <Label styleClass="ok-isareti" text="→"/>
+                            <VBox>
+                                <Label styleClass="hap-etiket" text="ÇIKIŞ"/>
+                                <DatePicker fx:id="cikisSecici" prefWidth="122"/>
+                            </VBox>
+                        </HBox>
+                        <HBox styleClass="hap-alan, kisi-secici">
+                            <fx:define>
+                                <ToggleGroup fx:id="kisiGrubu"/>
+                            </fx:define>
+                            <Label styleClass="hap-etiket" text="KİŞİ"/>
+                            <ToggleButton text="1" userData="1" toggleGroup="$kisiGrubu"/>
+                            <ToggleButton text="2" userData="2" toggleGroup="$kisiGrubu" selected="true"/>
+                            <ToggleButton text="3" userData="3" toggleGroup="$kisiGrubu"/>
+                            <ToggleButton text="4+" userData="4" toggleGroup="$kisiGrubu"/>
+                        </HBox>
+                        <Button styleClass="btn-birincil, btn-buyuk" text="Odaları bul" onAction="#odalariBul"/>
+                    </HBox>
                 </VBox>
-                <!-- Yorum vitrini Kadir'in bileşeni; bu satıra dokunmadan kendi dosyasında geliştirir. -->
-                <fx:include source="../kullanici/yorum-vitrini.fxml"/>
+
+                <!-- 2. Bu hafta: şehir sütunu + öne çıkan otel + "şu an zincirde" kutusu -->
+                <VBox styleClass="bolum">
+                    <HBox styleClass="bolum-ust">
+                        <Label styleClass="bolum-basligi" text="Bu hafta"/>
+                        <Label styleClass="bolum-italik" text="zincirde"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label styleClass="soluk" text="Bir şehre tıkla, öne çıkan otel değişsin."/>
+                    </HBox>
+                    <HBox spacing="22">
+                        <VBox styleClass="kart, kart-fume, sehir-sutunu">
+                            <Label styleClass="ust-etiket-acik" text="ŞEHİRLER"/>
+                            <VBox fx:id="sehirSutunu" spacing="10"/>
+                        </VBox>
+
+                        <VBox styleClass="kart, kart-pembe, one-cikan" HBox.hgrow="ALWAYS">
+                            <StackPane fx:id="oneCikanFoto" styleClass="foto-yer, one-cikan-foto" minHeight="280" prefHeight="280">
+                                <Label styleClass="soluk" text="Öne çıkan otelin fotoğrafı"/>
+                            </StackPane>
+                            <VBox spacing="10" VBox.vgrow="ALWAYS">
+                                <padding><Insets top="18" right="28" bottom="24" left="28"/></padding>
+                                <Label fx:id="oneCikanUst" styleClass="ust-etiket-koyu"/>
+                                <Label fx:id="oneCikanAd" styleClass="bolum-basligi"/>
+                                <Label fx:id="oneCikanAciklama" styleClass="one-cikan-metin" wrapText="true"/>
+                                <Region VBox.vgrow="ALWAYS"/>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Label text="gecelik"/>
+                                    <Label fx:id="oneCikanFiyat" styleClass="fiyat-koyu"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button styleClass="btn-acik" text="İncele ▸" onAction="#oneCikaniIncele"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <VBox styleClass="kart, kart-fume, canli-kutu">
+                            <Label styleClass="canli-baslik" text="Şu an zincirde"/>
+                            <StackPane styleClass="foto-yer" minHeight="150" prefHeight="150">
+                                <Label styleClass="soluk" text="Fotoğraf"/>
+                            </StackPane>
+                            <Label fx:id="anBaslik" styleClass="alt-baslik" text="Alaçatı'da gün batımı"/>
+                            <Label fx:id="anAlt" styleClass="soluk" text="Nar Alaçatı · 17:42"/>
+                            <ProgressBar progress="0.68" maxWidth="Infinity"/>
+                            <HBox spacing="16" alignment="CENTER">
+                                <Button styleClass="btn-ikon, btn-saydam" onAction="#oncekiAn">
+                                    <graphic><SVGPath styleClass="ikon-acik" content="M18 5 L9 12 L18 19 Z M5 5 H7 V19 H5 Z"/></graphic>
+                                </Button>
+                                <Button styleClass="btn-ikon, btn-vurgu, btn-oynat" onAction="#sonrakiAn">
+                                    <graphic><SVGPath styleClass="ikon-acik" content="M8 5 L20 12 L8 19 Z"/></graphic>
+                                </Button>
+                                <Button styleClass="btn-ikon, btn-saydam" onAction="#sonrakiAn">
+                                    <graphic><SVGPath styleClass="ikon-acik" content="M6 5 L15 12 L6 19 Z M17 5 H19 V19 H17 Z"/></graphic>
+                                </Button>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <Region styleClass="damali-serit"/>
+
+                <!-- 3. Harita: harfli otel listesi + şehir noktaları -->
+                <VBox styleClass="bolum, bolum-fume">
+                    <HBox styleClass="bolum-ust">
+                        <Label styleClass="bolum-basligi, acik-yazi" text="Haritada"/>
+                        <Label styleClass="bolum-italik-yesil" text="gez"/>
+                    </HBox>
+                    <HBox spacing="22">
+                        <VBox styleClass="kart, liste-kart" HBox.hgrow="ALWAYS" prefWidth="420">
+                            <VBox fx:id="otelListesi" spacing="4"/>
+                            <Button styleClass="metin-baglanti" text="Tüm odaları ara →" onAction="#tumOteller"/>
+                        </VBox>
+                        <StackPane styleClass="harita-zemin" HBox.hgrow="ALWAYS" prefWidth="520" minHeight="340">
+                            <Group>
+                                <Group fx:id="haritaAlani" scaleX="0.8" scaleY="0.8">
+                                    <SVGPath styleClass="harita-kara"
+                                             content="M18 62 L58 40 L94 44 L110 68 L96 94 L60 100 L34 90 Z"/>
+                                    <SVGPath styleClass="harita-kara"
+                                             content="M108 104 L102 130 L112 150 L98 170 L112 190 L132 206 L162 216 L202 212 L242 226 L282 236 L322 226 L362 216 L402 220 L432 206 L442 238 L456 254 L466 234 L472 214 L522 206 L582 200 L622 190 L632 160 L622 120 L602 94 L592 70 L562 60 L522 56 L472 50 L422 40 L362 46 L322 60 L272 70 L222 72 L182 80 L152 90 L126 96 Z"/>
+                                    <SVGPath styleClass="harita-rota"
+                                             content="M106 84 C 130 140, 150 170, 112 182 M112 182 C 160 210, 200 226, 232 226 M232 226 C 270 200, 300 180, 330 160"/>
+                                </Group>
+                            </Group>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+
+                <!-- 4. Yorumlar: bölüm benim, içerik Kadir'in vitrini -->
+                <VBox styleClass="bolum, bolum-yesil">
+                    <HBox styleClass="bolum-ust">
+                        <Label styleClass="bolum-basligi" text="Misafirler"/>
+                        <Label styleClass="bolum-italik" text="ne diyor?"/>
+                    </HBox>
+                    <fx:include source="../kullanici/yorum-vitrini.fxml"/>
+                </VBox>
+
+                <!-- 5. Nasıl çalışır: kemerli fotoğraf + harfli adımlar -->
+                <HBox styleClass="bolum" spacing="48" alignment="CENTER_LEFT">
+                    <StackPane minWidth="400" minHeight="480" maxWidth="400" maxHeight="480">
+                        <Region styleClass="kemer, kemer-arka" minWidth="310" minHeight="430" maxWidth="310" maxHeight="430"
+                                StackPane.alignment="BOTTOM_LEFT" translateX="30"/>
+                        <StackPane styleClass="foto-yer, kemer" minWidth="310" minHeight="430" maxWidth="310" maxHeight="430"
+                                   StackPane.alignment="TOP_RIGHT" translateX="-20">
+                            <Label styleClass="soluk" text="Oda fotoğrafı"/>
+                        </StackPane>
+                        <VBox StackPane.alignment="BOTTOM_LEFT" maxWidth="-Infinity" maxHeight="-Infinity" mouseTransparent="true">
+                            <Label styleClass="dev-baslik, erik-yazi" text="Dört"/>
+                            <Label styleClass="dev-italik-koyu" text="adımda"/>
+                        </VBox>
+                    </StackPane>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label styleClass="ust-etiket" text="NASIL ÇALIŞIR?"/>
+                        <Label styleClass="bolum-basligi" text="Tatilin cebinde"/>
+                        <VBox styleClass="adimlar">
+                            <HBox styleClass="adim">
+                                <Label styleClass="harf, harf-erik" text="A"/>
+                                <VBox spacing="2">
+                                    <Label styleClass="alt-baslik" text="Şehrini seç"/>
+                                    <Label styleClass="soluk" text="Haritadan ya da listeden dört şehirden birini seç."/>
+                                </VBox>
+                            </HBox>
+                            <HBox styleClass="adim">
+                                <Label styleClass="harf, harf-mavi" text="B"/>
+                                <VBox spacing="2">
+                                    <Label styleClass="alt-baslik" text="Tarihini yaz"/>
+                                    <Label styleClass="soluk" text="Giriş ve çıkış günlerini seç, boş odalar anında listelensin."/>
+                                </VBox>
+                            </HBox>
+                            <HBox styleClass="adim">
+                                <Label styleClass="harf, harf-sari" text="C"/>
+                                <VBox spacing="2">
+                                    <Label styleClass="alt-baslik" text="Odanı ayır"/>
+                                    <Label styleClass="soluk" text="Fiyat dökümüne bak, beğendiğin odayı tek tıkla ayır."/>
+                                </VBox>
+                            </HBox>
+                            <HBox styleClass="adim">
+                                <Label styleClass="harf, harf-koyu" text="D"/>
+                                <VBox spacing="2">
+                                    <Label styleClass="alt-baslik" text="Biletini al"/>
+                                    <Label styleClass="soluk" text="Rezervasyon numaran hazır. Dolu odalar için bekleme listesi de var."/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <HBox styleClass="alt-bilgi">
+                    <Label styleClass="logo-buyuk, acik-yazi" text="Otel Zinciri"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label styleClass="acik-yazi" text="İstanbul · İzmir · Antalya · Kapadokya"/>
+                </HBox>
             </VBox>
         </ScrollPane>
     </center>
