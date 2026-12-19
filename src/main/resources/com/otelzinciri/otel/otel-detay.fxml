@@ -1,23 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 
 <!-- Otel detay sayfası (İnci). Hangi otel gösterilecek: Secim.seciliOtel -->
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.otel.OtelDetayController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
     <center>
         <ScrollPane fitToWidth="true" styleClass="sayfa">
-            <VBox styleClass="icerik">
-                <Label styleClass="baslik" text="Otel"/>
-                <Label styleClass="soluk" text="Otel bilgileri, konum ve olanaklar."/>
-                <VBox styleClass="kart">
-                    <Label styleClass="bos-durum" text="Otel bilgileri burada olacak (İnci)."/>
+            <VBox styleClass="icerik" spacing="40">
+
+                <!-- Üst kısım: fotoğraf + film şeridi | otel bilgisi + rezervasyon paneli -->
+                <HBox styleClass="detay-ust">
+                    <VBox HBox.hgrow="ALWAYS">
+                        <StackPane fx:id="fotoKutusu" alignment="TOP_LEFT"/>
+                        <HBox fx:id="filmSeridi" styleClass="film-seridi" rotate="-1">
+                            <VBox.margin><Insets top="-40" left="24" right="24"/></VBox.margin>
+                        </HBox>
+                    </VBox>
+
+                    <VBox styleClass="detay-sag">
+                        <Label fx:id="ustEtiketi" styleClass="ozet-italik"/>
+                        <Label fx:id="adEtiketi" styleClass="baslik-buyuk" wrapText="true"/>
+                        <Label fx:id="altEtiketi" styleClass="soluk"/>
+                        <FlowPane fx:id="etiketKutusu" hgap="8" vgap="8"/>
+                        <Label fx:id="aciklamaEtiketi" styleClass="soluk" wrapText="true"/>
+
+                        <VBox styleClass="kemer-form">
+                            <VBox.margin><Insets top="10"/></VBox.margin>
+                            <Label styleClass="kemer-form-baslik" text="Yerini ayırt" maxWidth="Infinity" alignment="CENTER"/>
+                            <Label styleClass="form-etiket" text="Giriş"/>
+                            <DatePicker fx:id="girisSecici" maxWidth="Infinity"/>
+                            <Label styleClass="form-etiket" text="Çıkış"/>
+                            <DatePicker fx:id="cikisSecici" maxWidth="Infinity"/>
+                            <Label styleClass="form-etiket" text="Kişi"/>
+                            <Spinner fx:id="kisiSpinner" min="1" max="10" initialValue="2" maxWidth="Infinity"/>
+                            <Button text="Boş odaları gör" styleClass="btn-vurgu, btn-buyuk" maxWidth="Infinity" onAction="#odalariGor">
+                                <VBox.margin><Insets top="8"/></VBox.margin>
+                            </Button>
+                            <Label styleClass="soluk" text="Girişten 1 gün öncesine kadar ücretsiz iptal" maxWidth="Infinity" alignment="CENTER"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Oda tipleri: ipe asılı anahtarlıklar -->
+                <VBox spacing="6">
+                    <Label styleClass="ust-etiket" text="ODALAR"/>
+                    <Label styleClass="bolum-basligi" text="Anahtarını seç"/>
+                    <StackPane alignment="TOP_LEFT">
+                        <VBox.margin><Insets top="14"/></VBox.margin>
+                        <Region styleClass="anahtar-ipi" StackPane.alignment="TOP_LEFT" translateY="11"/>
+                        <HBox fx:id="anahtarKutusu" spacing="34">
+                            <padding><Insets left="28"/></padding>
+                        </HBox>
+                    </StackPane>
                 </VBox>
-                <!-- Yorumlar ve puan dağılımı Kadir'in bileşeni; bu satıra dokunmadan kendi dosyasında geliştirir. -->
-                <fx:include source="../kullanici/otel-yorumlari.fxml"/>
+
+                <!-- Yorumlar ve puan dağılımı Kadir'in bileşeni -->
+                <VBox spacing="6">
+                    <Label styleClass="ust-etiket" text="MİSAFİR DEFTERİ"/>
+                    <fx:include source="../kullanici/otel-yorumlari.fxml"/>
+                </VBox>
+
+                <!-- Konum -->
+                <VBox spacing="6">
+                    <Label styleClass="ust-etiket" text="KONUM"/>
+                    <Label fx:id="konumEtiketi" styleClass="bolum-basligi"/>
+                    <StackPane styleClass="konum-karti">
+                        <SVGPath styleClass="harita-rota" content="M0 60 C 120 20, 220 140, 360 80 S 560 30, 700 110"/>
+                        <SVGPath styleClass="harita-pin, harita-pin-erik"
+                                 content="M20 0 C 31 0 40 9 40 20 C 40 34 20 50 20 50 C 20 50 0 34 0 20 C 0 9 9 0 20 0 Z"/>
+                    </StackPane>
+                </VBox>
             </VBox>
         </ScrollPane>
     </center>

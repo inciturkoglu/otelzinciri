@@ -1276,3 +1276,414 @@
     -fx-spacing: 16;
     -fx-alignment: center-left;
 }
+
+/* =====================================================================
+ * Ortak küçük yardımcılar
+ * ===================================================================== */
+.zemin-mavi  { -fx-background-color: -renk-mavi; }
+.zemin-yesil { -fx-background-color: -renk-yesil; }
+.zemin-pembe { -fx-background-color: -renk-pembe; }
+.zemin-sari  { -fx-background-color: -renk-sari; }
+.zemin-krem  { -fx-background-color: -renk-krem; }
+
+.ortala-sol {
+    -fx-alignment: center-left;
+}
+
+.ortala-sag {
+    -fx-alignment: center-right;
+}
+
+.baslik-buyuk {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 40px;
+}
+
+.ozet-italik {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 20px;
+    -fx-text-fill: -renk-erik;
+}
+
+.satir-baslik-buyuk {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 21px;
+}
+
+.fiyat-dev {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 38px;
+}
+
+/* Bilet koçanı kartlarındaki delikli dikey çizgi (boş bir Region) */
+.delik-cizgi {
+    -fx-min-width: 3;
+    -fx-max-width: 3;
+    -fx-border-color: -renk-cizgi;
+    -fx-border-style: segments(6, 6);
+    -fx-border-width: 0 0 0 2.5;
+    -fx-border-insets: 14 0 14 0;
+}
+
+/* =====================================================================
+ * Oda arama (Ayşe)
+ * ===================================================================== */
+.sonuc-karti {
+    -fx-background-color: -renk-yuzey;
+    -fx-background-radius: 24;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.08), 24, 0, 0, 8);
+}
+
+.sonuc-karti-pembe {
+    -fx-background-color: -renk-pembe;
+}
+
+.sonuc-karti-pembe .delik-cizgi {
+    -fx-border-color: rgba(46, 47, 49, 0.25);
+}
+
+.sonuc-karti-pembe .etiket-cizgili {
+    -fx-border-color: rgba(46, 47, 49, 0.25);
+}
+
+.sonuc-karti-pembe .soluk {
+    -fx-text-fill: -renk-koyu;
+}
+
+.sonuc-foto {
+    -fx-padding: 14;
+}
+
+.sonuc-orta {
+    -fx-padding: 18 10 16 6;
+}
+
+.kocan {
+    -fx-padding: 18 20;
+    -fx-min-width: 190;
+    -fx-max-width: 190;
+}
+
+/* Kişi sayısı: − 2 + */
+.kisi-spinner > .text-field {
+    -fx-alignment: center;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+.kisi-spinner > .increment-arrow-button,
+.kisi-spinner > .decrement-arrow-button {
+    -fx-background-color: -renk-beyaz;
+    -fx-background-radius: 999;
+    -fx-padding: 12;
+}
+
+.kisi-spinner > .increment-arrow-button > .increment-arrow {
+    -fx-shape: "M4 0 H6 V4 H10 V6 H6 V10 H4 V6 H0 V4 H4 Z";
+    -fx-background-color: -renk-erik;
+    -fx-padding: 5;
+}
+
+.kisi-spinner > .decrement-arrow-button > .decrement-arrow {
+    -fx-shape: "M0 4 H10 V6 H0 Z";
+    -fx-background-color: -renk-erik;
+    -fx-padding: 5;
+}
+
+/* =====================================================================
+ * Rezervasyon onayı (Ayşe)
+ * ===================================================================== */
+.onay-karti {
+    -fx-padding: 22;
+    -fx-spacing: 26;
+}
+
+.fiyat-karti {
+    -fx-padding: 26 24;
+    -fx-spacing: 12;
+    -fx-min-width: 290;
+    -fx-max-width: 290;
+}
+
+.bilgi-kutusu {
+    -fx-background-color: -renk-krem;
+    -fx-background-radius: 20;
+    -fx-padding: 14;
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+}
+
+.ikon-daire {
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-max-width: 40;
+    -fx-max-height: 40;
+    -fx-background-radius: 20;
+}
+
+.ikon-daire-mavi  { -fx-background-color: -renk-mavi; }
+.ikon-daire-pembe { -fx-background-color: -renk-pembe; }
+
+.ikon-cizgi {
+    -fx-fill: transparent;
+    -fx-stroke: -renk-koyu;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.bilgi-yazi {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.bilgi-notu {
+    -fx-background-color: -renk-sari;
+    -fx-background-radius: 16;
+    -fx-padding: 10 14;
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+}
+
+.bilgi-i {
+    -fx-min-width: 22;
+    -fx-min-height: 22;
+    -fx-max-width: 22;
+    -fx-max-height: 22;
+    -fx-background-color: -renk-koyu;
+    -fx-background-radius: 11;
+    -fx-text-fill: -renk-krem;
+    -fx-alignment: center;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* =====================================================================
+ * Rezervasyonlarım (Ayşe)
+ * ===================================================================== */
+.rez-karti {
+    -fx-background-color: -renk-yuzey;
+    -fx-background-radius: 26;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.08), 24, 0, 0, 8);
+}
+
+.rez-karti-iptal {
+    -fx-background-color: #F1EAEA;
+    -fx-border-color: -renk-cizgi;
+    -fx-border-style: segments(8, 6);
+    -fx-border-width: 2;
+    -fx-border-radius: 26;
+    -fx-effect: null;
+}
+
+.rez-karti-iptal .satir-baslik-buyuk,
+.rez-karti-iptal .fiyat-koyu {
+    -fx-text-fill: -renk-fume;
+}
+
+.tarih-blok {
+    -fx-background-radius: 26 0 0 26;
+    -fx-padding: 20 22;
+    -fx-min-width: 170;
+    -fx-max-width: 170;
+}
+
+.tarih-blok-aktif { -fx-background-color: -renk-mavi; }
+.tarih-blok-giris { -fx-background-color: -renk-sari; }
+.tarih-blok-tamam { -fx-background-color: -renk-yesil; }
+.tarih-blok-iptal { -fx-background-color: -renk-cizgi; }
+
+.tarih-buyuk {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 32px;
+}
+
+.tarih-alt {
+    -fx-font-size: 13px;
+}
+
+.rez-orta {
+    -fx-padding: 20 26;
+    -fx-alignment: center-left;
+}
+
+.rez-sag {
+    -fx-padding: 20 26;
+    -fx-alignment: center-right;
+    -fx-min-width: 230;
+}
+
+/* =====================================================================
+ * Otel detay (İnci)
+ * ===================================================================== */
+.detay-ust {
+    -fx-spacing: 32;
+}
+
+.detay-sag {
+    -fx-spacing: 10;
+    -fx-min-width: 320;
+    -fx-max-width: 340;
+}
+
+.film-kare {
+    -fx-min-width: 96;
+    -fx-min-height: 70;
+    -fx-pref-width: 110;
+    -fx-background-radius: 3;
+    -fx-alignment: center;
+    -fx-padding: 6;
+}
+
+.film-kare .label {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+}
+
+/* Kemer şeklinde rezervasyon paneli */
+.kemer-form {
+    -fx-background-color: -renk-fume;
+    -fx-background-radius: 160 160 24 24;
+    -fx-padding: 70 22 24 22;
+    -fx-spacing: 10;
+}
+
+.kemer-form .label {
+    -fx-text-fill: -renk-krem;
+}
+
+.kemer-form-baslik {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 22px;
+}
+
+/* Anahtarlıkların asıldığı ip */
+.anahtar-ipi {
+    -fx-background-color: -renk-fume;
+    -fx-background-radius: 2;
+    -fx-min-height: 4;
+    -fx-max-height: 4;
+}
+
+.anahtarlik-halka {
+    -fx-fill: transparent;
+    -fx-stroke: -renk-fume;
+    -fx-stroke-width: 4;
+}
+
+.anahtarlik-fiyat {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+}
+
+.anahtarlik-alt {
+    -fx-font-size: 12px;
+}
+
+.konum-karti {
+    -fx-background-color: -renk-mavi-acik;
+    -fx-background-radius: 24;
+    -fx-min-height: 200;
+}
+
+/* =====================================================================
+ * Giriş ve kayıt: açık pasaport (görünüm İnci, kontrolcüler Kadir)
+ * ===================================================================== */
+.giris-zemin {
+    -fx-background-color: -renk-erik;
+}
+
+.pasaport {
+    -fx-background-color: #505154;
+    -fx-background-radius: 22;
+    -fx-padding: 10;
+    -fx-rotate: -1.5;
+    -fx-effect: dropshadow(gaussian, rgba(28, 20, 24, 0.45), 50, 0, 0, 24);
+}
+
+.pasaport-sol {
+    -fx-background-color: -renk-fume;
+    -fx-background-radius: 14 4 4 14;
+    -fx-padding: 34;
+    -fx-spacing: 8;
+}
+
+.pasaport-sol .label {
+    -fx-text-fill: -renk-krem;
+}
+
+.pasaport-logo {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 40px;
+}
+
+.pasaport-logo-italik {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 40px;
+}
+
+.pasaport-cilt {
+    -fx-min-width: 10;
+    -fx-max-width: 10;
+    -fx-background-color: linear-gradient(to right, -renk-fume, #3F4043 50%, -renk-krem);
+}
+
+.pasaport-sag {
+    -fx-background-color: #F8F3F2;
+    -fx-background-radius: 4 14 14 4;
+    -fx-padding: 34 36;
+    -fx-spacing: 10;
+}
+
+/* Alt çizgili giriş alanı */
+.cizgi-alan,
+.cizgi-alan:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent transparent -renk-koyu transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 8 2;
+    -fx-font-size: 16px;
+}
+
+.cizgi-alan:focused {
+    -fx-border-color: transparent transparent -renk-erik transparent;
+}
+
+.mrz {
+    -fx-font-family: "Courier Prime";
+    -fx-font-size: 11px;
+    -fx-text-fill: -renk-fume;
+}
+
+.sayi-dairesi {
+    -fx-min-width: 96;
+    -fx-min-height: 96;
+    -fx-max-width: 96;
+    -fx-max-height: 96;
+    -fx-background-color: -renk-sari;
+    -fx-background-radius: 48;
+    -fx-alignment: center;
+}
+
+.sayi-dairesi .label {
+    -fx-text-fill: -renk-koyu;
+}
+
+.giris-zemin > .metin-baglanti,
+.giris-zemin > .metin-baglanti:hover {
+    -fx-text-fill: -renk-krem;
+}

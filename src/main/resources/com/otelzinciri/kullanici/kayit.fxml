@@ -1,22 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 
-<StackPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+<!-- Kayıt ekranı: yeni pasaport. Görünüm İnci'nin (tasarım), kontrolcü Kadir'in. fx:id ve onAction adları değiştirilmez. -->
+<StackPane styleClass="giris-zemin" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.otelzinciri.kullanici.KayitController">
-    <VBox styleClass="kart,giris-kart" maxWidth="380" maxHeight="-Infinity">
-        <Label styleClass="baslik" text="Kayıt ol"/>
-        <Label styleClass="soluk" text="Yeni müşteri hesabı oluşturun."/>
-        <Label styleClass="form-etiket" text="Kullanıcı adı"/>
-        <TextField fx:id="kullaniciAdiAlani"/>
-        <Label styleClass="form-etiket" text="Şifre"/>
-        <PasswordField fx:id="sifreAlani"/>
-        <Label styleClass="form-etiket" text="Ad soyad"/>
-        <TextField fx:id="adSoyadAlani"/>
-        <Label styleClass="form-etiket" text="E-posta"/>
-        <TextField fx:id="epostaAlani" onAction="#kayitOl"/>
-        <Button styleClass="btn-birincil" text="Kayıt ol" maxWidth="Infinity" onAction="#kayitOl"/>
-        <Button styleClass="btn-ikincil" text="Zaten hesabım var, giriş yap" maxWidth="Infinity" onAction="#girisEkraninaDon"/>
-    </VBox>
+
+        <HBox styleClass="pasaport" maxWidth="840" maxHeight="620" minHeight="600">
+            <VBox styleClass="pasaport-sol" minWidth="400" maxWidth="400">
+                <Label styleClass="ust-etiket-acik" text="YENİ PASAPORT"/>
+                <Label styleClass="pasaport-logo" text="Otel"/>
+                <Label styleClass="pasaport-logo-italik" text="Zinciri">
+                    <VBox.margin><Insets top="-14"/></VBox.margin>
+                </Label>
+                <StackPane VBox.vgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <StackPane styleClass="foto-yer, organik" minWidth="240" minHeight="240" maxWidth="240" maxHeight="240">
+                        <Label styleClass="soluk" text="Otel fotoğrafı"/>
+                    </StackPane>
+                    <VBox styleClass="sayi-dairesi" StackPane.alignment="TOP_RIGHT" maxWidth="-Infinity" maxHeight="-Infinity">
+                        <Label styleClass="indirim-yuzde" text="10"/>
+                        <Label text="otel"/>
+                    </VBox>
+                    <SVGPath styleClass="dalga" StackPane.alignment="BOTTOM_LEFT"
+                             content="M0 70 C 60 20, 120 110, 200 60 S 300 20, 330 60"/>
+                </StackPane>
+            </VBox>
+            <Region styleClass="pasaport-cilt"/>
+            <VBox styleClass="pasaport-sag" HBox.hgrow="ALWAYS">
+                <Label styleClass="ust-etiket" text="PASAPORT BAŞVURUSU"/>
+                <Label styleClass="baslik" text="Aramıza katıl"/>
+                <Label styleClass="form-etiket" text="KULLANICI ADI">
+                    <VBox.margin><Insets top="4"/></VBox.margin>
+                </Label>
+                <TextField fx:id="kullaniciAdiAlani" styleClass="cizgi-alan"/>
+                <Label styleClass="form-etiket" text="ŞİFRE"/>
+                <PasswordField fx:id="sifreAlani" styleClass="cizgi-alan"/>
+                <Label styleClass="form-etiket" text="AD SOYAD"/>
+                <TextField fx:id="adSoyadAlani" styleClass="cizgi-alan"/>
+                <Label styleClass="form-etiket" text="E-POSTA"/>
+                <TextField fx:id="epostaAlani" styleClass="cizgi-alan" onAction="#kayitOl"/>
+                <Button styleClass="btn-birincil, btn-buyuk" text="Kayıt ol" maxWidth="Infinity" onAction="#kayitOl">
+                    <VBox.margin><Insets top="10"/></VBox.margin>
+                </Button>
+                <Button styleClass="metin-baglanti" text="Zaten hesabım var, giriş yap" maxWidth="Infinity" onAction="#girisEkraninaDon"/>
+            </VBox>
+        </HBox>
 </StackPane>
