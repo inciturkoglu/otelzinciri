@@ -1,0 +1,10 @@
+1;Nar Galata;İstanbul;5;Beyoğlu;Spa,Restoran,Çatı terası,Kahvaltı,Wi-Fi;nar-galata.jpg;Galata Kulesi'nin hemen yanında, Haliç manzaralı odaları ve çatı terasıyla tarihi yarımadayı ayaklarınızın altına seren butik bir otel.
+2;Nar Moda;İstanbul;4;Kadıköy;Kahvaltı,Bisiklet,Wi-Fi,Evcil hayvan dostu;nar-moda.jpg;Moda sahiline iki dakika yürüme mesafesinde, kafeleri ve gün batımıyla Kadıköy'ün en sakin köşesinde.
+3;Nar Bebek;İstanbul;5;Bebek;Havuz,Spa,Restoran,Otopark,Özel iskele;nar-bebek.jpg;Boğaz kıyısında restore edilmiş bir yalı; sabah kahvenizi vapur sesleri eşliğinde içeceğiniz bir kaçış.
+4;Nar Kordon;İzmir;4;Alsancak;Kahvaltı,Otopark,Wi-Fi,Toplantı salonu;nar-kordon.jpg;Körfeze bakan odalarıyla Kordon'un hemen arkasında, iş ve tatili bir arada isteyenler için.
+5;Nar Alaçatı;İzmir;4;Alaçatı;Havuz,Kahvaltı,Bisiklet,Wi-Fi;nar-alacati.jpg;Begonvilli taş sokaklar arasında, yel değirmenlerine yürüme mesafesinde bir taş ev oteli.
+6;Nar Şirince;İzmir;3;Şirince;Kahvaltı,Bahçe,Otopark;nar-sirince.jpg;Zeytin ve üzüm bağlarının ortasında, köy kahvaltısıyla güne başlayacağınız sakin bir dağ köyü oteli.
+7;Nar Kaleiçi;Antalya;4;Kaleiçi;Havuz,Kahvaltı,Restoran,Wi-Fi;nar-kaleici.jpg;Tarihi Kaleiçi'nin dar sokaklarında, avlusunda portakal ağaçları olan bir Osmanlı konağı.
+8;Nar Kaş;Antalya;5;Kaş;Özel plaj,Havuz,Spa,Restoran,Dalış merkezi;nar-kas.jpg;Turkuaz koylara tepeden bakan, kendi plajı ve dalış merkezi olan bir sahil oteli.
+9;Nar Göreme;Kapadokya;5;Göreme;Teras,Kahvaltı,Spa,Balon turu;nar-goreme.jpg;Kayaya oyulmuş mağara odalar ve sabah terasından izlenen yüzlerce sıcak hava balonu.
+10;Nar Uçhisar;Kapadokya;4;Uçhisar;Kahvaltı,Teras,Otopark,Wi-Fi;nar-uchisar.jpg;Uçhisar Kalesi'nin eteğinde, vadi manzaralı taş odalarıyla sessiz bir Kapadokya konağı.

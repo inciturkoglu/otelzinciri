@@ -3,7 +3,6 @@ package com.otelzinciri.otel;
 import java.util.ArrayList;
 import java.util.List;
 
-// BAŞLANGIÇ: Sözleşmedeki getter'lar hazır. Yeni alanları dosyadan doldurmayı ve gerisini İnci yazacak.
 public class Otel {
 
     private final int no;
@@ -47,8 +46,16 @@ public class Otel {
         return aciklama;
     }
 
+    public void setAciklama(String aciklama) {
+        this.aciklama = aciklama;
+    }
+
     public String getSemt() {
         return semt;
+    }
+
+    public void setSemt(String semt) {
+        this.semt = semt;
     }
 
     public List<String> getOlanaklar() {
@@ -58,5 +65,17 @@ public class Otel {
     /** gorseller/oteller/ klasöründeki dosyanın adı (ör. "liman-otel.jpg"); yoksa boş. */
     public String getGorsel() {
         return gorsel;
+    }
+
+    public void setGorsel(String gorsel) {
+        this.gorsel = gorsel;
+    }
+
+    public void olanakEkle(String olanak) {
+        olanaklar.add(olanak);
+    }
+
+    public void odaEkle(Oda oda) {
+        odalar.add(oda);
     }
 }
