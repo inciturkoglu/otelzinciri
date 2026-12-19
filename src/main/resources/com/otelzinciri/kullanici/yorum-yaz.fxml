@@ -4,9 +4,34 @@
 <?import javafx.scene.layout.*?>
 
 <!-- Yorum yazma penceresi (Kadir). Ayşe'nin Rezervasyonlarım ekranından pencereAc ile açılır; rezervasyon: Secim.sonRezervasyon -->
-<VBox styleClass="icerik" prefWidth="480" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
-    <Label styleClass="baslik" text="Konaklamanızı değerlendirin"/>
-    <VBox styleClass="kart">
-        <Label styleClass="bos-durum" text="Bu pencere hazırlanıyor (Kadir)."/>
+<VBox styleClass="icerik" prefWidth="480" spacing="18"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otelzinciri.kullanici.YorumYazController">
+
+    <VBox spacing="4">
+        <Label styleClass="ust-etiket" text="DEĞERLENDİRME"/>
+        <Label styleClass="baslik" text="Konaklamanızı değerlendirin"/>
+        <Label fx:id="otelBilgiEtiketi" styleClass="soluk"/>
+    </VBox>
+
+    <VBox styleClass="kart" spacing="16">
+        <VBox spacing="8">
+            <Label styleClass="form-etiket" text="PUANINIZ"/>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <HBox fx:id="yildizKutusu" alignment="CENTER_LEFT" spacing="6"/>
+                <Label fx:id="puanDurumEtiketi" styleClass="soluk" text="Puan seçin"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label styleClass="form-etiket" text="YORUMUNUZ"/>
+            <TextArea fx:id="metinAlani" prefRowCount="5" wrapText="true"
+                      promptText="Otel, oda ve hizmetler hakkındaki düşüncelerinizi paylaşın..."/>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button styleClass="btn-ikincil" text="Vazgeç" onAction="#vazgec"/>
+            <Button fx:id="gonderButonu" styleClass="btn-birincil" text="Gönder" onAction="#gonder"/>
+        </HBox>
     </VBox>
 </VBox>
