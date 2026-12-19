@@ -1,22 +1,62 @@
-/* Uygulamanın tek stil dosyası. FXML ve Java'da style="..." / setStyle kullanılmaz; sadece buradaki sınıflar. */
+/*
+ * Otel Zinciri - uygulamanın tek stil dosyası.
+ * FXML'de style="..." ve Java'da setStyle(...) kullanılmaz; sadece buradaki sınıflar.
+ * Yeni bir görünüm lazımsa önce buradaki sınıflara bak, yoksa İnci'ye söyle.
+ *
+ * Hızlı liste
+ *   Sayfa      : sayfa, icerik, bolum + bolum-mavi/-yesil/-pembe/-fume/-erik, blok
+ *   Kartlar    : kart (+ kart-mavi/-yesil/-pembe/-sari/-fume/-koyu/-erik), tiklanir
+ *   Yazı       : dev-baslik, baslik, bolum-basligi, alt-baslik, italik, vurgu-italik,
+ *                ust-etiket, kod-yazi, soluk, fiyat-buyuk, logo-buyuk, form-etiket, hata-yazisi
+ *   Butonlar   : btn-birincil, btn-vurgu, btn-ikincil, btn-acik, btn-tehlike, btn-ikon, metin-baglanti
+ *   Küçükler   : rozet(+renkler), etiket(+renkler), harf(+renkler), hata-kutusu, foto-yer
+ *   Özel       : arama-paneli, hap-alan, kisi-secici, anahtarlik(+renkler), anahtarlik-delik,
+ *                kemer, film-seridi, bilet-govde, bilet-kocan, barkod, fis, yorum-karti,
+ *                yorum-metni, damali-serit, dalga, harita-*, doluluk-yuksek
+ */
+
+/* ---------- Fontlar (fontlar/ klasöründe, OFL lisanslı) ---------- */
+@font-face { font-family: "Fraunces"; src: url("fontlar/Fraunces-Bold.ttf"); }
+@font-face { font-family: "Fraunces"; src: url("fontlar/Fraunces-Italic.ttf"); }
+@font-face { font-family: "DM Sans"; src: url("fontlar/DMSans-Regular.ttf"); }
+@font-face { font-family: "DM Sans"; src: url("fontlar/DMSans-Bold.ttf"); }
+@font-face { font-family: "Courier Prime"; src: url("fontlar/CourierPrime-Regular.ttf"); }
+@font-face { font-family: "Courier Prime"; src: url("fontlar/CourierPrime-Bold.ttf"); }
+@font-face { font-family: "Libre Barcode 39"; src: url("fontlar/LibreBarcode39-Regular.ttf"); }
 
 /* ---------- Renkler ---------- */
 .root {
-    -renk-ana: #1F3A5F;
-    -renk-ana-koyu: #162B47;
-    -renk-vurgu: #C9A227;
-    -renk-zemin: #F5F3EE;
-    -renk-yuzey: #FFFFFF;
-    -renk-cizgi: #E2DED6;
-    -renk-yazi: #1F2328;
-    -renk-yazi-soluk: #6B7280;
-    -renk-basari: #2E7D5B;
-    -renk-hata: #B3261E;
-    -renk-uyari: #B7791F;
+    /* palet */
+    -renk-mavi: #A6D8DD;
+    -renk-mavi-acik: #D3ECEE;
+    -renk-yesil: #C2D39A;
+    -renk-pembe: #E2B4BD;
+    -renk-krem: #EEE5E5;
+    -renk-sari: #EDDCB5;
+    -renk-fume: #5D5E60;
+    -renk-erik: #845C71;
+    -renk-erik-koyu: #66475A;
+    -renk-koyu: #2E2F31;
+    -renk-beyaz: #FFFFFF;
+    -renk-foto: #D7D6DC;
 
+    /* görev adları (eski adlar korunuyor) */
+    -renk-ana: -renk-koyu;
+    -renk-ana-koyu: #1F2021;
+    -renk-vurgu: -renk-erik;
+    -renk-zemin: -renk-krem;
+    -renk-yuzey: #F8F3F2;
+    -renk-cizgi: #E2D6D6;
+    -renk-yazi: -renk-koyu;
+    -renk-yazi-soluk: -renk-fume;
+    -renk-basari: #56702F;
+    -renk-hata: #9E4A5B;
+    -renk-uyari: #84682C;
+
+    -fx-font-family: "DM Sans";
     -fx-font-size: 13px;
-    -fx-accent: -renk-ana;
-    -fx-focus-color: -renk-ana;
+    -fx-accent: -renk-erik;
+    -fx-focus-color: -renk-erik;
     -fx-faint-focus-color: transparent;
 }
 
@@ -30,62 +70,158 @@
 }
 
 .icerik {
-    -fx-padding: 24;
-    -fx-spacing: 16;
+    -fx-padding: 32;
+    -fx-spacing: 20;
     -fx-background-color: -renk-zemin;
 }
 
+/* Büyük renkli bölümler (ana sayfadaki gibi) */
+.bolum {
+    -fx-padding: 64 32;
+    -fx-spacing: 24;
+}
+
+.bolum-mavi  { -fx-background-color: -renk-mavi; }
+.bolum-yesil { -fx-background-color: -renk-yesil; }
+.bolum-pembe { -fx-background-color: -renk-pembe; }
+.bolum-fume  { -fx-background-color: -renk-fume; }
+.bolum-erik  { -fx-background-color: -renk-erik; }
+
+.bolum-fume .label,
+.bolum-erik .label {
+    -fx-text-fill: -renk-krem;
+}
+
+/* Köşeleri çok yuvarlak büyük kutu (ana sayfanın mavi girişi) */
+.blok {
+    -fx-background-radius: 40;
+    -fx-padding: 28 44;
+    -fx-spacing: 20;
+}
+
+/* ---------- Kartlar ---------- */
 .kart {
     -fx-background-color: -renk-yuzey;
-    -fx-background-radius: 10;
-    -fx-border-color: -renk-cizgi;
-    -fx-border-radius: 10;
-    -fx-padding: 16;
-    -fx-spacing: 12;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 12, 0, 0, 2);
+    -fx-background-radius: 24;
+    -fx-border-color: transparent;
+    -fx-padding: 20;
+    -fx-spacing: 14;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.10), 24, 0, 0, 8);
+}
+
+.kart-mavi  { -fx-background-color: -renk-mavi; }
+.kart-yesil { -fx-background-color: -renk-yesil; }
+.kart-pembe { -fx-background-color: -renk-pembe; }
+.kart-sari  { -fx-background-color: -renk-sari; }
+.kart-fume  { -fx-background-color: -renk-fume; }
+.kart-koyu  { -fx-background-color: -renk-koyu; }
+.kart-erik  { -fx-background-color: -renk-erik; }
+
+.kart-fume .label,
+.kart-koyu .label,
+.kart-erik .label {
+    -fx-text-fill: -renk-krem;
+}
+
+.kart-fume .soluk,
+.kart-koyu .soluk,
+.kart-erik .soluk {
+    -fx-text-fill: #E6DFDF;
+}
+
+/* Tıklanabilen kart: üstüne gelince hafifçe kalkar */
+.tiklanir {
+    -fx-cursor: hand;
+}
+
+.tiklanir:hover {
+    -fx-translate-y: -3;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.18), 30, 0, 0, 12);
 }
 
 .giris-kart {
-    -fx-padding: 32;
+    -fx-padding: 36;
 }
 
 /* ---------- Yazı ---------- */
-.baslik {
-    -fx-font-size: 22px;
+.dev-baslik {
+    -fx-font-family: "Fraunces";
     -fx-font-weight: bold;
+    -fx-font-size: 72px;
+}
+
+.baslik {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 30px;
+}
+
+.bolum-basligi {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 40px;
 }
 
 .alt-baslik {
-    -fx-font-size: 15px;
+    -fx-font-family: "Fraunces";
     -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+.italik {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+}
+
+.vurgu-italik {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-text-fill: -renk-erik;
+}
+
+.ust-etiket {
+    -fx-font-family: "Courier Prime";
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: -renk-erik;
+}
+
+.kod-yazi {
+    -fx-font-family: "Courier Prime";
 }
 
 .soluk {
-    -fx-font-size: 12px;
+    -fx-font-size: 13px;
     -fx-text-fill: -renk-yazi-soluk;
     -fx-wrap-text: true;
 }
 
 .fiyat-buyuk {
-    -fx-font-size: 20px;
+    -fx-font-family: "Fraunces";
     -fx-font-weight: bold;
+    -fx-font-size: 26px;
     -fx-text-fill: -renk-vurgu;
 }
 
 .logo-buyuk {
-    -fx-font-size: 24px;
+    -fx-font-family: "Fraunces";
     -fx-font-weight: bold;
-    -fx-text-fill: -renk-ana;
+    -fx-font-size: 30px;
+    -fx-text-fill: -renk-koyu;
 }
 
 .bos-durum {
     -fx-text-fill: -renk-yazi-soluk;
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 15px;
     -fx-padding: 24 0;
 }
 
 .form-etiket {
     -fx-font-size: 12px;
-    -fx-text-fill: -renk-yazi-soluk;
+    -fx-font-weight: bold;
+    -fx-text-fill: -renk-yazi;
 }
 
 .hata-yazisi {
@@ -93,214 +229,740 @@
     -fx-text-fill: -renk-hata;
 }
 
+/* Form içinde gösterilen hata kutusu */
+.hata-kutusu {
+    -fx-background-color: -renk-pembe;
+    -fx-background-radius: 12;
+    -fx-padding: 10 14;
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+.hata-kutusu .label {
+    -fx-text-fill: #5E3349;
+}
+
 /* ---------- Üst bar ---------- */
 .ust-bar {
-    -fx-background-color: -renk-ana;
-    -fx-padding: 0 24;
-    -fx-pref-height: 56;
-    -fx-min-height: 56;
+    -fx-background-color: -renk-mavi;
+    -fx-background-radius: 0 0 28 28;
+    -fx-padding: 0 28;
+    -fx-pref-height: 68;
+    -fx-min-height: 68;
     -fx-alignment: center-left;
     -fx-spacing: 8;
 }
 
 .ust-bar .label {
-    -fx-text-fill: white;
+    -fx-text-fill: -renk-koyu;
 }
 
 .ust-bar .logo {
-    -fx-font-size: 18px;
+    -fx-font-family: "Fraunces";
     -fx-font-weight: bold;
-    -fx-text-fill: -renk-vurgu;
+    -fx-font-size: 22px;
+    -fx-text-fill: -renk-koyu;
 }
 
 .ust-bar .kullanici-adi {
     -fx-padding: 0 8 0 16;
-    -fx-opacity: 0.85;
-}
-
-.ust-link {
-    -fx-background-color: transparent;
-    -fx-text-fill: white;
-    -fx-padding: 6 12;
-    -fx-cursor: hand;
-}
-
-.ust-link:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.12);
-    -fx-background-radius: 8;
-}
-
-/* ---------- Metin bağlantısı (ör. "Ana sayfaya dön") ---------- */
-.metin-baglanti {
-    -fx-background-color: transparent;
-    -fx-text-fill: -renk-ana;
-    -fx-padding: 4 0;
-    -fx-cursor: hand;
-}
-
-.metin-baglanti:hover {
-    -fx-underline: true;
-}
-
-/* ---------- Yönetici yan menüsü ---------- */
-.yan-menu {
-    -fx-background-color: -renk-yuzey;
-    -fx-border-color: transparent -renk-cizgi transparent transparent;
-    -fx-padding: 16 0;
-    -fx-spacing: 2;
-    -fx-pref-width: 220;
-}
-
-.menu-oge {
-    -fx-background-color: transparent;
-    -fx-background-radius: 0;
-    -fx-alignment: center-left;
-    -fx-padding: 10 24;
-    -fx-text-fill: -renk-yazi;
-    -fx-cursor: hand;
-}
-
-.menu-oge:hover {
-    -fx-background-color: -renk-zemin;
-}
-
-.menu-oge-secili {
-    -fx-background-color: -renk-zemin;
-    -fx-border-color: transparent transparent transparent -renk-vurgu;
-    -fx-border-width: 0 0 0 3;
-    -fx-font-weight: bold;
 }
 
 /* ---------- Butonlar ---------- */
 .button {
-    -fx-background-radius: 8;
-    -fx-border-radius: 8;
-    -fx-padding: 8 16;
+    -fx-background-color: -renk-krem;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 10 20;
+    -fx-text-fill: -renk-yazi;
+    -fx-font-family: "DM Sans";
+    -fx-font-weight: bold;
     -fx-cursor: hand;
 }
 
+.button:hover {
+    -fx-background-color: #E4D8D8;
+}
+
+.button:focus-visible {
+    -fx-border-color: -renk-erik;
+    -fx-border-width: 2;
+}
+
 .btn-birincil {
-    -fx-background-color: -renk-ana;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
+    -fx-background-color: -renk-koyu;
+    -fx-text-fill: -renk-krem;
 }
 
 .btn-birincil:hover {
     -fx-background-color: -renk-ana-koyu;
 }
 
+.btn-vurgu {
+    -fx-background-color: -renk-erik;
+    -fx-text-fill: #F8F3F2;
+}
+
+.btn-vurgu:hover {
+    -fx-background-color: -renk-erik-koyu;
+}
+
 .btn-ikincil {
-    -fx-background-color: -renk-yuzey;
-    -fx-border-color: -renk-ana;
-    -fx-text-fill: -renk-ana;
+    -fx-background-color: transparent;
+    -fx-border-color: -renk-koyu;
+    -fx-border-width: 1.5;
+    -fx-text-fill: -renk-koyu;
 }
 
 .btn-ikincil:hover {
-    -fx-background-color: -renk-zemin;
+    -fx-background-color: rgba(46, 47, 49, 0.06);
+}
+
+/* Renkli zeminin üstünde açık renk buton */
+.btn-acik {
+    -fx-background-color: -renk-krem;
+    -fx-text-fill: -renk-erik;
+}
+
+.btn-acik:hover {
+    -fx-background-color: #FFFFFF;
 }
 
 .btn-tehlike {
-    -fx-background-color: -renk-yuzey;
+    -fx-background-color: transparent;
     -fx-border-color: -renk-hata;
+    -fx-border-width: 1.5;
     -fx-text-fill: -renk-hata;
 }
 
 .btn-tehlike:hover {
-    -fx-background-color: #FBEDEC;
+    -fx-background-color: #F4E1E5;
+}
+
+/* Yuvarlak ikon butonu (ok, oynat vb.) */
+.btn-ikon {
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-max-width: 44;
+    -fx-max-height: 44;
+    -fx-padding: 0;
+}
+
+.ust-link {
+    -fx-background-color: -renk-krem;
+    -fx-text-fill: -renk-koyu;
+    -fx-font-weight: normal;
+    -fx-padding: 8 16;
+}
+
+.ust-link:hover {
+    -fx-background-color: -renk-erik;
+    -fx-text-fill: -renk-krem;
+}
+
+/* Metin bağlantısı (ör. "Ana sayfaya dön") */
+.metin-baglanti {
+    -fx-background-color: transparent;
+    -fx-text-fill: -renk-erik-koyu;
+    -fx-padding: 4 0;
+}
+
+.metin-baglanti:hover {
+    -fx-background-color: transparent;
+    -fx-underline: true;
+}
+
+/* ---------- Yönetici yan menüsü ---------- */
+.yan-menu {
+    -fx-background-color: -renk-erik;
+    -fx-border-color: transparent;
+    -fx-padding: 28 0 28 20;
+    -fx-spacing: 6;
+    -fx-pref-width: 220;
+}
+
+.yan-menu .label {
+    -fx-text-fill: -renk-krem;
+}
+
+.menu-oge {
+    -fx-background-color: transparent;
+    -fx-background-radius: 999 0 0 999;
+    -fx-alignment: center-left;
+    -fx-padding: 12 20;
+    -fx-text-fill: -renk-krem;
+    -fx-font-weight: normal;
+}
+
+.menu-oge:hover {
+    -fx-background-color: rgba(238, 229, 229, 0.16);
+}
+
+.menu-oge-secili,
+.menu-oge-secili:hover {
+    -fx-background-color: -renk-krem;
+    -fx-text-fill: -renk-koyu;
+    -fx-font-weight: bold;
 }
 
 /* ---------- Giriş alanları ---------- */
 .text-field,
 .password-field,
-.combo-box,
-.date-picker,
-.spinner {
-    -fx-background-color: -renk-yuzey;
-    -fx-background-radius: 8;
-    -fx-border-color: -renk-cizgi;
-    -fx-border-radius: 8;
+.text-area {
+    -fx-background-color: -renk-cizgi, -renk-beyaz;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 14, 12.5;
+    -fx-padding: 10 14;
+    -fx-text-fill: -renk-yazi;
+    -fx-prompt-text-fill: #9A9B9E;
 }
 
 .text-field:focused,
 .password-field:focused,
-.combo-box:focused,
-.date-picker:focused,
-.spinner:focused {
-    -fx-border-color: -renk-ana;
+.text-area:focused {
+    -fx-background-color: -renk-erik, -renk-beyaz;
+    -fx-background-insets: 0, 2;
 }
 
-.text-field,
-.password-field {
-    -fx-padding: 8 10;
+.text-area .content {
+    -fx-background-color: transparent;
+}
+
+.combo-box-base,
+.spinner {
+    -fx-background-color: -renk-cizgi, -renk-beyaz;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 14, 12.5;
+    -fx-padding: 2 4;
+}
+
+.combo-box-base:focused,
+.spinner:focused {
+    -fx-background-color: -renk-erik, -renk-beyaz;
+    -fx-background-insets: 0, 2;
+}
+
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 12 0 6;
+}
+
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: -renk-erik;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 6 10;
+}
+
+.date-picker > .text-field,
+.spinner > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: transparent;
+}
+
+.spinner .increment-arrow,
+.spinner .decrement-arrow {
+    -fx-background-color: -renk-erik;
+}
+
+/* Açılan listeler */
+.combo-box-popup > .list-view {
+    -fx-background-color: -renk-beyaz;
+    -fx-background-radius: 14;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.18), 20, 0, 0, 6);
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12;
+    -fx-text-fill: -renk-yazi;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:selected {
+    -fx-background-color: -renk-krem;
+}
+
+/* Takvim açılır penceresi */
+.date-picker-popup {
+    -fx-background-color: -renk-beyaz;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.18), 20, 0, 0, 6);
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: -renk-mavi;
+    -fx-background-radius: 16 16 0 0;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: -renk-krem;
+}
+
+.date-picker-popup .today {
+    -fx-background-color: -renk-sari;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: -renk-erik;
+    -fx-text-fill: #F8F3F2;
+}
+
+.check-box > .box {
+    -fx-background-color: -renk-cizgi, -renk-beyaz;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 6, 5;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: -renk-erik;
+}
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: #F8F3F2;
+}
+
+.toggle-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-text-fill: -renk-yazi;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.toggle-button:hover {
+    -fx-background-color: rgba(46, 47, 49, 0.06);
+}
+
+.toggle-button:selected {
+    -fx-background-color: -renk-erik;
+    -fx-text-fill: #F8F3F2;
+}
+
+/* ---------- Arama paneli (ana sayfa ve oda arama) ---------- */
+.arama-paneli {
+    -fx-background-color: -renk-beyaz;
+    -fx-background-radius: 30;
+    -fx-padding: 14;
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.16), 40, 0, 0, 18);
+}
+
+/* İçindeki hap şeklindeki alan; içindeki kutular saydam olur */
+.hap-alan {
+    -fx-background-color: -renk-krem;
+    -fx-background-radius: 999;
+    -fx-padding: 6 18;
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+    -fx-min-height: 56;
+}
+
+.hap-alan .text-field,
+.hap-alan .combo-box-base,
+.hap-alan .spinner {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.kisi-secici {
+    -fx-spacing: 4;
+    -fx-alignment: center-left;
+}
+
+.kisi-secici .toggle-button {
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-padding: 0;
+}
+
+/* ---------- Küçük parçalar ---------- */
+.rozet {
+    -fx-padding: 3 10;
+    -fx-background-radius: 999;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.rozet-basari { -fx-background-color: #E3EBD2; -fx-text-fill: -renk-basari; }
+.rozet-hata   { -fx-background-color: #F4E1E5; -fx-text-fill: -renk-hata; }
+.rozet-uyari  { -fx-background-color: -renk-sari; -fx-text-fill: -renk-uyari; }
+.rozet-mavi   { -fx-background-color: -renk-mavi; -fx-text-fill: -renk-koyu; }
+.rozet-yesil  { -fx-background-color: -renk-yesil; -fx-text-fill: -renk-koyu; }
+.rozet-pembe  { -fx-background-color: -renk-pembe; -fx-text-fill: -renk-koyu; }
+.rozet-sari   { -fx-background-color: -renk-sari; -fx-text-fill: -renk-koyu; }
+.rozet-koyu   { -fx-background-color: -renk-koyu; -fx-text-fill: -renk-krem; }
+.rozet-erik   { -fx-background-color: -renk-erik; -fx-text-fill: #F8F3F2; }
+
+/* Olanak / özellik etiketi */
+.etiket {
+    -fx-background-color: -renk-krem;
+    -fx-background-radius: 999;
+    -fx-padding: 6 12;
+    -fx-font-size: 12px;
+}
+
+.etiket-mavi    { -fx-background-color: -renk-mavi; }
+.etiket-yesil   { -fx-background-color: -renk-yesil; }
+.etiket-pembe   { -fx-background-color: -renk-pembe; }
+.etiket-sari    { -fx-background-color: -renk-sari; }
+.etiket-cizgili {
+    -fx-background-color: transparent;
+    -fx-border-color: -renk-cizgi;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 999;
+}
+
+/* Harfli yuvarlak (harita ve liste eşleşmesi, adımlar) */
+.harf {
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
+    -fx-background-radius: 18;
+    -fx-alignment: center;
+    -fx-font-family: "Courier Prime";
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+.harf-erik  { -fx-background-color: -renk-erik;  -fx-text-fill: #F8F3F2; }
+.harf-mavi  { -fx-background-color: -renk-mavi;  -fx-text-fill: -renk-koyu; }
+.harf-sari  { -fx-background-color: -renk-sari;  -fx-text-fill: -renk-koyu; }
+.harf-pembe { -fx-background-color: -renk-pembe; -fx-text-fill: -renk-koyu; }
+.harf-koyu  { -fx-background-color: -renk-koyu;  -fx-text-fill: -renk-krem; }
+
+/* Fotoğraf yüklenene kadar görünen gri alan */
+.foto-yer {
+    -fx-background-color: -renk-foto;
+    -fx-background-radius: 20;
+}
+
+/* Kemer şekli (üstü yarım daire). Fotoğrafı da kırpmak için Java'da clip gerekir. */
+.kemer {
+    -fx-background-radius: 999 999 28 28;
+}
+
+/* ---------- Anahtarlık (oda tipleri) ---------- */
+.anahtarlik {
+    -fx-background-radius: 80 80 18 18;
+    -fx-padding: 30 16 18 16;
+    -fx-spacing: 4;
+    -fx-alignment: top-center;
+    -fx-min-width: 160;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.18), 18, 0, 0, 8);
+}
+
+.anahtarlik-mavi  { -fx-background-color: -renk-mavi; }
+.anahtarlik-erik  { -fx-background-color: -renk-erik; }
+.anahtarlik-yesil { -fx-background-color: -renk-yesil; }
+.anahtarlik-pembe { -fx-background-color: -renk-pembe; }
+
+.anahtarlik-erik .label {
+    -fx-text-fill: #F8F3F2;
+}
+
+/* Anahtarlığın üstündeki delik (Circle) */
+.anahtarlik-delik {
+    -fx-fill: -renk-krem;
+}
+
+/* ---------- Film şeridi (otel detay galerisi) ---------- */
+.film-seridi {
+    -fx-background-color: -renk-koyu;
+    -fx-background-radius: 8;
+    -fx-padding: 22 14;
+    -fx-spacing: 10;
+    -fx-alignment: center;
+    -fx-border-color: -renk-krem;
+    -fx-border-style: segments(0.1, 14) line-cap round;
+    -fx-border-width: 5 0 5 0;
+    -fx-border-insets: 7 10 7 10;
+}
+
+/* ---------- Bilet (rezervasyon sonrası) ---------- */
+.bilet-govde {
+    -fx-background-color: -renk-fume;
+    -fx-background-radius: 22 0 0 22;
+    -fx-padding: 26 32;
+    -fx-spacing: 18;
+}
+
+.bilet-govde .label {
+    -fx-text-fill: -renk-krem;
+}
+
+.bilet-kocan {
+    -fx-background-color: -renk-beyaz;
+    -fx-background-radius: 0 22 22 0;
+    -fx-border-color: -renk-cizgi;
+    -fx-border-style: segments(6, 6);
+    -fx-border-width: 0 0 0 3;
+    -fx-padding: 26 22;
+    -fx-spacing: 10;
+}
+
+/* Barkod: metni *R0042* gibi yıldızların arasına yaz */
+.barkod {
+    -fx-font-family: "Libre Barcode 39";
+    -fx-font-size: 58px;
+    -fx-text-fill: -renk-koyu;
+}
+
+/* ---------- Fiş (fiyat dökümü) ---------- */
+.fis {
+    -fx-background-color: -renk-beyaz;
+    -fx-padding: 20;
+    -fx-spacing: 8;
+    -fx-effect: dropshadow(gaussian, rgba(46, 47, 49, 0.22), 30, 0, 0, 12);
+}
+
+.fis .label {
+    -fx-font-family: "Courier Prime";
+}
+
+/* ---------- Yorumlar ---------- */
+.yorum-karti {
+    -fx-background-radius: 26;
+    -fx-padding: 22;
+    -fx-spacing: 10;
+    -fx-pref-width: 330;
+    -fx-min-width: 330;
+}
+
+.yorum-metni {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 18px;
+    -fx-wrap-text: true;
+}
+
+/* ---------- Süsler ---------- */
+/* Damalı şerit: yüksekliği 28 olan boş bir Region */
+.damali-serit {
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-max-height: 28;
+    -fx-background-color:
+        linear-gradient(from 0px 0px to 28px 0px, repeat, -renk-erik 50%, -renk-krem 50%),
+        linear-gradient(from 14px 0px to 42px 0px, repeat, -renk-erik 50%, -renk-krem 50%);
+    -fx-background-insets: 0 0 14 0, 14 0 0 0;
+}
+
+/* Dalgalı çizgi: SVGPath'e verilir */
+.dalga {
+    -fx-fill: transparent;
+    -fx-stroke: -renk-krem;
+    -fx-stroke-width: 2;
+}
+
+.dalga-koyu {
+    -fx-fill: transparent;
+    -fx-stroke: -renk-koyu;
+    -fx-stroke-width: 1.5;
+    -fx-opacity: 0.35;
+}
+
+/* ---------- Harita (ana sayfa) ---------- */
+.harita-zemin {
+    -fx-background-color: -renk-mavi-acik;
+    -fx-background-radius: 30;
+}
+
+.harita-kara {
+    -fx-fill: #F6EFEA;
+    -fx-stroke: #D3A3AE;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-join: round;
+}
+
+.harita-rota {
+    -fx-fill: transparent;
+    -fx-stroke: -renk-erik;
+    -fx-stroke-width: 2;
+    -fx-stroke-dash-array: 4 7;
+}
+
+.harita-pin {
+    -fx-stroke: -renk-krem;
+    -fx-stroke-width: 4;
+    -fx-cursor: hand;
+}
+
+.harita-pin-erik { -fx-fill: -renk-erik; }
+.harita-pin-mavi { -fx-fill: -renk-mavi; }
+.harita-pin-sari { -fx-fill: -renk-sari; }
+.harita-pin-koyu { -fx-fill: -renk-koyu; }
+
+/* ---------- İlerleme ve doluluk çubukları ---------- */
+.progress-bar > .track {
+    -fx-background-color: -renk-krem;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -renk-mavi;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-padding: 6;
+}
+
+.doluluk-yuksek > .bar {
+    -fx-background-color: -renk-erik;
 }
 
 /* ---------- Tablolar ---------- */
 .table-view {
-    -fx-background-color: -renk-yuzey;
-    -fx-border-color: -renk-cizgi;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-background-color: -renk-beyaz;
+    -fx-background-insets: 0;
+    -fx-background-radius: 18;
+    -fx-border-color: transparent;
+    -fx-padding: 6;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view:focused {
+    -fx-background-color: -renk-beyaz;
+    -fx-background-insets: 0;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: -renk-zemin;
+    -fx-background-color: -renk-krem;
+    -fx-background-radius: 12;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
 }
 
 .table-view .column-header .label {
     -fx-font-weight: bold;
     -fx-text-fill: -renk-yazi-soluk;
+    -fx-alignment: center-left;
+}
+
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -renk-krem transparent;
+    -fx-cell-size: 40;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #FBF7F6;
 }
 
 .table-row-cell:selected {
-    -fx-background-color: rgba(31, 58, 95, 0.12);
+    -fx-background-color: -renk-mavi-acik;
 }
 
 .table-row-cell:selected .text {
     -fx-fill: -renk-yazi;
 }
 
-/* ---------- Durum rozetleri ---------- */
-.rozet {
-    -fx-padding: 2 10;
+/* ---------- Kaydırma ---------- */
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: rgba(93, 94, 96, 0.35);
     -fx-background-radius: 999;
-    -fx-font-size: 11px;
+    -fx-background-insets: 3;
+}
+
+.scroll-bar > .increment-button,
+.scroll-bar > .decrement-button {
+    -fx-padding: 0;
+}
+
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ---------- Grafikler (gelir raporu) ---------- */
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: -renk-cizgi;
+}
+
+.chart-title {
+    -fx-font-family: "Fraunces";
     -fx-font-weight: bold;
+    -fx-font-size: 18px;
 }
 
-.rozet-basari {
-    -fx-background-color: #E3F1EA;
-    -fx-text-fill: -renk-basari;
+.chart-legend {
+    -fx-background-color: transparent;
 }
 
-.rozet-hata {
-    -fx-background-color: #F6DEDC;
-    -fx-text-fill: -renk-hata;
+.axis {
+    -fx-tick-label-fill: -renk-yazi-soluk;
 }
 
-.rozet-uyari {
-    -fx-background-color: #F6EBD8;
-    -fx-text-fill: -renk-uyari;
-}
+.default-color0.chart-bar { -fx-bar-fill: -renk-erik;  -fx-background-radius: 8 8 0 0; }
+.default-color1.chart-bar { -fx-bar-fill: -renk-mavi;  -fx-background-radius: 8 8 0 0; }
+.default-color2.chart-bar { -fx-bar-fill: -renk-yesil; -fx-background-radius: 8 8 0 0; }
+.default-color3.chart-bar { -fx-bar-fill: -renk-pembe; -fx-background-radius: 8 8 0 0; }
 
 /* ---------- Doluluk takvimi ---------- */
 .takvim-hucre {
     -fx-min-width: 36;
     -fx-min-height: 28;
     -fx-alignment: center;
+    -fx-background-radius: 8;
     -fx-border-color: -renk-yuzey;
 }
 
 .takvim-dolu {
-    -fx-background-color: #F3D4D1;
+    -fx-background-color: -renk-pembe;
 }
 
 .takvim-bos {
-    -fx-background-color: #DCEFE5;
+    -fx-background-color: #E3EBD2;
 }
 
 .takvim-bugun {
-    -fx-border-color: -renk-vurgu;
+    -fx-border-color: -renk-erik;
     -fx-border-width: 2;
+    -fx-border-radius: 8;
+}
+
+/* ---------- İpucu ---------- */
+.tooltip {
+    -fx-background-color: -renk-koyu;
+    -fx-background-radius: 10;
+    -fx-text-fill: -renk-krem;
+    -fx-font-family: "DM Sans";
+    -fx-font-size: 12px;
 }
 
 /* ---------- Uyarı pencereleri (Bildirim) ---------- */
@@ -308,6 +970,21 @@
     -fx-background-color: -renk-yuzey;
 }
 
+.bildirim > .header-panel {
+    -fx-background-color: -renk-mavi;
+}
+
+.bildirim > .header-panel .label {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+}
+
 .bildirim .content.label {
     -fx-padding: 16;
+}
+
+.bildirim > .button-bar > .container > .button:default {
+    -fx-background-color: -renk-koyu;
+    -fx-text-fill: -renk-krem;
 }
