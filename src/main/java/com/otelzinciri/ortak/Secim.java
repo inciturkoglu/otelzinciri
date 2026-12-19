@@ -14,6 +14,8 @@ public class Secim {
     public static LocalDate cikis;
     public static int kisiSayisi;
     public static Rezervasyon sonRezervasyon;
+    /** Girişten sonra dönülecek ekran (EkranYoneticisi.girisGerekiyorMu doldurur). */
+    public static String girisSonrasiEkran;
 
     private Secim() {
     }
@@ -25,5 +27,6 @@ public class Secim {
         cikis = null;
         kisiSayisi = 0;
         sonRezervasyon = null;
+        girisSonrasiEkran = null;
     }
 }

@@ -10,6 +10,6 @@ public class Musteri extends Kullanici {
 
     @Override
     public String anaEkran() {
-        return EkranYoneticisi.ODA_ARAMA;
+        return EkranYoneticisi.KESFET;
     }
 }

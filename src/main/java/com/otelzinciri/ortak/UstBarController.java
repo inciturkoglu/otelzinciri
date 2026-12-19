@@ -9,26 +9,42 @@ import javafx.scene.control.Label;
 public class UstBarController {
 
     @FXML
-    private Label kullaniciEtiketi;
-    @FXML
     private Button kesfetButonu;
     @FXML
     private Button odaAraButonu;
     @FXML
     private Button rezervasyonlarimButonu;
+    @FXML
+    private Label kullaniciEtiketi;
+    @FXML
+    private Button girisButonu;
+    @FXML
+    private Button kayitButonu;
+    @FXML
+    private Button cikisButonu;
 
     @FXML
     private void initialize() {
         Kullanici aktif = Servisler.oturum().aktifKullanici();
-        kullaniciEtiketi.setText(aktif == null ? "" : aktif.getAdSoyad());
+        boolean girisYapildi = aktif != null;
+        boolean musteriMi = aktif instanceof Musteri;
+        boolean yoneticiDegil = !girisYapildi || musteriMi;
 
-        boolean musteri = aktif instanceof Musteri;
-        kesfetButonu.setVisible(musteri);
-        kesfetButonu.setManaged(musteri);
-        odaAraButonu.setVisible(musteri);
-        odaAraButonu.setManaged(musteri);
-        rezervasyonlarimButonu.setVisible(musteri);
-        rezervasyonlarimButonu.setManaged(musteri);
+        goster(kesfetButonu, yoneticiDegil);
+        goster(odaAraButonu, yoneticiDegil);
+        goster(rezervasyonlarimButonu, musteriMi);
+        goster(girisButonu, !girisYapildi);
+        goster(kayitButonu, !girisYapildi);
+        goster(cikisButonu, girisYapildi);
+
+        kullaniciEtiketi.setText(girisYapildi ? aktif.getAdSoyad() : "");
+        kullaniciEtiketi.setVisible(girisYapildi);
+        kullaniciEtiketi.setManaged(girisYapildi);
+    }
+
+    private void goster(Button buton, boolean gorunsun) {
+        buton.setVisible(gorunsun);
+        buton.setManaged(gorunsun);
     }
 
     @FXML
@@ -47,9 +63,21 @@ public class UstBarController {
     }
 
     @FXML
+    private void girisYap() {
+        Secim.girisSonrasiEkran = null;
+        EkranYoneticisi.ac(EkranYoneticisi.GIRIS);
+    }
+
+    @FXML
+    private void kayitOl() {
+        Secim.girisSonrasiEkran = null;
+        EkranYoneticisi.ac(EkranYoneticisi.KAYIT);
+    }
+
+    @FXML
     private void cikis() {
         Servisler.oturum().cikisYap();
         Secim.temizle();
-        EkranYoneticisi.ac(EkranYoneticisi.GIRIS);
+        EkranYoneticisi.ac(EkranYoneticisi.KESFET);
     }
 }
