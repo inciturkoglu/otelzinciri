@@ -77,6 +77,20 @@ public class EkranYoneticisi {
         pencere.showAndWait();
     }
 
+    /**
+     * Giriş isteyen bir işlemden önce çağrılır. Kullanıcı giriş yapmamışsa dönülecek ekranı
+     * Secim.girisSonrasiEkran'a yazar, giriş ekranını açar ve true döner; giriş yapılmışsa false döner.
+     * Kullanım: if (EkranYoneticisi.girisGerekiyorMu(EkranYoneticisi.REZERVASYON_ONAY)) { return; }
+     */
+    public static boolean girisGerekiyorMu(String donulecekEkran) {
+        if (Servisler.oturum().aktifKullanici() != null) {
+            return false;
+        }
+        Secim.girisSonrasiEkran = donulecekEkran;
+        ac(GIRIS);
+        return true;
+    }
+
     public static Stage anaPencere() {
         return anaPencere;
     }
