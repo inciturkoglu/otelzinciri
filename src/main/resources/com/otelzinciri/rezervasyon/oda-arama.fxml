@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.otelzinciri.rezervasyon.OdaAramaController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
@@ -12,8 +12,27 @@
             <Label styleClass="baslik" text="Oda ara"/>
             <Label styleClass="soluk" text="Şehir, tarih ve kişi sayısı seçip boş odaları bulun."/>
             <VBox styleClass="kart">
-                <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (Ayşe)."/>
+                <HBox spacing="12" alignment="BOTTOM_LEFT">
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Şehir"/>
+                        <ComboBox fx:id="sehirKutusu"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Giriş tarihi"/>
+                        <DatePicker fx:id="girisTarihi"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Çıkış tarihi"/>
+                        <DatePicker fx:id="cikisTarihi"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="Kişi sayısı"/>
+                        <Spinner fx:id="kisiSpinner" min="1" max="10" initialValue="2"/>
+                    </VBox>
+                    <Button text="Ara" styleClass="btn-birincil" onAction="#ara"/>
+                </HBox>
             </VBox>
+            <VBox fx:id="sonucKutusu" spacing="12"/>
         </VBox>
     </center>
 </BorderPane>
