@@ -3,38 +3,48 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.otelzinciri.rezervasyon.OdaAramaController">
+<!-- Oda arama (Ayşe). Üstte arama paneli, altta bilet koçanı şeklinde sonuç kartları (kartlar Java'da üretilir). -->
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.rezervasyon.OdaAramaController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
     <center>
-        <VBox styleClass="icerik">
-            <Label styleClass="baslik" text="Oda ara"/>
-            <Label styleClass="soluk" text="Şehir, tarih ve kişi sayısı seçip boş odaları bulun."/>
-            <VBox styleClass="kart">
-                <HBox spacing="12" alignment="BOTTOM_LEFT">
-                    <VBox spacing="4">
-                        <Label styleClass="form-etiket" text="Şehir"/>
-                        <ComboBox fx:id="sehirKutusu"/>
-                    </VBox>
-                    <VBox spacing="4">
-                        <Label styleClass="form-etiket" text="Giriş tarihi"/>
-                        <DatePicker fx:id="girisTarihi"/>
-                    </VBox>
-                    <VBox spacing="4">
-                        <Label styleClass="form-etiket" text="Çıkış tarihi"/>
-                        <DatePicker fx:id="cikisTarihi"/>
-                    </VBox>
-                    <VBox spacing="4">
-                        <Label styleClass="form-etiket" text="Kişi sayısı"/>
-                        <Spinner fx:id="kisiSpinner" min="1" max="10" initialValue="2"/>
-                    </VBox>
-                    <Button text="Ara" styleClass="btn-birincil" onAction="#ara"/>
+        <ScrollPane fitToWidth="true" styleClass="sayfa">
+            <VBox styleClass="icerik">
+                <VBox>
+                    <Label fx:id="ozetEtiketi" styleClass="ozet-italik" text="Şehrini, tarihini ve kişi sayını seç"/>
+                    <Label fx:id="baslikEtiketi" styleClass="baslik-buyuk" text="Oda ara"/>
+                </VBox>
+
+                <HBox styleClass="arama-paneli">
+                    <HBox styleClass="hap-alan" HBox.hgrow="ALWAYS">
+                        <VBox>
+                            <Label styleClass="hap-etiket" text="ŞEHİR"/>
+                            <ComboBox fx:id="sehirKutusu" prefWidth="150"/>
+                        </VBox>
+                    </HBox>
+                    <HBox styleClass="hap-alan" HBox.hgrow="ALWAYS">
+                        <VBox>
+                            <Label styleClass="hap-etiket" text="GİRİŞ"/>
+                            <DatePicker fx:id="girisTarihi" prefWidth="130"/>
+                        </VBox>
+                        <Label styleClass="ok-isareti" text="→"/>
+                        <VBox>
+                            <Label styleClass="hap-etiket" text="ÇIKIŞ"/>
+                            <DatePicker fx:id="cikisTarihi" prefWidth="130"/>
+                        </VBox>
+                    </HBox>
+                    <HBox styleClass="hap-alan">
+                        <Label styleClass="hap-etiket" text="KİŞİ"/>
+                        <Spinner fx:id="kisiSpinner" styleClass="split-arrows-horizontal, kisi-spinner"
+                                 min="1" max="10" initialValue="2" prefWidth="130"/>
+                    </HBox>
+                    <Button text="Ara" styleClass="btn-birincil, btn-buyuk" onAction="#ara"/>
                 </HBox>
+
+                <VBox fx:id="sonucKutusu" spacing="18"/>
             </VBox>
-            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-                <VBox fx:id="sonucKutusu" spacing="12"/>
-            </ScrollPane>
-        </VBox>
+        </ScrollPane>
     </center>
 </BorderPane>

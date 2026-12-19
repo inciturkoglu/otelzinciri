@@ -6,16 +6,23 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 import com.otelzinciri.ortak.Bildirim;
 import com.otelzinciri.ortak.EkranYoneticisi;
 import com.otelzinciri.ortak.Format;
+import com.otelzinciri.ortak.Gorsel;
 import com.otelzinciri.ortak.Secim;
 import com.otelzinciri.ortak.Servisler;
 import com.otelzinciri.otel.Oda;
+import com.otelzinciri.otel.OdaTipi;
 
 public class OdaAramaController {
 
@@ -33,6 +40,12 @@ public class OdaAramaController {
 
     @FXML
     private VBox sonucKutusu;
+
+    @FXML
+    private Label ozetEtiketi;
+
+    @FXML
+    private Label baslikEtiketi;
 
     @FXML
     public void initialize() {
@@ -83,6 +96,10 @@ public class OdaAramaController {
 
         List<Oda> odalar = Servisler.rezervasyon().musaitOdalariBul(sehir, giris, cikis, kisi);
 
+        long gece = ChronoUnit.DAYS.between(giris, cikis);
+        ozetEtiketi.setText(gece + " gece, " + kisi + " kişi");
+        baslikEtiketi.setText(sehir + " · " + odalar.size() + " boş oda");
+
         if (odalar.isEmpty()) {
             Label bos = new Label("Bu tarihlerde boş oda bulunamadı. Başka bir tarih ya da şehir deneyin.");
             bos.getStyleClass().add("bos-durum");
@@ -90,30 +107,86 @@ public class OdaAramaController {
             return;
         }
 
-        for (Oda oda : odalar) {
-            sonucKutusu.getChildren().add(kartOlustur(oda, giris, cikis, kisi));
+        for (int i = 0; i < odalar.size(); i++) {
+            sonucKutusu.getChildren().add(kartOlustur(odalar.get(i), giris, cikis, kisi, i));
         }
     }
 
-    private VBox kartOlustur(Oda oda, LocalDate giris, LocalDate cikis, int kisi) {
-        VBox kart = new VBox(6);
-        kart.getStyleClass().add("kart");
+    /**
+     * Bir sonucu bilet koçanı şeklinde kart olarak çizer:
+     * solda fotoğraf, ortada oda bilgisi, delikli çizgi, sağda fiyat ve buton.
+     */
+    private HBox kartOlustur(Oda oda, LocalDate giris, LocalDate cikis, int kisi, int sira) {
+        // Sol: otelin fotoğrafı (yoksa gri alan)
+        VBox fotoKutusu = new VBox(Gorsel.foto(oda.getOtel().getGorsel(), 190, 150, 16));
+        fotoKutusu.getStyleClass().add("sonuc-foto");
 
-        Label baslik = new Label(oda.getOtel().getAd() + " - Oda " + oda.getOdaNo());
-        baslik.getStyleClass().add("alt-baslik");
+        // Orta: otel, oda, tip, kapasite, özellikler
+        Label baslik = new Label(oda.getOtel().getAd() + " · Oda " + oda.getOdaNo());
+        baslik.getStyleClass().add("satir-baslik-buyuk");
+        Label tip = new Label(tipYazisi(oda.getTip()));
+        tip.getStyleClass().addAll("rozet", tipRozeti(oda.getTip()));
+        HBox baslikSatiri = new HBox(10, baslik, tip);
+        baslikSatiri.getStyleClass().add("ortala-sol");
 
-        Label detay = new Label(oda.getTip() + ", " + oda.getKapasite() + " kişilik");
+        Label detay = new Label(tipYazisi(oda.getTip()) + ", " + oda.getKapasite() + " kişilik");
         detay.getStyleClass().add("soluk");
 
-        Label fiyat = new Label(Format.para(oda.getTabanFiyat()) + " / gece (taban fiyat)");
-        fiyat.getStyleClass().add("fiyat-buyuk");
+        FlowPane ozellikler = new FlowPane(6, 6);
+        for (String ozellik : oda.getOzellikler()) {
+            Label etiket = new Label(ozellik);
+            etiket.getStyleClass().addAll("etiket", "etiket-cizgili");
+            ozellikler.getChildren().add(etiket);
+        }
+        Region bosluk = new Region();
+        VBox.setVgrow(bosluk, Priority.ALWAYS);
 
+        VBox orta = new VBox(8, baslikSatiri, detay, bosluk, ozellikler);
+        orta.getStyleClass().add("sonuc-orta");
+        HBox.setHgrow(orta, Priority.ALWAYS);
+
+        // Delikli çizgi (bilet koçanı)
+        Region delik = new Region();
+        delik.getStyleClass().add("delik-cizgi");
+
+        // Sağ: gecelik fiyat ve buton
+        Label ustYazi = new Label("GECELİK");
+        ustYazi.getStyleClass().add("ust-etiket-koyu");
+        Label fiyat = new Label(Format.para(oda.getTabanFiyat()));
+        fiyat.getStyleClass().add("fiyat-koyu");
+        Label altYazi = new Label("taban fiyat");
+        altYazi.getStyleClass().add("soluk");
+        Region bosluk2 = new Region();
+        VBox.setVgrow(bosluk2, Priority.ALWAYS);
         Button yap = new Button("Rezervasyon yap");
-        yap.getStyleClass().add("btn-birincil");
+        yap.getStyleClass().add("btn-vurgu");
         yap.setOnAction(e -> rezervasyonaGec(oda, giris, cikis, kisi));
 
-        kart.getChildren().addAll(baslik, detay, fiyat, yap);
+        VBox sag = new VBox(4, ustYazi, fiyat, altYazi, bosluk2, yap);
+        sag.getStyleClass().add("kocan");
+
+        HBox kart = new HBox(fotoKutusu, orta, delik, sag);
+        kart.getStyleClass().add("sonuc-karti");
+        if (sira % 2 == 1) {
+            kart.getStyleClass().add("sonuc-karti-pembe"); // her ikinci kart pembe
+        }
         return kart;
+    }
+
+    private String tipYazisi(OdaTipi tip) {
+        return switch (tip) {
+            case STANDART -> "Standart";
+            case AILE -> "Aile odası";
+            case SUIT -> "Suit";
+        };
+    }
+
+    private String tipRozeti(OdaTipi tip) {
+        return switch (tip) {
+            case STANDART -> "rozet-mavi";
+            case AILE -> "rozet-yesil";
+            case SUIT -> "rozet-sari";
+        };
     }
 
     private void rezervasyonaGec(Oda oda, LocalDate giris, LocalDate cikis, int kisi) {
