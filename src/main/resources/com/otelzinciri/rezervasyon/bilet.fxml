@@ -4,17 +4,76 @@
 <?import javafx.scene.layout.*?>
 
 <!-- Rezervasyon bileti (Ayşe). Hangi rezervasyon: Secim.sonRezervasyon -->
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.rezervasyon.BiletController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
     <center>
-        <VBox styleClass="icerik">
-            <Label styleClass="baslik" text="Rezervasyonunuz hazır"/>
-            <Label styleClass="soluk" text="Biletinizi kaydedebilir ya da yazdırabilirsiniz."/>
-            <VBox styleClass="kart">
-                <Label styleClass="bos-durum" text="Bilet burada olacak (Ayşe)."/>
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <VBox styleClass="bolum,bolum-yesil" alignment="TOP_CENTER" spacing="28">
+                <VBox alignment="CENTER" spacing="2">
+                    <Label styleClass="vurgu-italik" text="yerin ayrıldı!"/>
+                    <Label styleClass="bolum-basligi" text="İşte biletin"/>
+                </VBox>
+
+                <HBox fx:id="biletKarti" maxWidth="900">
+                    <VBox styleClass="bilet-govde" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="alt-baslik" text="Otel Zinciri"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label styleClass="ust-etiket" text="KONAKLAMA KARTI"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <VBox>
+                                <Label styleClass="ust-etiket" text="GİRİŞ"/>
+                                <Label fx:id="girisEtiketi" styleClass="bolum-basligi"/>
+                                <Label fx:id="girisGunEtiketi" styleClass="soluk"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="geceEtiketi" styleClass="rozet,rozet-erik"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <VBox alignment="TOP_RIGHT">
+                                <Label styleClass="ust-etiket" text="ÇIKIŞ"/>
+                                <Label fx:id="cikisEtiketi" styleClass="bolum-basligi"/>
+                                <Label fx:id="cikisGunEtiketi" styleClass="soluk"/>
+                            </VBox>
+                        </HBox>
+                        <HBox spacing="32">
+                            <VBox>
+                                <Label styleClass="ust-etiket" text="OTEL"/>
+                                <Label fx:id="otelEtiketi" styleClass="alt-baslik"/>
+                            </VBox>
+                            <VBox>
+                                <Label styleClass="ust-etiket" text="ODA"/>
+                                <Label fx:id="odaEtiketi" styleClass="alt-baslik"/>
+                            </VBox>
+                            <VBox>
+                                <Label styleClass="ust-etiket" text="MİSAFİR"/>
+                                <Label fx:id="misafirEtiketi" styleClass="alt-baslik"/>
+                            </VBox>
+                            <VBox>
+                                <Label styleClass="ust-etiket" text="TOPLAM"/>
+                                <Label fx:id="fiyatEtiketi" styleClass="alt-baslik"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <VBox styleClass="bilet-kocan" minWidth="260" maxWidth="260">
+                        <Label styleClass="rozet,rozet-erik" text="ONAYLANDI"/>
+                        <Label styleClass="ust-etiket" text="REZERVASYON NO"/>
+                        <Label fx:id="noEtiketi" styleClass="baslik"/>
+                        <Label fx:id="barkodEtiketi" styleClass="barkod"/>
+                        <Label styleClass="soluk" wrapText="true" text="Resepsiyonda bu numarayı söylemen yeterli."/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER">
+                    <Button text="Rezervasyonlarıma git" styleClass="btn-birincil" onAction="#rezervasyonlarim"/>
+                    <Button text="Keşfet'e dön" styleClass="btn-ikincil" onAction="#kesfet"/>
+                    <Button text="Yazdır" styleClass="btn-ikincil" onAction="#yazdir"/>
+                </HBox>
             </VBox>
-        </VBox>
+        </ScrollPane>
     </center>
 </BorderPane>
