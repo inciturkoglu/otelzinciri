@@ -3,7 +3,6 @@ package com.otelzinciri.otel;
 import java.util.ArrayList;
 import java.util.List;
 
-// BAŞLANGIÇ: Sözleşmedeki getter'lar hazır. Alt sınıfları (StandartOda, AileOdasi, Suit) ve gerisini İnci yazacak.
 public abstract class Oda {
 
     private final Otel otel;
