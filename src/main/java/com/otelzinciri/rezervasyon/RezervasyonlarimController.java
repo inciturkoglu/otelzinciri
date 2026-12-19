@@ -10,6 +10,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import com.otelzinciri.ortak.EkranYoneticisi;
+import com.otelzinciri.ortak.Secim;
 
 public class RezervasyonlarimController {
 
@@ -32,7 +34,8 @@ public class RezervasyonlarimController {
         List<Rezervasyon> liste = Servisler.rezervasyon().musterininRezervasyonlari(musteri);
 
         if (liste.isEmpty()) {
-            listeKutusu.getChildren().add(bosYazi("Henüz rezervasyonunuz yok. Oda ara ekranından yeni bir rezervasyon yapabilirsiniz."));
+            listeKutusu.getChildren()
+                    .add(bosYazi("Henüz rezervasyonunuz yok. Oda ara ekranından yeni bir rezervasyon yapabilirsiniz."));
             return;
         }
         for (Rezervasyon r : liste) {
@@ -64,6 +67,12 @@ public class RezervasyonlarimController {
             iptal.setOnAction(e -> iptalEt(r));
             kart.getChildren().add(iptal);
         }
+        if (Servisler.yorum().yorumYapabilirMi(r)) {
+            Button yorum = new Button("Yorum yap");
+            yorum.getStyleClass().add("btn-ikincil");
+            yorum.setOnAction(e -> yorumYap(r));
+            kart.getChildren().add(yorum);
+        }
         return kart;
     }
 
@@ -77,6 +86,12 @@ public class RezervasyonlarimController {
         } catch (OtelSistemiException e) {
             Bildirim.hata(e.getMessage());
         }
+        listeyiYenile();
+    }
+
+    private void yorumYap(Rezervasyon r) {
+        Secim.sonRezervasyon = r;
+        EkranYoneticisi.pencereAc(EkranYoneticisi.YORUM_YAZ, "Yorum yap");
         listeyiYenile();
     }
 

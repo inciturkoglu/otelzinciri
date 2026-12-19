@@ -41,6 +41,19 @@ public class OdaAramaController {
         if (Secim.seciliOtel != null) {
             sehirKutusu.setValue(Secim.seciliOtel.getSehir());
         }
+        if (Secim.giris != null) {
+            girisTarihi.setValue(Secim.giris);
+        }
+        if (Secim.cikis != null) {
+            cikisTarihi.setValue(Secim.cikis);
+        }
+        if (Secim.kisiSayisi > 0) {
+            kisiSpinner.getValueFactory().setValue(Secim.kisiSayisi);
+        }
+
+        if (sehirKutusu.getValue() != null && Secim.giris != null && Secim.cikis != null) {
+            ara();
+        }
     }
 
     @FXML
