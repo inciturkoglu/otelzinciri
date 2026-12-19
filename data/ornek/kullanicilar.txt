@@ -1,2 +1,10 @@
 YONETICI;admin;admin123;Otel Yöneticisi;admin@ornek.com
 MUSTERI;ahmet;123456;Ahmet Yılmaz;ahmet@ornek.com
+MUSTERI;elif;elif123;Elif Demir;elif@ornek.com
+MUSTERI;mehmet;mehmet123;Mehmet Kaya;mehmet@ornek.com
+MUSTERI;zeynep;zeynep123;Zeynep Şahin;zeynep@ornek.com
+MUSTERI;can;can123;Can Aydın;can@ornek.com
+MUSTERI;selin;selin123;Selin Arslan;selin@ornek.com
+MUSTERI;burak;burak123;Burak Koç;burak@ornek.com
+MUSTERI;merve;merve123;Merve Çelik;merve@ornek.com
+MUSTERI;deniz;deniz123;Deniz Öztürk;deniz@ornek.com
