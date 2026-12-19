@@ -32,7 +32,9 @@
                     <Button text="Ara" styleClass="btn-birincil" onAction="#ara"/>
                 </HBox>
             </VBox>
-            <VBox fx:id="sonucKutusu" spacing="12"/>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                <VBox fx:id="sonucKutusu" spacing="12"/>
+            </ScrollPane>
         </VBox>
     </center>
 </BorderPane>
