@@ -3,6 +3,8 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.shape.*?>
 
 <!-- Kayıt ekranı: yeni pasaport. Görünüm İnci'nin (tasarım), kontrolcü Kadir'in. fx:id ve onAction adları değiştirilmez. -->
@@ -23,6 +25,12 @@
                 <StackPane VBox.vgrow="ALWAYS" alignment="CENTER_LEFT">
                     <StackPane styleClass="foto-yer, organik" minWidth="240" minHeight="240" maxWidth="240" maxHeight="240">
                         <Label styleClass="soluk" text="Otel fotoğrafı"/>
+                        <!-- Fotoğrafın ortasından kare bir parça, kutunun organik şekline kırpılmış -->
+                        <ImageView fitWidth="240" fitHeight="240" smooth="true">
+                            <image><Image url="@../gorseller/nar-alacati.jpg"/></image>
+                            <viewport><Rectangle2D minX="266" minY="0" width="1067" height="1067"/></viewport>
+                            <clip><SVGPath content="M200 16 C 300 9 391 100 382 200 C 375 309 282 391 182 382 C 73 373 13 291 20 182 C 27 82 109 22 200 16 Z" scaleX="0.6" scaleY="0.6" translateX="-80" translateY="-80"/></clip>
+                        </ImageView>
                     </StackPane>
                     <VBox styleClass="sayi-dairesi" StackPane.alignment="TOP_RIGHT" maxWidth="-Infinity" maxHeight="-Infinity">
                         <Label styleClass="indirim-yuzde" text="10"/>

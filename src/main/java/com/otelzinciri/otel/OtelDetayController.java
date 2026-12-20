@@ -10,6 +10,7 @@ import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.Spinner;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
@@ -71,13 +72,25 @@ public class OtelDetayController {
             etiketKutusu.getChildren().add(etiket);
         }
 
-        // Büyük fotoğraf ve film şeridi (karelerde otelin olanakları)
-        fotoKutusu.getChildren().add(Gorsel.foto(otel.getGorsel(), 600, 360, 24));
-        for (int i = 0; i < Math.min(5, olanaklar.size()); i++) {
-            Label yazi = new Label(olanaklar.get(i));
-            StackPane kare = new StackPane(yazi);
-            kare.getStyleClass().addAll("film-kare", ZEMINLER[i % ZEMINLER.length]);
-            filmSeridi.getChildren().add(kare);
+        // Büyük fotoğraf ve film şeridi: ilk kare otelin kendisi, sonra her oda tipinin fotoğrafı.
+        // Bir kareye tıklayınca büyük fotoğraf o kare olur.
+        fotoGoster(otel.getGorsel());
+        filmKaresiEkle(otel.getGorsel(), "Otel");
+        for (OdaTipi tip : OdaTipi.values()) {
+            String dosya = Gorsel.odaDosyasi(otel, tip);
+            if (otelindeVar(tip) && Gorsel.varMi(dosya)) {
+                filmKaresiEkle(dosya, tipYazisi(tip));
+            }
+        }
+        // Oda fotoğrafları henüz yoksa karelerde otelin olanakları yazar
+        if (filmSeridi.getChildren().size() == 1) {
+            filmSeridi.getChildren().clear();
+            for (int i = 0; i < Math.min(5, olanaklar.size()); i++) {
+                Label yazi = new Label(olanaklar.get(i));
+                StackPane kare = new StackPane(yazi);
+                kare.getStyleClass().addAll("film-kare", ZEMINLER[i % ZEMINLER.length]);
+                filmSeridi.getChildren().add(kare);
+            }
         }
 
         // Rezervasyon paneli
@@ -88,6 +101,28 @@ public class OtelDetayController {
         }
 
         anahtarliklariCiz();
+    }
+
+    private void fotoGoster(String dosya) {
+        fotoKutusu.getChildren().setAll(Gorsel.foto(dosya, 600, 360, 24));
+    }
+
+    /** Film şeridine tıklanabilir bir fotoğraf karesi ekler; üstüne gelince adı görünür. */
+    private void filmKaresiEkle(String dosya, String ad) {
+        StackPane kare = Gorsel.foto(dosya, 110, 70, 3);
+        kare.getStyleClass().add("tiklanir");
+        Tooltip.install(kare, new Tooltip(ad));
+        kare.setOnMouseClicked(e -> fotoGoster(dosya));
+        filmSeridi.getChildren().add(kare);
+    }
+
+    private boolean otelindeVar(OdaTipi tip) {
+        for (Oda oda : otel.getOdalar()) {
+            if (oda.getTip() == tip) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Her oda tipi için bir anahtarlık: en ucuz gecelik fiyat, kaç kişilik, kaç oda var. */
