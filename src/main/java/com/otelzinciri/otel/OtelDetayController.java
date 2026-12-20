@@ -145,6 +145,12 @@ public class OtelDetayController {
         };
     }
 
+    /** "← Geri" butonu: otel detayına hangi ekrandan gelindiyse oraya döner. */
+    @FXML
+    private void geriDon() {
+        EkranYoneticisi.geriDon();
+    }
+
     @FXML
     private void odalariGor() {
         Secim.seciliOtel = otel;

@@ -15,6 +15,11 @@
         <ScrollPane fitToWidth="true" styleClass="sayfa">
             <VBox styleClass="icerik" spacing="40">
 
+                <!-- Geldiği ekrana döner (Keşfet ya da oda arama) -->
+                <Button styleClass="btn-ikincil" text="← Geri" onAction="#geriDon">
+                    <VBox.margin><Insets top="-16" bottom="-8"/></VBox.margin>
+                </Button>
+
                 <!-- Üst kısım: fotoğraf + film şeridi | otel bilgisi + rezervasyon paneli -->
                 <HBox styleClass="detay-ust">
                     <VBox HBox.hgrow="ALWAYS">

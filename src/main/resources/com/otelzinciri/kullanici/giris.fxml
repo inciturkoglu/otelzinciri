@@ -8,7 +8,7 @@
 <!-- Giriş ekranı: açık pasaport. Görünüm İnci'nin (tasarım), kontrolcü Kadir'in. fx:id ve onAction adları değiştirilmez. -->
 <StackPane styleClass="giris-zemin" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.otelzinciri.kullanici.GirisController">
-        <Button styleClass="metin-baglanti, acik-yazi" text="← Keşfet'e dön" onAction="#anaSayfayaDon"
+        <Button styleClass="btn-acik" text="← Keşfet'e dön" onAction="#anaSayfayaDon"
                 StackPane.alignment="TOP_LEFT">
             <StackPane.margin><Insets top="22" left="28"/></StackPane.margin>
         </Button>
