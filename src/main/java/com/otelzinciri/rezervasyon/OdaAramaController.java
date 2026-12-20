@@ -6,6 +6,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -48,6 +49,21 @@ public class OdaAramaController {
     @FXML
     private Label baslikEtiketi;
 
+    @FXML
+    private ComboBox<String> odaTipiKutusu;
+
+    @FXML
+    private ComboBox<String> otelKutusu;
+
+    @FXML
+    private TextField enAzFiyatAlani;
+
+    @FXML
+    private TextField enCokFiyatAlani;
+
+    @FXML
+    private ComboBox<String> siralamaKutusu;
+    
     @FXML
     public void initialize() {
         sehirKutusu.getItems().addAll(Servisler.otel().sehirler());
