@@ -5,6 +5,7 @@ import com.otelzinciri.ortak.Format;
 import com.otelzinciri.ortak.Secim;
 import com.otelzinciri.ortak.Servisler;
 import com.otelzinciri.otel.Oda;
+import com.otelzinciri.otel.OdaTipi;
 import java.time.temporal.ChronoUnit;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -41,7 +42,7 @@ public class RezervasyonOnayController {
         double fiyat = Servisler.fiyat().toplamFiyat(oda, Secim.giris, Secim.cikis);
 
         otelEtiketi.setText(oda.getOtel().getAd() + " - Oda " + oda.getOdaNo());
-        odaEtiketi.setText(oda.getTip() + ", " + oda.getKapasite() + " kişilik");
+        odaEtiketi.setText(tipYazisi(oda.getTip()) + ", " + oda.getKapasite() + " kişilik");
         tarihEtiketi.setText(Format.tarih(Secim.giris) + " - " + Format.tarih(Secim.cikis) + " (" + gece + " gece)");
         kisiEtiketi.setText(Secim.kisiSayisi + " kişi");
         fiyatEtiketi.setText(Format.para(fiyat));
@@ -78,5 +79,13 @@ public class RezervasyonOnayController {
         } catch (OtelSistemiException e) {
             Bildirim.hata(e.getMessage());
         }
+    }
+
+    private String tipYazisi(OdaTipi tip) {
+        return switch (tip) {
+            case STANDART -> "Standart oda";
+            case AILE -> "Aile odası";
+            case SUIT -> "Suit";
+        };
     }
 }

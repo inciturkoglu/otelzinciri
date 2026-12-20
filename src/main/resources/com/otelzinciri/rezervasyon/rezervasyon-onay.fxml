@@ -2,27 +2,68 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.otelzinciri.rezervasyon.RezervasyonOnayController">
+<!-- Rezervasyon onayı (Ayşe). Solda özet, sağda pembe fiyat kartı. fx:id ve buton adları önceki haliyle aynı. -->
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.rezervasyon.RezervasyonOnayController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
     <center>
-        <VBox styleClass="icerik">
-            <Label styleClass="baslik" text="Rezervasyon onayı"/>
-            <Label styleClass="soluk" text="Bilgileri kontrol edip rezervasyonu onaylayın."/>
-            <VBox styleClass="kart" spacing="8">
-                <Label fx:id="otelEtiketi" styleClass="alt-baslik"/>
-                <Label fx:id="odaEtiketi" styleClass="soluk"/>
-                <Label fx:id="tarihEtiketi"/>
-                <Label fx:id="kisiEtiketi"/>
-                <Label fx:id="fiyatEtiketi" styleClass="fiyat-buyuk"/>
-                <HBox spacing="12">
-                    <Button text="Geri" styleClass="btn-ikincil" onAction="#geri"/>
-                    <Button text="Fiyat dökümü" styleClass="btn-ikincil" onAction="#fiyatDokumu"/>
-                    <Button text="Rezervasyonu onayla" styleClass="btn-birincil" onAction="#onayla"/>
+        <ScrollPane fitToWidth="true" styleClass="sayfa">
+            <VBox styleClass="icerik">
+                <VBox spacing="2">
+                    <Label styleClass="ust-etiket" text="REZERVASYON ONAYI"/>
+                    <HBox styleClass="bolum-ust">
+                        <Label styleClass="baslik-buyuk" text="Son bir kontrol,"/>
+                        <Label styleClass="bolum-italik" text="tatil başlıyor"/>
+                    </HBox>
+                </VBox>
+
+                <HBox spacing="22">
+                    <!-- Özet -->
+                    <HBox styleClass="kart, onay-karti" HBox.hgrow="ALWAYS">
+                        <StackPane styleClass="foto-yer, kemer" minWidth="200" maxWidth="200" minHeight="290" prefHeight="290">
+                            <Label styleClass="soluk" text="Oda fotoğrafı"/>
+                        </StackPane>
+                        <VBox spacing="12" HBox.hgrow="ALWAYS">
+                            <Label fx:id="otelEtiketi" styleClass="baslik" wrapText="true"/>
+                            <Label fx:id="odaEtiketi" styleClass="soluk"/>
+                            <HBox spacing="12">
+                                <HBox styleClass="bilgi-kutusu" HBox.hgrow="ALWAYS">
+                                    <StackPane styleClass="ikon-daire, ikon-daire-mavi">
+                                        <SVGPath styleClass="ikon-cizgi" content="M3 7 Q3 5 5 5 H19 Q21 5 21 7 V19 Q21 21 19 21 H5 Q3 21 3 19 Z M3 10 H21 M8 3 V7 M16 3 V7"/>
+                                    </StackPane>
+                                    <Label fx:id="tarihEtiketi" styleClass="bilgi-yazi" wrapText="true"/>
+                                </HBox>
+                                <HBox styleClass="bilgi-kutusu">
+                                    <StackPane styleClass="ikon-daire, ikon-daire-pembe">
+                                        <SVGPath styleClass="ikon-cizgi" content="M12 4 A3 3 0 1 1 11.99 4 Z M5 20 C5 15 8 13 12 13 C16 13 19 15 19 20"/>
+                                    </StackPane>
+                                    <Label fx:id="kisiEtiketi" styleClass="bilgi-yazi"/>
+                                </HBox>
+                            </HBox>
+                            <Region VBox.vgrow="ALWAYS"/>
+                            <HBox styleClass="bilgi-notu">
+                                <Label styleClass="bilgi-i" text="i"/>
+                                <Label text="Girişe 1 günden az kala rezervasyon iptal edilemez." wrapText="true"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Fiyat -->
+                    <VBox styleClass="kart, kart-pembe, fiyat-karti">
+                        <Label styleClass="ust-etiket-koyu" text="TOPLAM"/>
+                        <Label fx:id="fiyatEtiketi" styleClass="fiyat-dev"/>
+                        <Label text="Fiyat kurallarına göre hesaplandı" wrapText="true"/>
+                        <Button text="Fiyat dökümü" styleClass="btn-acik" maxWidth="Infinity" onAction="#fiyatDokumu"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Button text="Rezervasyonu onayla" styleClass="btn-vurgu, btn-buyuk" maxWidth="Infinity" onAction="#onayla"/>
+                        <Button text="Geri" styleClass="btn-ikincil" maxWidth="Infinity" onAction="#geri"/>
+                    </VBox>
                 </HBox>
             </VBox>
-        </VBox>
+        </ScrollPane>
     </center>
 </BorderPane>

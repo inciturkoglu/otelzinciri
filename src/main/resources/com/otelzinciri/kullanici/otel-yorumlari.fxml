@@ -4,7 +4,25 @@
 <?import javafx.scene.layout.*?>
 
 <!-- Otel detay sayfasındaki yorumlar bileşeni (Kadir). İnci'nin otel-detay.fxml dosyasına fx:include ile eklenir; otel: Secim.seciliOtel -->
-<VBox styleClass="kart" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
-    <Label styleClass="alt-baslik" text="Yorumlar"/>
-    <Label styleClass="bos-durum" text="Yorumlar ve puan dağılımı hazırlanıyor (Kadir)."/>
+<VBox styleClass="kart" spacing="18"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otelzinciri.kullanici.OtelYorumlariController">
+
+    <Label styleClass="alt-baslik" text="Misafir Yorumları"/>
+
+    <HBox fx:id="ozetKutusu" spacing="28" alignment="CENTER_LEFT">
+        <VBox spacing="4" alignment="CENTER_LEFT" minWidth="140">
+            <Label fx:id="ortalamaEtiketi" styleClass="fiyat-buyuk" text="—"/>
+            <Label fx:id="ortalamaYildizEtiketi" styleClass="ust-etiket" text=""/>
+            <Label fx:id="toplamEtiketi" styleClass="soluk" text="0 yorum"/>
+        </VBox>
+
+        <VBox fx:id="dagilimKutusu" spacing="8" HBox.hgrow="ALWAYS" maxWidth="460"/>
+    </HBox>
+
+    <Label fx:id="bosDurumEtiketi" styleClass="bos-durum"
+           text="Bu otel için henüz yorum yapılmamış. İlk yorumu siz paylaşın."
+           visible="false" managed="false"/>
+
+    <VBox fx:id="yorumListesi" spacing="12"/>
 </VBox>

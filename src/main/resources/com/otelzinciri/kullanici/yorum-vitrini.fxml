@@ -4,7 +4,34 @@
 <?import javafx.scene.layout.*?>
 
 <!-- Ana ekrandaki yorum vitrini bileşeni (Kadir). İnci'nin kesfet.fxml dosyasına fx:include ile eklenir. -->
-<VBox styleClass="kart" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
-    <Label styleClass="alt-baslik" text="Misafirlerimiz ne diyor?"/>
-    <Label styleClass="bos-durum" text="Yorum vitrini hazırlanıyor (Kadir)."/>
+<VBox fx:id="kokKutu" styleClass="kart" spacing="14"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.otelzinciri.kullanici.YorumVitriniController">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label styleClass="alt-baslik" text="Misafirlerimiz ne diyor?"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="sayacEtiketi" styleClass="soluk"/>
+    </HBox>
+
+    <Label fx:id="bosDurumEtiketi" styleClass="bos-durum"
+           text="Henüz öne çıkan yorum bulunmuyor." visible="false" managed="false"/>
+
+    <VBox fx:id="yorumKarti" styleClass="yorum-karti, kart-sari" maxWidth="Infinity" spacing="10">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="2">
+                <Label fx:id="misafirEtiketi" styleClass="alt-baslik"/>
+                <Label fx:id="otelEtiketi" styleClass="ust-etiket"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="puanEtiketi" styleClass="rozet, rozet-koyu"/>
+        </HBox>
+
+        <Label fx:id="metinEtiketi" styleClass="yorum-metni" wrapText="true"/>
+
+        <HBox alignment="CENTER_LEFT">
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="tarihEtiketi" styleClass="soluk"/>
+        </HBox>
+    </VBox>
 </VBox>
