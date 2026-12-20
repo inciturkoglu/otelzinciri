@@ -794,8 +794,51 @@
 .harita-kara {
     -fx-fill: #F6EFEA;
     -fx-stroke: #D3A3AE;
-    -fx-stroke-width: 2;
+    -fx-stroke-width: 1.6;
     -fx-stroke-line-join: round;
+}
+
+/* Komşu ülkeler: Türkiye öne çıksın diye daha soluk */
+.harita-komsu {
+    -fx-fill: #E7E2DC;
+    -fx-stroke: #FFFFFF;
+    -fx-stroke-width: 1;
+    -fx-stroke-line-join: round;
+}
+
+/* Yön bulmak için diğer şehirler */
+.harita-sehir-noktasi {
+    -fx-fill: #8E8F92;
+}
+
+.harita-sehir-yazi {
+    -fx-font-family: "DM Sans";
+    -fx-font-size: 13px;
+    -fx-text-fill: -renk-fume;
+}
+
+/* Otellerin kendi yerleri */
+.harita-otel-noktasi {
+    -fx-fill: -renk-erik;
+    -fx-stroke: -renk-yuzey;
+    -fx-stroke-width: 1.5;
+    -fx-cursor: hand;
+}
+
+.harita-otel-yazi {
+    -fx-font-family: "Fraunces";
+    -fx-font-style: italic;
+    -fx-font-size: 14px;
+    -fx-text-fill: -renk-erik;
+}
+
+/* Otel olan şehirlerin adı (pinin yanında) */
+.harita-pin-sehir {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: -renk-koyu;
+    -fx-cursor: hand;
 }
 
 .harita-rota {

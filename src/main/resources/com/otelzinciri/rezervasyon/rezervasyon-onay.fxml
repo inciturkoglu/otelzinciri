@@ -24,7 +24,7 @@
                 <HBox spacing="22">
                     <!-- Özet -->
                     <HBox styleClass="kart, onay-karti" HBox.hgrow="ALWAYS">
-                        <StackPane styleClass="foto-yer, kemer" minWidth="200" maxWidth="200" minHeight="290" prefHeight="290">
+                        <StackPane fx:id="odaFotoKutusu" styleClass="foto-yer, kemer" minWidth="200" maxWidth="200" minHeight="290" prefHeight="290">
                             <Label styleClass="soluk" text="Oda fotoğrafı"/>
                         </StackPane>
                         <VBox spacing="12" HBox.hgrow="ALWAYS">

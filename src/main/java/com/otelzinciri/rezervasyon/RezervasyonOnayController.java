@@ -12,6 +12,8 @@ import javafx.scene.control.Label;
 import com.otelzinciri.kullanici.Musteri;
 import com.otelzinciri.ortak.Bildirim;
 import com.otelzinciri.ortak.OtelSistemiException;
+import javafx.scene.layout.StackPane;
+import com.otelzinciri.ortak.Gorsel;
 
 public class RezervasyonOnayController {
 
@@ -31,6 +33,9 @@ public class RezervasyonOnayController {
     private Label fiyatEtiketi;
 
     @FXML
+    private StackPane odaFotoKutusu;
+
+    @FXML
     public void initialize() {
         Oda oda = Secim.seciliOda;
         if (oda == null) {
@@ -41,6 +46,7 @@ public class RezervasyonOnayController {
         long gece = ChronoUnit.DAYS.between(Secim.giris, Secim.cikis);
         double fiyat = Servisler.fiyat().toplamFiyat(oda, Secim.giris, Secim.cikis);
 
+        odaFotoKutusu.getChildren().setAll(Gorsel.odaKemerFoto(oda, 200, 290));
         otelEtiketi.setText(oda.getOtel().getAd() + " - Oda " + oda.getOdaNo());
         odaEtiketi.setText(tipYazisi(oda.getTip()) + ", " + oda.getKapasite() + " kişilik");
         tarihEtiketi.setText(Format.tarih(Secim.giris) + " - " + Format.tarih(Secim.cikis) + " (" + gece + " gece)");
