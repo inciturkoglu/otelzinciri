@@ -35,6 +35,10 @@ public class EkranYoneticisi {
     private static Stage anaPencere;
     private static Scene sahne;
 
+    // "Geri" butonları için: şu an açık ekran ve ondan önceki ekran
+    private static String simdikiEkran;
+    private static String oncekiEkran;
+
     private EkranYoneticisi() {
     }
 
@@ -58,6 +62,17 @@ public class EkranYoneticisi {
             anaPencere.show();
         } else {
             sahne.setRoot(kok);
+        }
+        oncekiEkran = simdikiEkran;
+        simdikiEkran = ekran;
+    }
+
+    /** Bir önceki ekrana döner. Önceki ekran yoksa ya da giriş/kayıt ekranıysa Keşfet açılır. */
+    public static void geriDon() {
+        if (oncekiEkran == null || oncekiEkran.equals(GIRIS) || oncekiEkran.equals(KAYIT)) {
+            ac(KESFET);
+        } else {
+            ac(oncekiEkran);
         }
     }
 
