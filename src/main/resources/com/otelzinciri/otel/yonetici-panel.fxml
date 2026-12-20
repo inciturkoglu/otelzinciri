@@ -45,7 +45,7 @@
                     <VBox styleClass="kart, kart-sari" HBox.hgrow="ALWAYS" prefWidth="260" maxWidth="Infinity">
                         <VBox spacing="2">
                             <Label styleClass="ust-etiket-koyu" text="BU AYIN GELİRİ"/>
-                            <Label fx:id="gelirEtiketi" styleClass="baslik"/>
+                            <Label fx:id="gelirEtiketi" styleClass="fiyat-koyu"/>
                             <Label text="iptal edilenler hariç"/>
                         </VBox>
                     </VBox>
