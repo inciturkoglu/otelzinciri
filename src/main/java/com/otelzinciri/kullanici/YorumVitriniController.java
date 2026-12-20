@@ -1,104 +1,203 @@
 package com.otelzinciri.kullanici;
 
-import com.otelzinciri.ortak.Format;
 import com.otelzinciri.ortak.Servisler;
+import com.otelzinciri.otel.Otel;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import javafx.animation.Animation;
-import javafx.animation.FadeTransition;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
+import javafx.animation.Interpolator;
+import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
-/** Ana ekrandaki öne çıkan yorum vitrinini yönetir ve yorumlar arasında geçiş yapar. */
+/**
+ * Ana ekrandaki yorum vitrini: öne çıkan yorumlar iki bantta ters yönlere kayar.
+ * Okumak için bandın üstüne gelince o bant durur.
+ */
 public class YorumVitriniController {
 
-    private static final int VITRIN_ADEDI = 6;
-    private static final int ALINTI_SINIRI = 180;
-    private static final Duration GECIS_ARALIGI = Duration.seconds(4);
-    private static final Duration SOLMA_SURESI = Duration.millis(260);
+    private static final Locale TR = Locale.forLanguageTag("tr-TR");
+    private static final int VITRIN_ADEDI = 12;
+    private static final int ALINTI_SINIRI = 150;
+    private static final double KART_GENISLIGI = 330; // stil.css'teki .yorum-karti genişliği
+    private static final double ARALIK = 18;          // FXML'deki HBox spacing değeri
+    private static final double KART_SURESI = 7;      // bir kart boyu kaç saniyede kayar
+    private static final int EN_AZ_KART = 4;          // bant ekranı doldursun diye
+
+    // Kartların sırayla alacağı renkler: kartın zemini + baş harf dairesi
+    private static final String[][] RENKLER = {
+        {"zemin-krem", "harf-koyu"},
+        {"kart-erik", "harf-koyu"},
+        {"zemin-mavi", "harf-erik"},
+        {"zemin-pembe", "harf-koyu"},
+        {"zemin-sari", "harf-erik"},
+        {"kart-fume", "harf-erik"}
+    };
 
     @FXML private VBox kokKutu;
-    @FXML private VBox yorumKarti;
-    @FXML private Label sayacEtiketi;
+    @FXML private Label ozetEtiketi;
     @FXML private Label bosDurumEtiketi;
-    @FXML private Label misafirEtiketi;
-    @FXML private Label otelEtiketi;
-    @FXML private Label puanEtiketi;
-    @FXML private Label metinEtiketi;
-    @FXML private Label tarihEtiketi;
+    @FXML private Pane seritAKabi;
+    @FXML private Pane seritBKabi;
+    @FXML private HBox seritA;
+    @FXML private HBox seritB;
 
-    private List<Yorum> yorumlar = List.of();
-    private int aktifIndeks = 0;
-    private Timeline zamanlayici;
+    private final List<TranslateTransition> kaydirmalar = new ArrayList<>();
 
     @FXML
     private void initialize() {
-        yorumlar = Servisler.yorum().oneCikanYorumlar(VITRIN_ADEDI);
+        ozetiYaz();
 
+        List<Yorum> yorumlar = Servisler.yorum().oneCikanYorumlar(VITRIN_ADEDI);
         if (yorumlar.isEmpty()) {
-            yorumKarti.setVisible(false);
-            yorumKarti.setManaged(false);
             bosDurumEtiketi.setVisible(true);
             bosDurumEtiketi.setManaged(true);
-            sayacEtiketi.setText("");
+            gizle(seritAKabi);
+            gizle(seritBKabi);
             return;
         }
 
-        yorumuGoster(0);
-
-        if (yorumlar.size() > 1) {
-            zamanlayiciBaslat();
+        // Yorumları iki banda sırayla dağıt
+        List<Yorum> ustBant = new ArrayList<>();
+        List<Yorum> altBant = new ArrayList<>();
+        for (int i = 0; i < yorumlar.size(); i++) {
+            if (i % 2 == 0) {
+                ustBant.add(yorumlar.get(i));
+            } else {
+                altBant.add(yorumlar.get(i));
+            }
+        }
+        if (altBant.isEmpty()) {
+            altBant.addAll(ustBant);
         }
 
+        bandiKur(seritAKabi, seritA, ustBant, 0, false);
+        bandiKur(seritBKabi, seritB, altBant, 3, true);
+
+        // Ekran değişince animasyonlar dursun, geri gelince devam etsin
         kokKutu.sceneProperty().addListener((obs, eskiSahne, yeniSahne) -> {
-            if (yeniSahne == null && zamanlayici != null) {
-                zamanlayici.stop();
-            } else if (yeniSahne != null && zamanlayici != null && yorumlar.size() > 1) {
-                zamanlayici.play();
+            for (TranslateTransition kaydirma : kaydirmalar) {
+                if (yeniSahne == null) {
+                    kaydirma.stop();
+                } else {
+                    kaydirma.play();
+                }
             }
         });
     }
 
-    private void zamanlayiciBaslat() {
-        zamanlayici = new Timeline(new KeyFrame(GECIS_ARALIGI, e -> sonrakiYorumaGec()));
-        zamanlayici.setCycleCount(Animation.INDEFINITE);
-        zamanlayici.play();
+    /** "10 otelde 20 yorum · ortalama ★ 4,1" */
+    private void ozetiYaz() {
+        int otelSayisi = 0;
+        int yorumSayisi = 0;
+        double puanToplami = 0;
+        for (Otel otel : Servisler.otel().otelleriGetir()) {
+            otelSayisi++;
+            int adet = Servisler.yorum().otelYorumlari(otel).size();
+            yorumSayisi += adet;
+            puanToplami += Servisler.yorum().ortalamaPuan(otel) * adet;
+        }
+        if (yorumSayisi == 0) {
+            ozetEtiketi.setText(otelSayisi + " otel · henüz yorum yok");
+            return;
+        }
+        ozetEtiketi.setText(otelSayisi + " otelde " + yorumSayisi + " yorum · ortalama ★ "
+                + String.format(TR, "%.1f", puanToplami / yorumSayisi));
     }
 
-    private void sonrakiYorumaGec() {
-        int sonrakiIndeks = (aktifIndeks + 1) % yorumlar.size();
+    /**
+     * Bir bandı kartlarla doldurur ve kaydırmaya başlar.
+     * Kesintisiz dönmesi için kartlar iki kez eklenir; bant bir tur kayınca başa sarar ve fark edilmez.
+     */
+    private void bandiKur(Pane kap, HBox serit, List<Yorum> liste, int renkKaydir, boolean tersYon) {
+        List<Yorum> tur = new ArrayList<>();
+        while (tur.size() < EN_AZ_KART) {
+            tur.addAll(liste);
+        }
+        for (int tekrar = 0; tekrar < 2; tekrar++) {
+            for (int i = 0; i < tur.size(); i++) {
+                serit.getChildren().add(kartOlustur(tur.get(i), RENKLER[(i + renkKaydir) % RENKLER.length]));
+            }
+        }
 
-        FadeTransition soldur = new FadeTransition(SOLMA_SURESI, yorumKarti);
-        soldur.setFromValue(1.0);
-        soldur.setToValue(0.0);
-        soldur.setOnFinished(e -> {
-            aktifIndeks = sonrakiIndeks;
-            yorumuGoster(aktifIndeks);
+        // Kabın dışına taşan kartlar görünmesin
+        Rectangle kirp = new Rectangle();
+        kirp.widthProperty().bind(kap.widthProperty());
+        kirp.heightProperty().bind(kap.heightProperty());
+        kap.setClip(kirp);
 
-            FadeTransition goster = new FadeTransition(SOLMA_SURESI, yorumKarti);
-            goster.setFromValue(0.0);
-            goster.setToValue(1.0);
-            goster.play();
-        });
-        soldur.play();
+        double turUzunlugu = tur.size() * (KART_GENISLIGI + ARALIK);
+        TranslateTransition kaydirma = new TranslateTransition(Duration.seconds(tur.size() * KART_SURESI), serit);
+        kaydirma.setFromX(tersYon ? -turUzunlugu : 0);
+        kaydirma.setToX(tersYon ? 0 : -turUzunlugu);
+        kaydirma.setInterpolator(Interpolator.LINEAR);
+        kaydirma.setCycleCount(Animation.INDEFINITE);
+        kaydirma.play();
+        kaydirmalar.add(kaydirma);
+
+        kap.setOnMouseEntered(e -> kaydirma.pause());
+        kap.setOnMouseExited(e -> kaydirma.play());
     }
 
-    private void yorumuGoster(int indeks) {
-        Yorum yorum = yorumlar.get(indeks);
-        misafirEtiketi.setText(yorum.getMusteri().getAdSoyad());
-        otelEtiketi.setText(yorum.getOtel().getAd() + " · " + yorum.getOtel().getSehir());
-        puanEtiketi.setText(yildizMetni(yorum.getPuan()) + " " + yorum.getPuan() + "/5");
-        metinEtiketi.setText("“" + kisaAlinti(yorum.getMetin()) + "”");
-        tarihEtiketi.setText(Format.tarih(yorum.getTarih()));
-        sayacEtiketi.setText((indeks + 1) + " / " + yorumlar.size());
+    private VBox kartOlustur(Yorum yorum, String[] renk) {
+        Label tirnak = new Label("“");
+        tirnak.getStyleClass().add("fiyat-dev");
+        VBox.setMargin(tirnak, new Insets(0, 0, -22, 0));
+
+        Label metin = new Label(kisaAlinti(yorum.getMetin()));
+        metin.getStyleClass().add("yorum-metni");
+        metin.setWrapText(true);
+        VBox.setVgrow(metin, Priority.ALWAYS);
+
+        String adSoyad = yorum.getMusteri().getAdSoyad();
+        Label basHarf = new Label(basHarfler(adSoyad));
+        basHarf.getStyleClass().addAll("harf", renk[1]);
+        Label kim = new Label(kisaAd(adSoyad) + " · " + yorum.getOtel().getAd() + "  " + yildizlar(yorum.getPuan()));
+        HBox altSatir = new HBox(10, basHarf, kim);
+        altSatir.setAlignment(Pos.CENTER_LEFT);
+
+        VBox kart = new VBox(10, tirnak, metin, altSatir);
+        kart.getStyleClass().addAll("yorum-karti", renk[0]);
+        kart.setMaxWidth(KART_GENISLIGI);
+        return kart;
     }
 
-    private String yildizMetni(int puan) {
-        int sinirli = Math.max(0, Math.min(5, puan));
-        return "★".repeat(sinirli) + "☆".repeat(5 - sinirli);
+    private void gizle(Pane kap) {
+        kap.setVisible(false);
+        kap.setManaged(false);
+    }
+
+    /** "Elif Demir" → "ED" */
+    private String basHarfler(String adSoyad) {
+        StringBuilder harfler = new StringBuilder();
+        for (String parca : adSoyad.trim().split("\\s+")) {
+            if (!parca.isEmpty() && harfler.length() < 2) {
+                harfler.append(parca.charAt(0));
+            }
+        }
+        return harfler.toString().toUpperCase(TR);
+    }
+
+    /** "Elif Demir" → "Elif D." */
+    private String kisaAd(String adSoyad) {
+        String[] parcalar = adSoyad.trim().split("\\s+");
+        if (parcalar.length < 2) {
+            return adSoyad;
+        }
+        return parcalar[0] + " " + parcalar[parcalar.length - 1].charAt(0) + ".";
+    }
+
+    private String yildizlar(int puan) {
+        return "★".repeat(Math.max(0, Math.min(5, puan)));
     }
 
     private String kisaAlinti(String metin) {

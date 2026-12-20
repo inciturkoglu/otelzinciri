@@ -8,11 +8,11 @@
       xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.otelzinciri.kullanici.OtelYorumlariController">
 
-    <Label styleClass="alt-baslik" text="Misafir Yorumları"/>
+    <Label styleClass="baslik" text="Misafirler ne dedi?"/>
 
     <HBox fx:id="ozetKutusu" spacing="28" alignment="CENTER_LEFT">
         <VBox spacing="4" alignment="CENTER_LEFT" minWidth="140">
-            <Label fx:id="ortalamaEtiketi" styleClass="fiyat-buyuk" text="—"/>
+            <Label fx:id="ortalamaEtiketi" styleClass="fiyat-dev" text="—"/>
             <Label fx:id="ortalamaYildizEtiketi" styleClass="ust-etiket" text=""/>
             <Label fx:id="toplamEtiketi" styleClass="soluk" text="0 yorum"/>
         </VBox>
