@@ -3,34 +3,43 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox fx:id="kokKutu" styleClass="icerik" prefWidth="520" prefHeight="580" xmlns="http://javafx.com/javafx"
+<!-- Fiyat dökümü penceresi (Kadir): kasa fişi görünümü. Gece satırlarını FiyatDokumuController üretir. -->
+<VBox fx:id="kokKutu" styleClass="icerik" prefWidth="470" alignment="TOP_CENTER" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml" fx:controller="com.otelzinciri.fiyat.FiyatDokumuController">
-    <Label styleClass="baslik" text="Fiyat dökümü"/>
-    <Label styleClass="soluk" text="Her gecenin fiyatı ve uygulanan kurallar."/>
 
-    <VBox styleClass="kart">
-        <Label fx:id="odaBilgiEtiketi" styleClass="alt-baslik"/>
-        <Label fx:id="tabanFiyatEtiketi" styleClass="soluk"/>
-        <Label fx:id="tarihAraligiEtiketi" styleClass="soluk"/>
-    </VBox>
+    <VBox styleClass="fis" minWidth="400" maxWidth="400">
+        <VBox alignment="CENTER" spacing="2">
+            <Label styleClass="ust-etiket-koyu" text="OTEL ZİNCİRİ"/>
+            <Label styleClass="alt-baslik" text="FİYAT DÖKÜMÜ"/>
+        </VBox>
 
-    <VBox styleClass="kart" VBox.vgrow="ALWAYS">
-        <TableView fx:id="dokumTablosu" VBox.vgrow="ALWAYS">
-            <columns>
-                <TableColumn fx:id="tarihSutunu" text="Tarih" prefWidth="105"/>
-                <TableColumn fx:id="tutarSutunu" text="Gece fiyatı" prefWidth="115"/>
-                <TableColumn fx:id="kurallarSutunu" text="Uygulanan kurallar" prefWidth="240"/>
-            </columns>
-        </TableView>
-    </VBox>
+        <Label styleClass="soluk" textOverrun="CLIP" maxWidth="Infinity"
+               text="- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -"/>
 
-    <VBox styleClass="kart">
-        <HBox alignment="CENTER_LEFT" spacing="12">
-            <VBox HBox.hgrow="ALWAYS" spacing="2">
-                <Label styleClass="form-etiket" text="Toplam fiyat"/>
-                <Label fx:id="toplamFiyatEtiketi" styleClass="fiyat-buyuk" text="0,00 ₺"/>
-            </VBox>
-            <Button styleClass="btn-ikincil" text="Geri dön" onAction="#geriDon"/>
+        <Label fx:id="odaBilgiEtiketi" wrapText="true"/>
+        <Label fx:id="tarihAraligiEtiketi" styleClass="soluk" wrapText="true"/>
+        <Label fx:id="tabanFiyatEtiketi" styleClass="soluk" wrapText="true"/>
+
+        <Label styleClass="soluk" textOverrun="CLIP" maxWidth="Infinity"
+               text="- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -"/>
+
+        <!-- Her gece: tarih · tutar, altında uygulanan kurallar -->
+        <ScrollPane fitToWidth="true" maxHeight="250" hbarPolicy="NEVER">
+            <VBox fx:id="satirKutusu" spacing="10"/>
+        </ScrollPane>
+
+        <Label styleClass="soluk" textOverrun="CLIP" maxWidth="Infinity"
+               text="= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = ="/>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label styleClass="alt-baslik" text="TOPLAM"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="toplamFiyatEtiketi" styleClass="fiyat-koyu" text="0,00 ₺"/>
         </HBox>
+
+        <Label styleClass="soluk" wrapText="true" maxWidth="Infinity" alignment="CENTER"
+               text="Kurallar her gece için ayrı ayrı uygulanır. İyi tatiller!"/>
     </VBox>
+
+    <Button styleClass="btn-ikincil" text="Kapat" onAction="#geriDon"/>
 </VBox>

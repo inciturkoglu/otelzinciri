@@ -13,11 +13,11 @@ import com.otelzinciri.otel.Otel;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -33,20 +33,15 @@ public class FiyatDokumuController {
     @FXML
     private Label tarihAraligiEtiketi;
     @FXML
-    private TableView<GeceFiyati> dokumTablosu;
-    @FXML
-    private TableColumn<GeceFiyati, String> tarihSutunu;
-    @FXML
-    private TableColumn<GeceFiyati, String> tutarSutunu;
-    @FXML
-    private TableColumn<GeceFiyati, String> kurallarSutunu;
+    private VBox satirKutusu;
     @FXML
     private Label toplamFiyatEtiketi;
 
+    // Fişte tarihin yanına yazılan kısa gün adları (Pazartesi = 1)
+    private static final String[] GUNLER = {"Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"};
+
     @FXML
     private void initialize() {
-        tabloyuHazirla();
-
         Oda oda = Secim.seciliOda;
         LocalDate giris = Secim.giris;
         LocalDate cikis = Secim.cikis;
@@ -62,14 +57,6 @@ public class FiyatDokumuController {
 
         odaBilgisiniYaz(oda, giris, cikis);
         dokumuHesapla(oda, giris, cikis);
-    }
-
-    private void tabloyuHazirla() {
-        dokumTablosu.setPlaceholder(new Label("Gösterilecek fiyat dökümü bulunamadı."));
-        dokumTablosu.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        tarihSutunu.setCellValueFactory(veri -> new SimpleStringProperty(Format.tarih(veri.getValue().getTarih())));
-        tutarSutunu.setCellValueFactory(veri -> new SimpleStringProperty(Format.para(veri.getValue().getTutar())));
-        kurallarSutunu.setCellValueFactory(veri -> new SimpleStringProperty(veri.getValue().getKurallarMetni()));
     }
 
     private void odaBilgisiniYaz(Oda oda, LocalDate giris, LocalDate cikis) {
@@ -93,13 +80,36 @@ public class FiyatDokumuController {
             List<GeceFiyati> dokum = motor.fiyatDokumu(oda, giris, cikis);
             double toplam = motor.toplamFiyat(oda, giris, cikis);
 
-            dokumTablosu.getItems().setAll(dokum);
+            satirKutusu.getChildren().clear();
+            for (GeceFiyati gece : dokum) {
+                satirKutusu.getChildren().add(geceSatiri(gece));
+            }
+            if (dokum.isEmpty()) {
+                Label bos = new Label("Gösterilecek fiyat dökümü bulunamadı.");
+                bos.getStyleClass().add("soluk");
+                satirKutusu.getChildren().add(bos);
+            }
             toplamFiyatEtiketi.setText(Format.para(toplam));
         } catch (RuntimeException e) {
-            dokumTablosu.getItems().clear();
+            satirKutusu.getChildren().clear();
             toplamFiyatEtiketi.setText(Format.para(0));
             Bildirim.hata(e.getMessage());
         }
+    }
+
+    /** Fişteki bir gece: "26.12.2026 Cmt ........ 2.611,20 ₺" ve altında uygulanan kurallar. */
+    private VBox geceSatiri(GeceFiyati gece) {
+        Label tarih = new Label(Format.tarih(gece.getTarih()) + "  " + GUNLER[gece.getTarih().getDayOfWeek().getValue() - 1]);
+        Region bosluk = new Region();
+        HBox.setHgrow(bosluk, Priority.ALWAYS);
+        Label tutar = new Label(Format.para(gece.getTutar()));
+        HBox ustSatir = new HBox(8, tarih, bosluk, tutar);
+
+        Label kurallar = new Label(gece.getKurallarMetni());
+        kurallar.getStyleClass().add("soluk");
+        kurallar.setWrapText(true);
+
+        return new VBox(2, ustSatir, kurallar);
     }
 
     @FXML

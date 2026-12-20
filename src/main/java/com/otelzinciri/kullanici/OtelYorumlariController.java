@@ -105,12 +105,22 @@ public class OtelYorumlariController {
 
     private void yorumlariListele(List<Yorum> yorumlar) {
         yorumListesi.getChildren().clear();
-        for (Yorum yorum : yorumlar) {
-            yorumListesi.getChildren().add(yorumKartiOlustur(yorum));
+        for (int i = 0; i < yorumlar.size(); i++) {
+            yorumListesi.getChildren().add(yorumKartiOlustur(yorumlar.get(i), i));
         }
     }
 
-    private VBox yorumKartiOlustur(Yorum yorum) {
+    // Kartların sırayla alacağı renkler: kart zemini + baş harf dairesi (ana ekrandaki yorum bandıyla aynı dil)
+    private static final String[][] RENKLER = {
+        {"kart-sari", "harf-erik"}, {"kart-mavi", "harf-koyu"}, {"kart-pembe", "harf-koyu"}, {"kart-yesil", "harf-erik"}
+    };
+
+    private VBox yorumKartiOlustur(Yorum yorum, int sira) {
+        String[] renk = RENKLER[sira % RENKLER.length];
+
+        Label basHarf = new Label(basHarfler(yorum.getMusteri().getAdSoyad()));
+        basHarf.getStyleClass().addAll("harf", renk[1]);
+
         Label misafirEtiketi = new Label(yorum.getMusteri().getAdSoyad());
         misafirEtiketi.getStyleClass().add("alt-baslik");
 
@@ -125,7 +135,7 @@ public class OtelYorumlariController {
         Label puanEtiketi = new Label(yildizMetni(yorum.getPuan()) + " " + yorum.getPuan() + "/5");
         puanEtiketi.getStyleClass().addAll("rozet", "rozet-koyu");
 
-        HBox ustSatir = new HBox(12, solBilgi, bosluk, puanEtiketi);
+        HBox ustSatir = new HBox(12, basHarf, solBilgi, bosluk, puanEtiketi);
         ustSatir.setAlignment(Pos.CENTER_LEFT);
 
         Label metinEtiketi = new Label(yorum.getMetin());
@@ -133,8 +143,19 @@ public class OtelYorumlariController {
         metinEtiketi.setWrapText(true);
 
         VBox kart = new VBox(10, ustSatir, metinEtiketi);
-        kart.getStyleClass().addAll("kart", "kart-sari");
+        kart.getStyleClass().addAll("kart", renk[0]);
         return kart;
+    }
+
+    /** "Elif Demir" → "ED" */
+    private String basHarfler(String adSoyad) {
+        StringBuilder harfler = new StringBuilder();
+        for (String parca : adSoyad.trim().split("\\s+")) {
+            if (!parca.isEmpty() && harfler.length() < 2) {
+                harfler.append(parca.charAt(0));
+            }
+        }
+        return harfler.toString().toUpperCase(TR);
     }
 
     private String yildizMetni(int puan) {
