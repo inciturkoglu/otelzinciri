@@ -8,8 +8,12 @@ import com.otelzinciri.rezervasyon.RezervasyonDurumu;
 import java.time.LocalDate;
 import java.util.List;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 public class YoneticiPanelController
@@ -29,6 +33,8 @@ public class YoneticiPanelController
     {
         tarihEtiketi.setText("BUGÜN · " + Format.tarih(LocalDate.now()));
         kartlariDoldur();
+        dolulukCubuklariniCiz();
+        gelenleriListele();
     }
 
     /** Dört özet kartını doldurur: bu geceki doluluk, bugün giriş, bu ayın geliri, otel ve oda sayısı. */
@@ -72,6 +78,97 @@ public class YoneticiPanelController
         gelirEtiketi.setText(Format.para(gelir));
         otelSayisiEtiketi.setText(oteller.size() + " otel");
         odaSayisiEtiketi.setText(toplamOda + " oda");
+    }
+
+    /** "Otel otel doluluk" kartı: her otel için ad · çubuk · yüzde. %80'in üstü erik renkli. */
+    private void dolulukCubuklariniCiz()
+    {
+        LocalDate bugun = LocalDate.now();
+        dolulukListesi.getChildren().clear();
+
+        Otel enDolu = null;
+        double enYuksekOran = -1;
+
+        for (Otel otel : Servisler.otel().otelleriGetir())
+        {
+            double oran = Servisler.rezervasyon().dolulukOrani(otel, bugun);
+
+            Label adEtiketi = new Label(otel.getAd());
+            adEtiketi.setMinWidth(110);
+
+            ProgressBar cubuk = new ProgressBar(oran);
+            cubuk.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(cubuk, Priority.ALWAYS);
+            if (oran >= 0.8)
+            {
+                cubuk.getStyleClass().add("doluluk-yuksek");
+            }
+
+            Label yuzdeEtiketi = new Label(Format.yuzde(oran));
+            yuzdeEtiketi.getStyleClass().add("kod-yazi");
+            yuzdeEtiketi.setMinWidth(44);
+            yuzdeEtiketi.setAlignment(Pos.CENTER_RIGHT);
+
+            HBox satir = new HBox(10, adEtiketi, cubuk, yuzdeEtiketi);
+            satir.setAlignment(Pos.CENTER_LEFT);
+            dolulukListesi.getChildren().add(satir);
+
+            if (oran > enYuksekOran)
+            {
+                enYuksekOran = oran;
+                enDolu = otel;
+            }
+        }
+
+        if (enDolu == null || enYuksekOran <= 0)
+        {
+            enDoluEtiketi.setText("");
+        }
+        else if (enYuksekOran >= 1)
+        {
+            enDoluEtiketi.setText(enDolu.getAd() + " tamamen dolu!");
+        }
+        else
+        {
+            enDoluEtiketi.setText("En dolu: " + enDolu.getAd());
+        }
+    }
+
+    /** "Bugün gelenler" kartı: girişi bugün olan (iptal edilmemiş) rezervasyonlar. */
+    private void gelenleriListele()
+    {
+        LocalDate bugun = LocalDate.now();
+        gelenlerListesi.getChildren().clear();
+
+        for (Otel otel : Servisler.otel().otelleriGetir())
+        {
+            for (Rezervasyon r : Servisler.rezervasyon().oteldekiRezervasyonlar(otel))
+            {
+                if (r.getDurum() == RezervasyonDurumu.IPTAL || !r.getGiris().equals(bugun))
+                {
+                    continue;
+                }
+                Label isimEtiketi = new Label(r.getMusteri().getAdSoyad());
+                isimEtiketi.getStyleClass().add("satir-baslik");
+
+                Region bosluk = new Region();
+                HBox.setHgrow(bosluk, Priority.ALWAYS);
+
+                Label yerEtiketi = new Label(otel.getAd() + " · " + r.getOda().getOdaNo());
+                yerEtiketi.getStyleClass().add("soluk");
+
+                HBox satir = new HBox(8, isimEtiketi, bosluk, yerEtiketi);
+                satir.setAlignment(Pos.CENTER_LEFT);
+                gelenlerListesi.getChildren().add(satir);
+            }
+        }
+
+        if (gelenlerListesi.getChildren().isEmpty())
+        {
+            Label bos = new Label("Bugün giriş yok.");
+            bos.getStyleClass().add("bos-durum");
+            gelenlerListesi.getChildren().add(bos);
+        }
     }
 
     @FXML public void odaYonetiminiAc()
