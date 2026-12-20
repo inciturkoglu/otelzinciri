@@ -3,17 +3,25 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.otelzinciri.rezervasyon.RezervasyonlarimController">
+<!-- Rezervasyonlarım (Ayşe). Her rezervasyon bilet koçanı şeklinde bir kart (kartlar Java'da üretilir). -->
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.rezervasyon.RezervasyonlarimController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
     <center>
-        <VBox styleClass="icerik">
-            <Label styleClass="baslik" text="Rezervasyonlarım"/>
-            <Label styleClass="soluk" text="Yaptığınız rezervasyonlar ve durumları."/>
-            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-                <VBox fx:id="listeKutusu" spacing="12"/>
-            </ScrollPane>
-        </VBox>
+        <ScrollPane fitToWidth="true" styleClass="sayfa">
+            <VBox styleClass="icerik">
+                <VBox spacing="2">
+                    <Label styleClass="ust-etiket" text="YOLCULUK GEÇMİŞİN"/>
+                    <HBox styleClass="bolum-ust">
+                        <Label styleClass="baslik-buyuk" text="Rezervasyonlarım"/>
+                        <Label styleClass="bolum-italik" text="ve yolculuklarım"/>
+                    </HBox>
+                    <Label styleClass="soluk" text="Yaptığın rezervasyonlar ve durumları."/>
+                </VBox>
+                <VBox fx:id="listeKutusu" spacing="18"/>
+            </VBox>
+        </ScrollPane>
     </center>
 </BorderPane>
