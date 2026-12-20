@@ -9,6 +9,10 @@
 <StackPane styleClass="giris-zemin" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.otelzinciri.kullanici.KayitController">
 
+        <Button styleClass="btn-acik" text="← Girişe dön" onAction="#girisEkraninaDon"
+                StackPane.alignment="TOP_LEFT">
+            <StackPane.margin><Insets top="22" left="28"/></StackPane.margin>
+        </Button>
         <HBox styleClass="pasaport" maxWidth="840" maxHeight="620" minHeight="600">
             <VBox styleClass="pasaport-sol" minWidth="400" maxWidth="400">
                 <Label styleClass="ust-etiket-acik" text="YENİ PASAPORT"/>
