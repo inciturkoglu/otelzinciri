@@ -36,7 +36,7 @@
                                 <Label styleClass="soluk" wrapText="true"
                                        text="Yaz (Haziran–Ağustos) ve kış (Aralık–Şubat) aylarında fiyat değişimi."/>
                             </VBox>
-                            <CheckBox fx:id="sezonAktifKutusu" text="Açık"/>
+                            <CheckBox fx:id="sezonAktifKutusu" text="Açık" minWidth="-Infinity"/>
                         </HBox>
                         <HBox spacing="12">
                             <VBox spacing="4">
@@ -59,7 +59,7 @@
                                 <Label styleClass="soluk" wrapText="true"
                                        text="Cuma ve Cumartesi geceleri uygulanan fiyat değişimi."/>
                             </VBox>
-                            <CheckBox fx:id="haftaSonuAktifKutusu" text="Açık"/>
+                            <CheckBox fx:id="haftaSonuAktifKutusu" text="Açık" minWidth="-Infinity"/>
                         </HBox>
                         <VBox spacing="4">
                             <Label styleClass="form-etiket" text="HAFTA SONU (%)"/>
@@ -76,15 +76,15 @@
                                 <Label styleClass="soluk" wrapText="true"
                                        text="Otel %80'in üstünde doluysa zam, %30'un altındaysa indirim."/>
                             </VBox>
-                            <CheckBox fx:id="dolulukAktifKutusu" text="Açık"/>
+                            <CheckBox fx:id="dolulukAktifKutusu" text="Açık" minWidth="-Infinity"/>
                         </HBox>
                         <HBox spacing="12">
                             <VBox spacing="4">
-                                <Label styleClass="form-etiket" text="%80 ÜSTÜ (%)"/>
+                                <Label styleClass="form-etiket" text="\%80 ÜSTÜ (%)"/>
                                 <TextField fx:id="dolulukYuksekAlani" prefWidth="100"/>
                             </VBox>
                             <VBox spacing="4">
-                                <Label styleClass="form-etiket" text="%30 ALTI (%)"/>
+                                <Label styleClass="form-etiket" text="\%30 ALTI (%)"/>
                                 <TextField fx:id="dolulukDusukAlani" prefWidth="100"/>
                             </VBox>
                         </HBox>
@@ -99,7 +99,7 @@
                                 <Label styleClass="soluk" wrapText="true"
                                        text="Girişten en az 60 gün önce yapılan rezervasyonlara uygulanır."/>
                             </VBox>
-                            <CheckBox fx:id="erkenRezervasyonAktifKutusu" text="Açık"/>
+                            <CheckBox fx:id="erkenRezervasyonAktifKutusu" text="Açık" minWidth="-Infinity"/>
                         </HBox>
                         <VBox spacing="4">
                             <Label styleClass="form-etiket" text="60+ GÜN (%)"/>
@@ -111,7 +111,7 @@
                 <HBox styleClass="kart" alignment="CENTER_LEFT" spacing="16">
                     <Label styleClass="soluk" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"
                            text="Zam için pozitif (ör. 20), indirim için negatif (ör. -15) yüzde yazın. Kaydedince yeni aramalarda hemen geçerli olur."/>
-                    <Button fx:id="kaydetButonu" styleClass="btn-birincil" text="Kaydet" onAction="#kaydet"/>
+                    <Button fx:id="kaydetButonu" styleClass="btn-birincil" text="Kaydet" onAction="#kaydet" minWidth="-Infinity"/>
                 </HBox>
             </VBox>
         </ScrollPane>
