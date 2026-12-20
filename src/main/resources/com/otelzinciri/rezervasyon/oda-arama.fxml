@@ -27,12 +27,12 @@
                     <HBox styleClass="hap-alan" HBox.hgrow="ALWAYS">
                         <VBox>
                             <Label styleClass="hap-etiket" text="GİRİŞ"/>
-                            <DatePicker fx:id="girisTarihi" prefWidth="130"/>
+                            <DatePicker fx:id="girisTarihi" prefWidth="148"/>
                         </VBox>
                         <Label styleClass="ok-isareti" text="→"/>
                         <VBox>
                             <Label styleClass="hap-etiket" text="ÇIKIŞ"/>
-                            <DatePicker fx:id="cikisTarihi" prefWidth="130"/>
+                            <DatePicker fx:id="cikisTarihi" prefWidth="148"/>
                         </VBox>
                     </HBox>
                     <HBox styleClass="hap-alan">

@@ -1,6 +1,21 @@
 package com.otelzinciri.rezervasyon;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
+
+import com.otelzinciri.ortak.Bildirim;
+import com.otelzinciri.ortak.EkranYoneticisi;
+import com.otelzinciri.ortak.Format;
+import com.otelzinciri.ortak.Gorsel;
+import com.otelzinciri.ortak.Secim;
+import com.otelzinciri.ortak.Servisler;
+import com.otelzinciri.otel.Oda;
+import com.otelzinciri.otel.OdaTipi;
+import com.otelzinciri.otel.Otel;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -13,20 +28,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import java.util.ArrayList;
-
-import com.otelzinciri.ortak.Bildirim;
-import com.otelzinciri.ortak.EkranYoneticisi;
-import com.otelzinciri.ortak.Format;
-import com.otelzinciri.ortak.Gorsel;
-import com.otelzinciri.ortak.Secim;
-import com.otelzinciri.ortak.Servisler;
-import com.otelzinciri.otel.Otel;
-import com.otelzinciri.otel.Oda;
-import com.otelzinciri.otel.OdaTipi;
 
 public class OdaAramaController {
 
@@ -220,7 +221,7 @@ public class OdaAramaController {
      */
     private HBox kartOlustur(Oda oda, LocalDate giris, LocalDate cikis, int kisi, int sira) {
         // Sol: otelin fotoğrafı (yoksa gri alan)
-        VBox fotoKutusu = new VBox(Gorsel.foto(oda.getOtel().getGorsel(), 190, 150, 16));
+        VBox fotoKutusu = new VBox(Gorsel.odaFoto(oda, 190, 150, 16));
         fotoKutusu.getStyleClass().add("sonuc-foto");
 
         // Orta: otel, oda, tip, kapasite, özellikler
