@@ -149,20 +149,21 @@ public class OdaAramaController {
         Region delik = new Region();
         delik.getStyleClass().add("delik-cizgi");
 
-        // Sağ: gecelik fiyat ve buton
-        Label ustYazi = new Label("GECELİK");
+        // Sağ: toplam fiyat ve buton
+        long gece = ChronoUnit.DAYS.between(giris, cikis);
+        double toplam = Servisler.fiyat().toplamFiyat(oda, giris, cikis);
+
+        Label ustYazi = new Label(gece + " GECE TOPLAM");
         ustYazi.getStyleClass().add("ust-etiket-koyu");
-        Label fiyat = new Label(Format.para(oda.getTabanFiyat()));
+        Label fiyat = new Label(Format.para(toplam));
         fiyat.getStyleClass().add("fiyat-koyu");
-        Label altYazi = new Label("taban fiyat");
-        altYazi.getStyleClass().add("soluk");
         Region bosluk2 = new Region();
         VBox.setVgrow(bosluk2, Priority.ALWAYS);
         Button yap = new Button("Rezervasyon yap");
         yap.getStyleClass().add("btn-vurgu");
         yap.setOnAction(e -> rezervasyonaGec(oda, giris, cikis, kisi));
 
-        VBox sag = new VBox(4, ustYazi, fiyat, altYazi, bosluk2, yap);
+        VBox sag = new VBox(4, ustYazi, fiyat, bosluk2, yap);
         sag.getStyleClass().add("kocan");
 
         HBox kart = new HBox(fotoKutusu, orta, delik, sag);
