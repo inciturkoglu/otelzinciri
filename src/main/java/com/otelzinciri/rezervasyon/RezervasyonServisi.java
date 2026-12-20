@@ -11,19 +11,20 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
-// GEÇİCİ: Diğerleri hemen çalışabilsin diye sahte cevaplar veriyor. Ayşe gerçek halini yazacak.
 public class RezervasyonServisi implements RezervasyonDefteri {
     private final List<Rezervasyon> rezervasyonlar = new ArrayList<>();
     private boolean yuklendiMi = false;
+
     @Override
     public boolean odaMusaitMi(Oda oda, LocalDate giris, LocalDate cikis) {
         yukleGerekirse();
-         for (Rezervasyon r : rezervasyonlar) {
-                    if (r.getOda().getOtelNo() == oda.getOtelNo() && r.getOda().getOdaNo() == oda.getOdaNo() && r.getDurum() != RezervasyonDurumu.IPTAL && 
-                        giris.isBefore(r.getCikis()) && cikis.isAfter(r.getGiris())) {
-                            return false;
-                        }
-                    }
+        for (Rezervasyon r : rezervasyonlar) {
+            if (r.getOda().getOtelNo() == oda.getOtelNo() && r.getOda().getOdaNo() == oda.getOdaNo()
+                    && r.getDurum() != RezervasyonDurumu.IPTAL &&
+                    giris.isBefore(r.getCikis()) && cikis.isAfter(r.getGiris())) {
+                return false;
+            }
+        }
         return true;
     }
 
@@ -62,14 +63,15 @@ public class RezervasyonServisi implements RezervasyonDefteri {
     }
 
     @Override
-    public Rezervasyon rezervasyonYap(Musteri musteri, Oda oda, LocalDate giris, LocalDate cikis, int kisi) throws OtelSistemiException {
+    public Rezervasyon rezervasyonYap(Musteri musteri, Oda oda, LocalDate giris, LocalDate cikis, int kisi)
+            throws OtelSistemiException {
         yukleGerekirse();
         tarihleriKontrolEt(giris, cikis);
 
         if (kisi <= 0 || kisi > oda.getKapasite()) {
             throw new OtelSistemiException("Kişi sayısı bu odanın kapasitesine uygun değil. En fazla "
-            + oda.getKapasite() + " kişi seçebilirsiniz.");
-        }   
+                    + oda.getKapasite() + " kişi seçebilirsiniz.");
+        }
 
         if (!odaMusaitMi(oda, giris, cikis)) {
             throw new OdaMusaitDegilException("Seçtiğiniz oda bu tarihlerde dolu. Başka bir oda veya tarih seçin.");
@@ -90,7 +92,6 @@ public class RezervasyonServisi implements RezervasyonDefteri {
         RezervasyonDosyasi.kaydet(rezervasyonlar);
         return yeni;
     }
-
 
     @Override
     public void iptalEt(int rezervasyonNo) throws OtelSistemiException {
@@ -140,16 +141,18 @@ public class RezervasyonServisi implements RezervasyonDefteri {
         for (Rezervasyon r : rezervasyonlar) {
             if (r.getOda().getOtelNo() == otel.getNo()) {
                 sonuc.add(r);
-                }
             }
-            return sonuc;
         }
-    private void tarihleriKontrolEt(LocalDate giris, LocalDate cikis) throws GecersizTarihException {
+        return sonuc;
+    }
+
+    public static void tarihleriKontrolEt(LocalDate giris, LocalDate cikis) throws GecersizTarihException {
         if (giris == null || cikis == null) {
             throw new GecersizTarihException("Giriş ve çıkış tarihlerini seçmelisiniz. Lütfen tarihleri kontrol edin.");
         }
         if (!cikis.isAfter(giris)) {
-            throw new GecersizTarihException("Giriş tarihi, çıkış tarihinden sonra veya aynı gün olamaz. Lütfen tarihleri kontrol edin.");
+            throw new GecersizTarihException(
+                    "Giriş tarihi, çıkış tarihinden sonra veya aynı gün olamaz. Lütfen tarihleri kontrol edin.");
         }
         if (giris.isBefore(LocalDate.now())) {
             throw new GecersizTarihException("Giriş tarihi bugünden önce olamaz. Lütfen tarihleri kontrol edin.");

@@ -124,16 +124,10 @@ public class OdaAramaController {
         String sehir = sehirKutusu.getValue();
         int kisi = kisiSpinner.getValue();
 
-        if (giris == null || cikis == null) {
-            Bildirim.hata("Tarihler seçilmedi. Giriş ve çıkış tarihini seçin.");
-            return;
-        }
-        if (!cikis.isAfter(giris)) {
-            Bildirim.hata("Çıkış tarihi girişten sonra olmalı. Tarihleri kontrol edin.");
-            return;
-        }
-        if (giris.isBefore(LocalDate.now())) {
-            Bildirim.hata("Giriş tarihi bugünden önce olamaz. Tarihleri kontrol edin.");
+        try {
+            RezervasyonServisi.tarihleriKontrolEt(giris, cikis);
+        } catch (GecersizTarihException e) {
+            Bildirim.hata(e.getMessage());
             return;
         }
         if (sehir == null) {
