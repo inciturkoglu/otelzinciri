@@ -19,7 +19,7 @@ public class RezervasyonServisi implements RezervasyonDefteri {
     public boolean odaMusaitMi(Oda oda, LocalDate giris, LocalDate cikis) {
         yukleGerekirse();
          for (Rezervasyon r : rezervasyonlar) {
-                    if (r.getOda().getOtelNo() == oda.getOtelNo() && r.getOda().getOdaNo() == oda.getOdaNo() && r.getDurum() == RezervasyonDurumu.AKTIF && 
+                    if (r.getOda().getOtelNo() == oda.getOtelNo() && r.getOda().getOdaNo() == oda.getOdaNo() && r.getDurum() != RezervasyonDurumu.IPTAL && 
                         giris.isBefore(r.getCikis()) && cikis.isAfter(r.getGiris())) {
                             return false;
                         }
@@ -52,7 +52,7 @@ public class RezervasyonServisi implements RezervasyonDefteri {
         int doluSayisi = 0;
         for (Rezervasyon r : rezervasyonlar) {
             if (r.getOda().getOtelNo() == otel.getNo()
-                    && r.getDurum() == RezervasyonDurumu.AKTIF
+                    && r.getDurum() != RezervasyonDurumu.IPTAL
                     && !gece.isBefore(r.getGiris())
                     && gece.isBefore(r.getCikis())) {
                 doluSayisi++;
