@@ -175,7 +175,22 @@ public class OdaAramaController {
         yap.getStyleClass().add("btn-vurgu");
         yap.setOnAction(e -> rezervasyonaGec(oda, giris, cikis, kisi));
 
-        VBox sag = new VBox(4, ustYazi, fiyat, bosluk2, yap);
+        Button dokum = new Button("Fiyat dökümü");
+        dokum.getStyleClass().add("btn-ikincil");
+        dokum.setOnAction(e -> {
+            secimiDoldur(oda, giris, cikis, kisi);
+            EkranYoneticisi.pencereAc(EkranYoneticisi.FIYAT_DOKUMU, "Fiyat dökümü");
+        });
+
+        Button otelDetay = new Button("Otel detayı");
+        otelDetay.getStyleClass().add("metin-baglanti");
+        otelDetay.setOnAction(e -> {
+            secimiDoldur(oda, giris, cikis, kisi);
+            Secim.seciliOtel = oda.getOtel();
+            EkranYoneticisi.ac(EkranYoneticisi.OTEL_DETAY);
+        });
+
+        VBox sag = new VBox(4, ustYazi, fiyat, bosluk2, yap, dokum, otelDetay);
         sag.getStyleClass().add("kocan");
 
         HBox kart = new HBox(fotoKutusu, orta, delik, sag);
@@ -202,11 +217,15 @@ public class OdaAramaController {
         };
     }
 
-    private void rezervasyonaGec(Oda oda, LocalDate giris, LocalDate cikis, int kisi) {
+    private void secimiDoldur(Oda oda, LocalDate giris, LocalDate cikis, int kisi) {
         Secim.seciliOda = oda;
         Secim.giris = giris;
         Secim.cikis = cikis;
         Secim.kisiSayisi = kisi;
+    }
+
+    private void rezervasyonaGec(Oda oda, LocalDate giris, LocalDate cikis, int kisi) {
+        secimiDoldur(oda, giris, cikis, kisi);
 
         if (EkranYoneticisi.girisGerekiyorMu(EkranYoneticisi.REZERVASYON_ONAY)) {
             return;
