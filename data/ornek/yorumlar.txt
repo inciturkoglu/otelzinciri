@@ -1,0 +1,20 @@
+1;ahmet;1;0;5;2026-01-18;Galata Kulesi'ne birkaç adım mesafede olması harikaydı. Çatı terasında kahvaltı yaparken Haliç manzarası unutulmazdı, personel çok ilgiliydi.
+2;elif;1;0;4;2026-04-05;Oda tertemiz ve dekorasyonu çok zevkliydi. Hafta sonu sokaktan hafif müzik sesi gelse de konumu ve spa alanı fazlasıyla telafi etti.
+3;mehmet;2;0;4;2026-02-14;Moda sahiline yürüyerek iki dakikada indik. Bisiklet kiralama imkanı ve sıcak atmosferiyle hafta sonu kaçamağı için birebir.
+4;zeynep;2;0;3;2026-06-21;Kahvaltı taze ve lezzetliydi ancak odamız biraz küçüktü. Yine de güler yüzlü ekip ve temiz ortam sayesinde memnun ayrıldık.
+5;can;3;0;5;2026-03-22;Boğaz kıyısında uyanıp özel iskelede kahve içmek inanılmaz bir deneyimdi. Her detay düşünülmüş, servis kusursuzdu.
+6;selin;3;0;5;2026-08-11;Yalının tarihi dokusu muhteşem korunmuş. Havuz ve spa bölümü çok sakindi, kesinlikle tekrar gelmek isteriz.
+7;burak;4;0;4;2026-02-28;İş seyahati için konakladım. Toplantı salonu ve Wi-Fi bağlantısı sorunsuzdu, Kordon'da akşam yürüyüşü yapmak çok iyi geldi.
+8;merve;4;0;2;2026-07-16;Konumu çok iyi ama girişte oda hazır olmadığı için epey bekledik. Klima da gece boyunca oldukça gürültülü çalıştı.
+9;deniz;5;0;5;2026-05-19;Begonviller içindeki taş odamız masal gibiydi. Havuz kenarı çok huzurluydu, Alaçatı merkezine yürüyerek ulaşmak büyük kolaylık.
+10;elif;5;0;4;2026-09-03;Sabah kahvaltısı ev yapımı reçellerle doluydu. Otopark bulmak biraz zor olsa da otelin ambiyansı ve temizliği harikaydı.
+11;ahmet;6;0;4;2026-04-26;Zeytin ağaçları arasında kuş sesleriyle uyanmak çok dinlendiriciydi. Köy kahvaltısı tek kelimeyle nefisti.
+12;burak;6;0;3;2026-10-12;Doğa ve sakinlik arayanlar için güzel bir yer. Akşamları bahçe aydınlatması biraz yetersizdi ve banyo suyu geç ısındı.
+13;zeynep;7;0;5;2026-05-08;Portakal ağaçlarının kokusu eşliğinde avluda oturmak çok keyifliydi. Kaleiçi'nin tarihi atmosferini tam anlamıyla hissettik.
+14;can;7;0;1;2026-08-29;Odamızda nem kokusu vardı ve rezervasyonda gördüğümüz odaya göre çok daha küçüktü. Resepsiyondaki çözüm yaklaşımı da yetersiz kaldı.
+15;selin;8;0;5;2026-07-04;Kendi plajından turkuaz suya girmek harikaydı. Dalış merkezi ekibi çok profesyoneldi, tatilimizin en güzel durağı oldu.
+16;mehmet;8;0;4;2026-09-18;Manzara ve akşam yemekleri şahaneydi. Plaj saatlerinde şezlong bulmak bazen zorlaştı ama genel deneyim çok kaliteliydi.
+17;merve;9;0;5;2026-03-14;Gün doğumunda terastan balonları izlemek rüya gibiydi. Mağara oda sıcak ve konforluydu, balon turu organizasyonunda da çok yardımcı oldular.
+18;deniz;9;0;5;2026-10-25;Kapadokya'da kaldığım en özel otel. Personel her sorumuzla sabırla ilgilendi, kahvaltı çeşitliliği de çok başarılıydı.
+19;can;10;0;4;2026-06-09;Uçhisar Kalesi'nin hemen altında çok huzurlu bir konak. Vadiye bakan terasta gün batımı izlemek çok güzeldi.
+20;ahmet;10;0;3;2026-11-15;Sessiz ve temiz bir taş otel, çalışanlar oldukça nazik. Kış sezonu olduğu için ısıtma akşam saatlerinde biraz geç devreye girdi.
