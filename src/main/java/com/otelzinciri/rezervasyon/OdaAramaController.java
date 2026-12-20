@@ -21,6 +21,7 @@ import com.otelzinciri.ortak.Format;
 import com.otelzinciri.ortak.Gorsel;
 import com.otelzinciri.ortak.Secim;
 import com.otelzinciri.ortak.Servisler;
+import com.otelzinciri.otel.Otel;
 import com.otelzinciri.otel.Oda;
 import com.otelzinciri.otel.OdaTipi;
 
@@ -129,7 +130,18 @@ public class OdaAramaController {
         HBox baslikSatiri = new HBox(10, baslik, tip);
         baslikSatiri.getStyleClass().add("ortala-sol");
 
-        Label detay = new Label(tipYazisi(oda.getTip()) + ", " + oda.getKapasite() + " kişilik");
+        // Otel yıldızı, semti ve ortalama puan
+        Otel otel = oda.getOtel();
+        String yildizlar = "★".repeat(otel.getYildiz());
+        String semtYazisi = otel.getSemt().isBlank() ? "" : " · " + otel.getSemt();
+        double puan = Servisler.yorum().ortalamaPuan(otel);
+        String puanYazisi = puan == 0
+                ? "Henüz puan yok"
+                : String.format("%.1f", puan).replace('.', ',') + " puan";
+        Label otelSatiri = new Label(yildizlar + semtYazisi + "  ·  " + puanYazisi);
+        otelSatiri.getStyleClass().add("soluk");
+
+        Label detay = new Label(oda.getKapasite() + " kişilik");
         detay.getStyleClass().add("soluk");
 
         FlowPane ozellikler = new FlowPane(6, 6);
@@ -141,7 +153,7 @@ public class OdaAramaController {
         Region bosluk = new Region();
         VBox.setVgrow(bosluk, Priority.ALWAYS);
 
-        VBox orta = new VBox(8, baslikSatiri, detay, bosluk, ozellikler);
+        VBox orta = new VBox(8, baslikSatiri, otelSatiri, detay, bosluk, ozellikler);
         orta.getStyleClass().add("sonuc-orta");
         HBox.setHgrow(orta, Priority.ALWAYS);
 
