@@ -1,11 +1,13 @@
 package com.otelzinciri.rezervasyon;
 
+import java.util.Comparator;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -14,6 +16,7 @@ import javafx.scene.layout.VBox;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.ArrayList;
 
 import com.otelzinciri.ortak.Bildirim;
 import com.otelzinciri.ortak.EkranYoneticisi;
@@ -49,8 +52,40 @@ public class OdaAramaController {
     private Label baslikEtiketi;
 
     @FXML
+    private ComboBox<String> odaTipiKutusu;
+
+    @FXML
+    private ComboBox<String> otelKutusu;
+
+    @FXML
+    private TextField enAzFiyatAlani;
+
+    @FXML
+    private TextField enCokFiyatAlani;
+
+    @FXML
+    private ComboBox<String> siralamaKutusu;
+
+    private List<Oda> sonOdalar = new ArrayList<>();
+
+    @FXML
     public void initialize() {
         sehirKutusu.getItems().addAll(Servisler.otel().sehirler());
+
+        sehirKutusu.valueProperty().addListener((gozlemci, eskiSehir, yeniSehir) -> {
+            otelleriDoldur(yeniSehir);
+        });
+
+        odaTipiKutusu.getItems().addAll("Tümü", "Standart", "Aile odası", "Suit");
+        odaTipiKutusu.setValue("Tümü");
+        odaTipiKutusu.valueProperty().addListener((gozlemci, eskiTip, yeniTip) -> filtrele());
+        otelKutusu.valueProperty().addListener((gozlemci, eskiOtel, yeniOtel) -> filtrele());
+        siralamaKutusu.valueProperty().addListener((gozlemci, eskiSira, yeniSira) -> filtrele());
+        enAzFiyatAlani.textProperty().addListener((gozlemci, eskiFiyat, yeniFiyat) -> filtrele());
+        enCokFiyatAlani.textProperty().addListener((gozlemci, eskiFiyat, yeniFiyat) -> filtrele());
+
+        siralamaKutusu.getItems().addAll("Önerilen", "Fiyat (artan)", "Fiyat (azalan)", "Puan", "Yıldız");
+        siralamaKutusu.setValue("Önerilen");
 
         if (Secim.seciliOtel != null) {
             sehirKutusu.setValue(Secim.seciliOtel.getSehir());
@@ -65,9 +100,21 @@ public class OdaAramaController {
             kisiSpinner.getValueFactory().setValue(Secim.kisiSayisi);
         }
 
+        otelleriDoldur(sehirKutusu.getValue());
         if (sehirKutusu.getValue() != null && Secim.giris != null && Secim.cikis != null) {
             ara();
         }
+    }
+
+    private void otelleriDoldur(String sehir) {
+        otelKutusu.getItems().clear();
+        otelKutusu.getItems().add("Tümü");
+        if (sehir != null) {
+            for (Otel otel : Servisler.otel().sehreGoreOteller(sehir)) {
+                otelKutusu.getItems().add(otel.getAd());
+            }
+        }
+        otelKutusu.setValue("Tümü");
     }
 
     @FXML
@@ -108,8 +155,68 @@ public class OdaAramaController {
             return;
         }
 
-        for (int i = 0; i < odalar.size(); i++) {
-            sonucKutusu.getChildren().add(kartOlustur(odalar.get(i), giris, cikis, kisi, i));
+        sonOdalar = odalar;
+        filtrele();
+    }
+
+    private void filtrele() {
+        String secilenTip = odaTipiKutusu.getValue();
+        String secilenOtel = otelKutusu.getValue();
+        LocalDate giris = girisTarihi.getValue();
+        LocalDate cikis = cikisTarihi.getValue();
+        int kisi = kisiSpinner.getValue();
+
+        double enAz = 0;
+        double enCok = Double.MAX_VALUE;
+        try {
+            if (!enAzFiyatAlani.getText().isBlank()) {
+                enAz = Double.parseDouble(enAzFiyatAlani.getText().trim());
+            }
+            if (!enCokFiyatAlani.getText().isBlank()) {
+                enCok = Double.parseDouble(enCokFiyatAlani.getText().trim());
+            }
+        } catch (NumberFormatException e) {
+            Bildirim.hata("Fiyat alanına sadece sayı yazın.");
+            return;
+        }
+
+        List<Oda> sonuc = new ArrayList<>();
+        for (Oda oda : sonOdalar) {
+            boolean tipUygun = secilenTip.equals("Tümü") || tipYazisi(oda.getTip()).equals(secilenTip);
+            boolean otelUygun = secilenOtel.equals("Tümü") || oda.getOtel().getAd().equals(secilenOtel);
+            double gecelik = gecelikFiyat(oda, giris, cikis);
+            boolean fiyatUygun = gecelik >= enAz && gecelik <= enCok;
+            if (tipUygun && otelUygun && fiyatUygun) {
+                sonuc.add(oda);
+            }
+        }
+
+        sirala(sonuc, giris, cikis);
+
+        sonucKutusu.getChildren().clear();
+        for (int i = 0; i < sonuc.size(); i++) {
+            sonucKutusu.getChildren().add(kartOlustur(sonuc.get(i), giris, cikis, kisi, i));
+        }
+    }
+
+    private double gecelikFiyat(Oda oda, LocalDate giris, LocalDate cikis) {
+        long gece = ChronoUnit.DAYS.between(giris, cikis);
+        return Servisler.fiyat().toplamFiyat(oda, giris, cikis) / gece;
+    }
+
+    private void sirala(List<Oda> liste, LocalDate giris, LocalDate cikis) {
+        String secim = siralamaKutusu.getValue();
+        Comparator<Oda> karsilastirici = switch (secim) {
+            case "Fiyat (artan)" -> Comparator.comparingDouble(oda -> gecelikFiyat(oda, giris, cikis));
+            case "Fiyat (azalan)" ->
+                Comparator.comparingDouble((Oda oda) -> gecelikFiyat(oda, giris, cikis)).reversed();
+            case "Puan" ->
+                Comparator.comparingDouble((Oda oda) -> Servisler.yorum().ortalamaPuan(oda.getOtel())).reversed();
+            case "Yıldız" -> Comparator.comparingInt((Oda oda) -> oda.getOtel().getYildiz()).reversed();
+            default -> null;
+        };
+        if (karsilastirici != null) {
+            liste.sort(karsilastirici);
         }
     }
 

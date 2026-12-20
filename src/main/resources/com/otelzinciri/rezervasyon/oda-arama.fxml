@@ -43,6 +43,31 @@
                     <Button text="Ara" styleClass="btn-birincil, btn-buyuk" onAction="#ara"/>
                 </HBox>
 
+                <!-- Süzgeç ve sıralama. OdaAramaController değişiklikleri dinleyip son arama sonucunu yeniden süzer ve dizer. -->
+                <HBox spacing="14" alignment="BOTTOM_LEFT">
+                    <VBox spacing="4">
+                        <Label styleClass="ust-etiket" text="ODA TİPİ"/>
+                        <ComboBox fx:id="odaTipiKutusu" prefWidth="150"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="ust-etiket" text="OTEL"/>
+                        <ComboBox fx:id="otelKutusu" prefWidth="170"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="ust-etiket" text="GECELİK FİYAT"/>
+                        <HBox spacing="6" alignment="CENTER_LEFT">
+                            <TextField fx:id="enAzFiyatAlani" promptText="en az ₺" prefWidth="95"/>
+                            <Label text="–"/>
+                            <TextField fx:id="enCokFiyatAlani" promptText="en çok ₺" prefWidth="95"/>
+                        </HBox>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox spacing="4">
+                        <Label styleClass="ust-etiket" text="SIRALA"/>
+                        <ComboBox fx:id="siralamaKutusu" prefWidth="180"/>
+                    </VBox>
+                </HBox>
+
                 <VBox fx:id="sonucKutusu" spacing="18"/>
             </VBox>
         </ScrollPane>
