@@ -3,7 +3,10 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<!-- Oda yönetimi (İnci): otel seç, odalarını tabloda gör, yeni oda ekle ya da seçili odayı sil.
+     Hatalı oda (aynı numara, 0 kapasite, negatif fiyat) GecersizOdaException ile reddedilir. -->
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.otel.OdaYonetimiController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
@@ -11,12 +14,77 @@
         <fx:include source="../ortak/yonetici-menu.fxml"/>
     </left>
     <center>
-        <VBox styleClass="icerik">
-            <Label styleClass="baslik" text="Otel ve oda yönetimi"/>
-            <Label styleClass="soluk" text="Otelleri ve odaları ekleyin, düzenleyin."/>
-            <VBox styleClass="kart">
-                <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (İnci)."/>
+        <ScrollPane fitToWidth="true" styleClass="sayfa">
+            <VBox styleClass="icerik">
+
+                <!-- Başlık + otel seçimi -->
+                <HBox spacing="12" alignment="BOTTOM_LEFT">
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label styleClass="ust-etiket" text="OTELLER VE ODALAR"/>
+                        <Label styleClass="baslik" text="Oda yönetimi"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="OTEL"/>
+                        <ComboBox fx:id="otelKutusu" prefWidth="210" onAction="#otelSecildi"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="16">
+                    <!-- Sol: seçili otelin odaları -->
+                    <VBox styleClass="kart" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label fx:id="otelBilgiEtiketi" styleClass="alt-baslik"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="odaSayisiEtiketi" styleClass="soluk"/>
+                        </HBox>
+                        <TableView fx:id="odaTablosu" prefHeight="380">
+                            <columns>
+                                <TableColumn fx:id="noSutunu" text="Oda" prefWidth="60"/>
+                                <TableColumn fx:id="tipSutunu" text="Tip" prefWidth="95"/>
+                                <TableColumn fx:id="kapasiteSutunu" text="Kişi" prefWidth="50"/>
+                                <TableColumn fx:id="fiyatSutunu" text="Taban fiyat" prefWidth="105"/>
+                                <TableColumn fx:id="ozellikSutunu" text="Özellikler" prefWidth="160"/>
+                            </columns>
+                        </TableView>
+                        <HBox alignment="CENTER_RIGHT">
+                            <Button styleClass="btn-tehlike" text="Seçili odayı sil" onAction="#odaSil"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Sağ: yeni oda formu -->
+                    <VBox styleClass="kart, kart-sari" prefWidth="270" minWidth="250">
+                        <VBox spacing="2">
+                            <Label styleClass="ust-etiket-koyu" text="YENİ ODA"/>
+                            <Label styleClass="alt-baslik" text="Odayı ekle"/>
+                        </VBox>
+                        <VBox spacing="4">
+                            <Label styleClass="form-etiket" text="ODA NUMARASI"/>
+                            <TextField fx:id="odaNoAlani" promptText="ör. 305"/>
+                        </VBox>
+                        <VBox spacing="4">
+                            <Label styleClass="form-etiket" text="TİP"/>
+                            <ComboBox fx:id="tipKutusu" maxWidth="Infinity"/>
+                        </VBox>
+                        <HBox spacing="10">
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label styleClass="form-etiket" text="KİŞİ"/>
+                                <TextField fx:id="kapasiteAlani" promptText="2"/>
+                            </VBox>
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label styleClass="form-etiket" text="GECELİK (₺)"/>
+                                <TextField fx:id="fiyatAlani" promptText="3200"/>
+                            </VBox>
+                        </HBox>
+                        <VBox spacing="4">
+                            <Label styleClass="form-etiket" text="ÖZELLİKLER"/>
+                            <TextField fx:id="ozellikAlani" promptText="Klima, TV, Balkon"/>
+                        </VBox>
+                        <Button styleClass="btn-birincil" text="Odayı ekle" maxWidth="Infinity" onAction="#odaEkle"/>
+                        <Label styleClass="soluk" wrapText="true"
+                               text="Aynı numara, 0 kişi ya da negatif fiyat girilirse oda eklenmez ve uyarı çıkar."/>
+                    </VBox>
+                </HBox>
             </VBox>
-        </VBox>
+        </ScrollPane>
     </center>
 </BorderPane>

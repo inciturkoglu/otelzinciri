@@ -3,7 +3,10 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<!-- Doluluk takvimi (İnci): seçilen otelin odaları × 14 gün. Hücreleri DolulukTakvimiController çizer;
+     her hücre RezervasyonDefteri.odaMusaitMi ile boş/dolu renklenir. -->
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.otel.DolulukTakvimiController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
@@ -11,12 +14,38 @@
         <fx:include source="../ortak/yonetici-menu.fxml"/>
     </left>
     <center>
-        <VBox styleClass="icerik">
-            <Label styleClass="baslik" text="Doluluk takvimi"/>
-            <Label styleClass="soluk" text="Odaların günlere göre doluluğu."/>
-            <VBox styleClass="kart">
-                <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (İnci)."/>
+        <ScrollPane fitToWidth="true" styleClass="sayfa">
+            <VBox styleClass="icerik">
+
+                <HBox spacing="12" alignment="BOTTOM_LEFT">
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label styleClass="ust-etiket" text="ODA ODA DOLULUK"/>
+                        <Label styleClass="baslik" text="Doluluk takvimi"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label styleClass="form-etiket" text="OTEL"/>
+                        <ComboBox fx:id="otelKutusu" prefWidth="210" onAction="#otelSecildi"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="kart">
+                    <!-- Tarih gezintisi + renk açıklaması -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button styleClass="btn-ikon" text="‹" onAction="#oncekiHafta"/>
+                        <Label fx:id="araligiEtiketi" styleClass="alt-baslik"/>
+                        <Button styleClass="btn-ikon" text="›" onAction="#sonrakiHafta"/>
+                        <Button styleClass="metin-baglanti" text="Bugün" onAction="#bugun"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label styleClass="takvim-hucre, takvim-dolu"/>
+                        <Label styleClass="soluk" text="Dolu"/>
+                        <Label styleClass="takvim-hucre, takvim-bos"/>
+                        <Label styleClass="soluk" text="Boş"/>
+                    </HBox>
+
+                    <!-- Satırlar: odalar, sütunlar: günler; en alt satır o günün doluluk yüzdesi -->
+                    <GridPane fx:id="takvimIzgarasi" hgap="4" vgap="4"/>
+                </VBox>
             </VBox>
-        </VBox>
+        </ScrollPane>
     </center>
 </BorderPane>

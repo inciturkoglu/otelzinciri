@@ -78,4 +78,8 @@ public class Otel {
     public void odaEkle(Oda oda) {
         odalar.add(oda);
     }
+
+    public void odaSil(Oda oda) {
+        odalar.remove(oda);
+    }
 }

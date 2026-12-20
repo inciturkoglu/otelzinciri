@@ -118,6 +118,31 @@ public class OtelDosyasi {
         return oda;
     }
 
+    /** Bütün otellerin odalarını odalar.txt'ye yazar: otelNo;odaNo;TIP;kapasite;fiyat;özellikler */
+    public void odalariKaydet(List<Otel> oteller) throws OtelSistemiException {
+        List<String> satirlar = new ArrayList<>();
+        for (Otel otel : oteller) {
+            for (Oda oda : otel.getOdalar()) {
+                satirlar.add(otel.getNo() + ";" + oda.getOdaNo() + ";" + oda.getTip() + ";"
+                        + oda.getKapasite() + ";" + fiyatYazisi(oda.getTabanFiyat()) + ";"
+                        + String.join(",", oda.getOzellikler()));
+            }
+        }
+        try {
+            Files.write(VeriKlasoru.dosya(ODA_DOSYASI), satirlar, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new OtelSistemiException("Odalar kaydedilemedi. Veri dosyasını kontrol edin.");
+        }
+    }
+
+    /** 3200.0 → "3200", 3250.5 → "3250.5" (dosyadaki diğer satırlarla aynı biçim) */
+    private String fiyatYazisi(double fiyat) {
+        if (fiyat == Math.floor(fiyat)) {
+            return String.valueOf((long) fiyat);
+        }
+        return String.valueOf(fiyat);
+    }
+
     // ---------- Ortak ----------
 
     private List<String> satirlariOku(String dosyaAdi) throws OtelSistemiException {
