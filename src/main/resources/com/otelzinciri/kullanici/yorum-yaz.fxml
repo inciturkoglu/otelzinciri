@@ -10,7 +10,7 @@
 
     <VBox spacing="4">
         <Label styleClass="ust-etiket" text="DEĞERLENDİRME"/>
-        <Label styleClass="baslik" text="Konaklamanızı değerlendirin"/>
+        <Label styleClass="baslik" text="Konaklamanızı değerlendirin" wrapText="true"/>
         <Label fx:id="otelBilgiEtiketi" styleClass="soluk"/>
     </VBox>
 

@@ -62,9 +62,9 @@
 
                 <!-- Grafik + tablolar -->
                 <HBox spacing="16" prefHeight="400">
-                    <VBox styleClass="kart" prefWidth="360" minWidth="300">
+                    <VBox styleClass="kart" prefWidth="380" minWidth="340">
                         <Label styleClass="alt-baslik" text="Otel otel gelir"/>
-                        <BarChart fx:id="gelirGrafigi" legendVisible="false" VBox.vgrow="ALWAYS">
+                        <BarChart fx:id="gelirGrafigi" legendVisible="false" categoryGap="8" barGap="2" VBox.vgrow="ALWAYS">
                             <xAxis>
                                 <CategoryAxis fx:id="otelEkseni"/>
                             </xAxis>
@@ -74,7 +74,7 @@
                         </BarChart>
                     </VBox>
 
-                    <VBox styleClass="kart" HBox.hgrow="ALWAYS">
+                    <VBox styleClass="kart" HBox.hgrow="ALWAYS" prefWidth="420">
                         <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
                             <Tab text="Otellere göre">
                                 <TableView fx:id="otelTablosu">

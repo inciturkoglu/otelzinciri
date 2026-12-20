@@ -14,14 +14,14 @@
         </VBox>
 
         <Label styleClass="soluk" textOverrun="CLIP" maxWidth="Infinity"
-               text="- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -"/>
+               text="- - - - - - - - - - - - - - - - - - - - - -"/>
 
         <Label fx:id="odaBilgiEtiketi" wrapText="true"/>
         <Label fx:id="tarihAraligiEtiketi" styleClass="soluk" wrapText="true"/>
         <Label fx:id="tabanFiyatEtiketi" styleClass="soluk" wrapText="true"/>
 
         <Label styleClass="soluk" textOverrun="CLIP" maxWidth="Infinity"
-               text="- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -"/>
+               text="- - - - - - - - - - - - - - - - - - - - - -"/>
 
         <!-- Her gece: tarih · tutar, altında uygulanan kurallar -->
         <ScrollPane fitToWidth="true" maxHeight="250" hbarPolicy="NEVER">
@@ -29,7 +29,7 @@
         </ScrollPane>
 
         <Label styleClass="soluk" textOverrun="CLIP" maxWidth="Infinity"
-               text="= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = ="/>
+               text="= = = = = = = = = = = = = = = = = = = = = ="/>
 
         <HBox alignment="CENTER_LEFT">
             <Label styleClass="alt-baslik" text="TOPLAM"/>
