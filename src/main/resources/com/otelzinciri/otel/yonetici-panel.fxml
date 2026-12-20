@@ -3,7 +3,10 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<!-- Yönetici paneli: zincirin bugünkü özeti.
+     Boş VBox'ları ve fx:id'li Label'ları YoneticiPanelController doldurur. -->
+<BorderPane styleClass="sayfa" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.otelzinciri.otel.YoneticiPanelController">
     <top>
         <fx:include source="../ortak/ust-bar.fxml"/>
     </top>
@@ -11,12 +14,74 @@
         <fx:include source="../ortak/yonetici-menu.fxml"/>
     </left>
     <center>
-        <VBox styleClass="icerik">
-            <Label styleClass="baslik" text="Yönetici paneli"/>
-            <Label styleClass="soluk" text="Otellerin genel durumu."/>
-            <VBox styleClass="kart">
-                <Label styleClass="bos-durum" text="Bu ekran hazırlanıyor (İnci)."/>
+        <ScrollPane fitToWidth="true" styleClass="sayfa">
+            <VBox styleClass="icerik">
+
+                <!-- Tarih + başlık -->
+                <VBox spacing="2">
+                    <Label fx:id="tarihEtiketi" styleClass="ust-etiket"/>
+                    <Label styleClass="baslik" text="Bugün zincirde neler var?"/>
+                </VBox>
+
+                <!-- Dört özet kartı. İçteki VBox, yazıları birbirine yakın tutmak için. -->
+                <HBox spacing="16">
+                    <VBox styleClass="kart, kart-fume" HBox.hgrow="ALWAYS" prefWidth="180" maxWidth="Infinity">
+                        <VBox spacing="2">
+                            <Label styleClass="ust-etiket-acik" text="BU GECE DOLULUK"/>
+                            <Label fx:id="dolulukEtiketi" styleClass="fiyat-dev"/>
+                            <Label styleClass="soluk" text="dolu oda oranı"/>
+                        </VBox>
+                        <ProgressBar fx:id="dolulukCubugu" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox styleClass="kart, kart-mavi" HBox.hgrow="ALWAYS" prefWidth="180" maxWidth="Infinity" rotate="-1.5">
+                        <VBox spacing="2">
+                            <Label styleClass="ust-etiket-koyu" text="BUGÜN GİRİŞ"/>
+                            <Label fx:id="girisSayisiEtiketi" styleClass="fiyat-dev"/>
+                            <Label text="misafir bekleniyor"/>
+                        </VBox>
+                    </VBox>
+
+                    <VBox styleClass="kart, kart-sari" HBox.hgrow="ALWAYS" prefWidth="260" maxWidth="Infinity">
+                        <VBox spacing="2">
+                            <Label styleClass="ust-etiket-koyu" text="BU AYIN GELİRİ"/>
+                            <Label fx:id="gelirEtiketi" styleClass="baslik"/>
+                            <Label text="iptal edilenler hariç"/>
+                        </VBox>
+                    </VBox>
+
+                    <VBox styleClass="kart, kart-pembe" HBox.hgrow="ALWAYS" prefWidth="180" maxWidth="Infinity" rotate="1.5">
+                        <VBox spacing="2">
+                            <Label styleClass="ust-etiket-koyu" text="ZİNCİR"/>
+                            <Label fx:id="otelSayisiEtiketi" styleClass="fiyat-dev"/>
+                            <Label fx:id="odaSayisiEtiketi"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Alt kısım: solda otel otel doluluk, sağda bugün gelenler -->
+                <HBox spacing="22">
+                    <VBox styleClass="kart" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <HBox spacing="12" alignment="BASELINE_LEFT">
+                            <Label styleClass="alt-baslik" text="Otel otel doluluk"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="enDoluEtiketi" styleClass="vurgu-italik"/>
+                        </HBox>
+                        <!-- Her otel için bir satır: ad · çubuk · yüzde (Java ekler) -->
+                        <VBox fx:id="dolulukListesi" spacing="9"/>
+                        <Label styleClass="soluk" text="Erik renkli çubuk: %80'in üstü, dolmak üzere."/>
+                    </VBox>
+
+                    <VBox styleClass="kart" prefWidth="300" minWidth="260">
+                        <Label styleClass="alt-baslik" text="Bugün gelenler"/>
+                        <!-- Her giriş için bir satır: müşteri · otel ve oda (Java ekler) -->
+                        <VBox fx:id="gelenlerListesi" spacing="10"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Button styleClass="metin-baglanti" text="Oda yönetimine git →" onAction="#odaYonetiminiAc"/>
+                    </VBox>
+                </HBox>
+
             </VBox>
-        </VBox>
+        </ScrollPane>
     </center>
 </BorderPane>
