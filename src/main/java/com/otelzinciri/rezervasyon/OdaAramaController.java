@@ -100,11 +100,19 @@ public class OdaAramaController {
         if (Secim.kisiSayisi > 0) {
             kisiSpinner.getValueFactory().setValue(Secim.kisiSayisi);
         }
+        if (sehirKutusu.getValue() == null && !sehirKutusu.getItems().isEmpty()) {
+            sehirKutusu.setValue(sehirKutusu.getItems().get(0));
+        }
+        if (girisTarihi.getValue() == null) {
+            girisTarihi.setValue(LocalDate.now().plusDays(7));
+        }
+        if (cikisTarihi.getValue() == null) {
+            cikisTarihi.setValue(girisTarihi.getValue().plusDays(3));
+        }
 
         otelleriDoldur(sehirKutusu.getValue());
-        if (sehirKutusu.getValue() != null && Secim.giris != null && Secim.cikis != null) {
-            ara();
-        }
+        ara();
+
     }
 
     private void otelleriDoldur(String sehir) {
