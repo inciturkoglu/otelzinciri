@@ -1650,7 +1650,6 @@
     -fx-background-color: #505154;
     -fx-background-radius: 22;
     -fx-padding: 10;
-    -fx-rotate: -1.5;
     -fx-effect: dropshadow(gaussian, rgba(28, 20, 24, 0.45), 50, 0, 0, 24);
 }
 
