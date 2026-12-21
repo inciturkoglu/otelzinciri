@@ -18,3 +18,48 @@
 18;deniz;9;0;5;2026-10-25;Kapadokya'da kaldığım en özel otel. Personel her sorumuzla sabırla ilgilendi, kahvaltı çeşitliliği de çok başarılıydı.
 19;can;10;0;4;2026-06-09;Uçhisar Kalesi'nin hemen altında çok huzurlu bir konak. Vadiye bakan terasta gün batımı izlemek çok güzeldi.
 20;ahmet;10;0;3;2026-11-15;Sessiz ve temiz bir taş otel, çalışanlar oldukça nazik. Kış sezonu olduğu için ısıtma akşam saatlerinde biraz geç devreye girdi.
+21;emre;1;0;5;2025-10-04;Her şey mükemmeldi, teşekkürler!
+22;gizem;1;0;4;2026-06-13;Teras manzarası için bile gelinir. Odalar biraz dar ama İstanbul'un göbeğinde bu normal sayılır.
+23;oguz;1;0;5;2026-09-27;Resepsiyondaki Hande Hanım sayesinde doğum günü sürprizimiz çok güzel geçti. Odaya küçük bir pasta bile göndermişler.
+24;irem;1;0;3;2025-12-20;Konum harika, fiyat biraz yüksek.
+25;kerem;1;0;5;2026-11-29;Kuleyi pencereden görerek uyandık. Bir dahaki İstanbul ziyaretimizde yine burada kalacağız.
+26;ece;2;0;5;2026-05-24;Moda'da yaşıyormuş gibi hissettik. Sabah sahilde yürüyüş, akşam küçük barlar; otel de tam bu havaya uygun, samimi ve rahat.
+27;tolga;2;0;4;2025-09-07;Köpeğimizle kalabileceğimiz nadir otellerden. Su kabı ve minder bile hazırlamışlar.
+28;buse;2;0;5;2026-10-18;Tatlı, küçük, temiz. Bayıldım.
+29;hakan;2;0;4;2026-03-08;Fiyatına göre gayet iyi. Kahvaltı çeşidi biraz daha artabilir.
+30;nazli;3;0;5;2026-07-19;Balayımızı burada geçirdik. Odamıza Boğaz'a bakan bir akşam yemeği kurdular, hayatımın en güzel akşamlarından biriydi. Spa'daki masajı da mutlaka deneyin.
+31;serkan;3;0;4;2025-11-15;Çok şık bir yer ama otopark girişi dar, büyük araçla zorlandık.
+32;damla;3;0;5;2026-04-11;Kusursuz.
+33;emre;3;0;4;2026-12-06;Kışın da ayrı güzel. Havuz kapalıydı ama şömineli salonda Boğaz'ı izlemek buna değdi.
+34;elif;3;0;5;2025-08-23;Özel iskeleden tekneyle Ortaköy'e gittik, otel ayarladı. Bu kadar ilgili bir ekip görmedim.
+35;irem;4;0;4;2026-01-24;Toplantı için geldim, işimi gördü. Kahvaltı erken saatte başlıyor, bu çok iyi.
+36;oguz;4;0;3;2026-08-15;Ortalama bir şehir oteli. Temiz ama odada hiçbir özel dokunuş yok, biraz yorgun görünüyor.
+37;gizem;4;0;5;2026-05-02;Körfeze bakan odayı isteyin! Gün batımında balkon muhteşem. Kordon'a 1 dakika.
+38;tolga;4;0;4;2025-10-25;Personel güler yüzlü, otopark ücretsiz. Tekrar tercih ederim.
+39;kerem;5;0;5;2026-07-05;Taş evin serinliği Ağustos sıcağında bile klimaya gerek bırakmadı. Kahvaltıdaki ev yapımı börekler unutulmaz.
+40;buse;5;0;4;2026-08-30;Havuz küçük ama huzurlu.
+41;hakan;5;0;4;2025-09-20;Sörf için gelmiştik, eşyalarımızı koymak için depo verdiler. Akşamları merkez biraz kalabalık oluyor ama otelin içi sessizdi.
+42;nazli;5;0;5;2026-06-06;Çok romantik bir otel, bisikletle yel değirmenlerine gittik. Fotoğraflardakinden bile güzel.
+43;ece;5;0;3;2026-09-12;Güzel ama bayram döneminde fiyatlar çok yüksekti. Bu paraya oda biraz daha büyük olabilirdi.
+44;damla;6;0;5;2026-10-03;Şarap tadımı ve köy kahvaltısı... Şehirden kaçmak isteyen herkese tavsiye ederim.
+45;serkan;6;0;4;2026-05-16;Yol biraz virajlı ama manzara her şeye değiyor.
+46;emre;6;0;5;2025-11-01;Sonbaharda gittik, bağlar sarı kırmızıydı. Sahibi Ayten Teyze'nin elinden ayva tatlısı yedik, hâlâ aklımda.
+47;gizem;7;0;4;2026-02-21;Avlu çok güzel, oda temiz. Sadece akşamları sokaktan biraz ses geliyor.
+48;irem;7;0;5;2026-10-31;Kaleiçi'nde kalınacak tek yer!
+49;oguz;7;0;4;2025-07-12;Havuz küçük ama serin, yazın çok işe yaradı. Limana yürüyerek 5 dakika, akşamları tekne turlarına katılmak çok kolaydı.
+50;hakan;7;0;4;2026-04-18;Temiz ve merkezi. Kahvaltı standart.
+51;kerem;8;0;5;2025-08-09;İlk defa dalış yaptım, eğitmenler çok sabırlıydı. Akşam restoranda yediğimiz levrek de harikaydı.
+52;nazli;8;0;5;2026-08-22;Su o kadar berrak ki dibini görüyorsunuz. Cennet gibi.
+53;tolga;8;0;4;2026-06-27;Merdivenler çok fazla, yaşlı ebeveynlerimiz biraz zorlandı. Onun dışında her şey çok iyiydi.
+54;buse;8;0;5;2025-09-14;Eylül'de gidin, hem deniz sıcak hem de kalabalık yok.
+55;damla;8;0;4;2026-10-10;Spa güzel, odalar ferah. Wi-Fi denize yakın odalarda biraz zayıftı.
+56;emre;9;0;5;2026-04-25;Balonları terastan izlemek için 5'te kalkmaya değdi!
+57;ece;9;0;4;2025-12-27;Mağara oda çok etkileyici ama kışın sabahları biraz serin oluyor, ekstra battaniye istedik, hemen getirdiler.
+58;serkan;9;0;5;2026-09-06;Eşime evlilik teklifi etmek istediğimi söyledim, terası çiçeklerle süslediler ve balonlar havalanırken yüzüğü verdim. Ekibe sonsuz teşekkürler.
+59;gizem;9;0;5;2026-07-11;Hayatımda gördüğüm en güzel kahvaltı.
+60;oguz;9;0;4;2026-11-08;Çok güzel bir otel. Fiyatı yüksek ama Göreme'de bu manzaraya başka yerde bu kalitede ulaşmak zor.
+61;irem;9;0;5;2026-03-28;Her şey on numara. Balon turunu da otel üzerinden ayarladık, kolay oldu.
+62;buse;10;0;5;2026-05-30;Kale manzarası ve sessizlik... Kitap okumak için ideal.
+63;kerem;10;0;4;2025-10-18;Odalar temiz ve sıcak. Akşam yemeği seçeneği olsa daha iyi olurdu.
+64;nazli;10;0;4;2026-12-13;Kar yağarken vadiyi izledik, çok huzurluydu. Isıtma bu sefer sorunsuzdu.
+65;hakan;10;0;5;2026-08-16;Göreme'nin kalabalığından uzak, sakin ve çok şirin bir otel. Personel her gün nereye gitmemiz gerektiğini anlattı.

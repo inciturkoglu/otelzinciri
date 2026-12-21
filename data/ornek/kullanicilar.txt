@@ -8,3 +8,15 @@ MUSTERI;selin;selin123;Selin Arslan;selin@ornek.com
 MUSTERI;burak;burak123;Burak Koç;burak@ornek.com
 MUSTERI;merve;merve123;Merve Çelik;merve@ornek.com
 MUSTERI;deniz;deniz123;Deniz Öztürk;deniz@ornek.com
+MUSTERI;emre;emre123;Emre Yıldız;emre@ornek.com
+MUSTERI;gizem;gizem123;Gizem Aksoy;gizem@ornek.com
+MUSTERI;oguz;oguz123;Oğuz Kara;oguz@ornek.com
+MUSTERI;irem;irem123;İrem Polat;irem@ornek.com
+MUSTERI;kerem;kerem123;Kerem Doğan;kerem@ornek.com
+MUSTERI;ece;ece123;Ece Kurt;ece@ornek.com
+MUSTERI;tolga;tolga123;Tolga Erdem;tolga@ornek.com
+MUSTERI;buse;buse123;Buse Yalçın;buse@ornek.com
+MUSTERI;hakan;hakan123;Hakan Güneş;hakan@ornek.com
+MUSTERI;nazli;nazli123;Nazlı Ateş;nazli@ornek.com
+MUSTERI;serkan;serkan123;Serkan Uçar;serkan@ornek.com
+MUSTERI;damla;damla123;Damla Tekin;damla@ornek.com
