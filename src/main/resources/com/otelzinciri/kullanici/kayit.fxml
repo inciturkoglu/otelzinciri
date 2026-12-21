@@ -18,8 +18,8 @@
         <HBox styleClass="pasaport" maxWidth="840" maxHeight="620" minHeight="600">
             <VBox styleClass="pasaport-sol" minWidth="400" maxWidth="400">
                 <Label styleClass="ust-etiket-acik" text="YENİ PASAPORT"/>
-                <Label styleClass="pasaport-logo" text="Otel"/>
-                <Label styleClass="pasaport-logo-italik" text="Zinciri">
+                <Label styleClass="pasaport-logo" text="Nar"/>
+                <Label styleClass="pasaport-logo-italik" text="Otelleri">
                     <VBox.margin><Insets top="-14"/></VBox.margin>
                 </Label>
                 <StackPane VBox.vgrow="ALWAYS" alignment="CENTER_LEFT">
