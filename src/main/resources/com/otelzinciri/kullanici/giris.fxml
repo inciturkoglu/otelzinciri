@@ -17,8 +17,8 @@
         <HBox styleClass="pasaport" maxWidth="840" maxHeight="540" minHeight="520">
             <VBox styleClass="pasaport-sol" minWidth="400" maxWidth="400">
                 <Label styleClass="ust-etiket-acik" text="SEYAHAT PASAPORTU"/>
-                <Label styleClass="pasaport-logo" text="Otel"/>
-                <Label styleClass="pasaport-logo-italik" text="Zinciri">
+                <Label styleClass="pasaport-logo" text="Nar"/>
+                <Label styleClass="pasaport-logo-italik" text="Otelleri">
                     <VBox.margin><Insets top="-14"/></VBox.margin>
                 </Label>
                 <StackPane VBox.vgrow="ALWAYS" alignment="CENTER_LEFT">
@@ -54,7 +54,7 @@
                 </Button>
                 <Button styleClass="metin-baglanti" text="Pasaportun yok mu? Kayıt ol" maxWidth="Infinity" onAction="#kayitEkraniniAc"/>
                 <Region VBox.vgrow="ALWAYS"/>
-                <Label styleClass="mrz" text="P&lt;TUR&lt;&lt;OTEL&lt;ZINCIRI&lt;&lt;&lt;&lt;&lt;&lt;"/>
+                <Label styleClass="mrz" text="P&lt;TUR&lt;&lt;NAR&lt;OTELLERI&lt;&lt;&lt;&lt;&lt;&lt;"/>
             </VBox>
         </HBox>
 </StackPane>

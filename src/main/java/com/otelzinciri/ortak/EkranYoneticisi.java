@@ -28,7 +28,7 @@ public class EkranYoneticisi {
     public static final String BILET = "rezervasyon/bilet.fxml";
     public static final String YORUM_YAZ = "kullanici/yorum-yaz.fxml";
 
-    private static final String BASLIK = "Otel Zinciri";
+    private static final String BASLIK = "Nar Otelleri";
     private static final double GENISLIK = 1100;
     private static final double YUKSEKLIK = 720;
 

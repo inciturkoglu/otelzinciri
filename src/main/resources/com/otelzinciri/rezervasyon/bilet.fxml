@@ -20,7 +20,7 @@
                 <HBox fx:id="biletKarti" maxWidth="900">
                     <VBox styleClass="bilet-govde" HBox.hgrow="ALWAYS">
                         <HBox alignment="CENTER_LEFT">
-                            <Label styleClass="alt-baslik" text="Otel Zinciri"/>
+                            <Label styleClass="alt-baslik" text="Nar Otelleri"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <Label styleClass="ust-etiket" text="KONAKLAMA KARTI"/>
                         </HBox>

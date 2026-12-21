@@ -237,7 +237,7 @@
                 </HBox>
 
                 <HBox styleClass="alt-bilgi">
-                    <Label styleClass="logo-buyuk, acik-yazi" text="Otel Zinciri"/>
+                    <Label styleClass="logo-buyuk, acik-yazi" text="Nar Otelleri"/>
                     <Region HBox.hgrow="ALWAYS"/>
                     <Label styleClass="acik-yazi" text="İstanbul · İzmir · Antalya · Kapadokya"/>
                 </HBox>
