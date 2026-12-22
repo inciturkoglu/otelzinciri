@@ -18,6 +18,9 @@ import javafx.scene.layout.VBox;
 
 public class YoneticiPanelController
 {
+    /** Kart taşmasın diye "Bugün gelenler" listesinde gösterilen en fazla misafir sayısı. */
+    private static final int EN_FAZLA_GELEN = 7;
+
     @FXML private Label tarihEtiketi;
     @FXML private Label dolulukEtiketi;
     @FXML private ProgressBar dolulukCubugu;
@@ -139,12 +142,18 @@ public class YoneticiPanelController
     {
         LocalDate bugun = LocalDate.now();
         gelenlerListesi.getChildren().clear();
+        int gelenSayisi = 0;
 
         for (Otel otel : Servisler.otel().otelleriGetir())
         {
             for (Rezervasyon r : Servisler.rezervasyon().oteldekiRezervasyonlar(otel))
             {
                 if (r.getDurum() == RezervasyonDurumu.IPTAL || !r.getGiris().equals(bugun))
+                {
+                    continue;
+                }
+                gelenSayisi++;
+                if (gelenSayisi > EN_FAZLA_GELEN)
                 {
                     continue;
                 }
@@ -161,6 +170,13 @@ public class YoneticiPanelController
                 satir.setAlignment(Pos.CENTER_LEFT);
                 gelenlerListesi.getChildren().add(satir);
             }
+        }
+
+        if (gelenSayisi > EN_FAZLA_GELEN)
+        {
+            Label fazlasi = new Label("+ " + (gelenSayisi - EN_FAZLA_GELEN) + " misafir daha");
+            fazlasi.getStyleClass().add("soluk");
+            gelenlerListesi.getChildren().add(fazlasi);
         }
 
         if (gelenlerListesi.getChildren().isEmpty())

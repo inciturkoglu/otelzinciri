@@ -9,7 +9,7 @@
 
     <VBox styleClass="fis" minWidth="400" maxWidth="400">
         <VBox alignment="CENTER" spacing="2">
-            <Label styleClass="ust-etiket-koyu" text="OTEL ZİNCİRİ"/>
+            <Label styleClass="ust-etiket-koyu" text="NAR OTELLERİ"/>
             <Label styleClass="alt-baslik" text="FİYAT DÖKÜMÜ"/>
         </VBox>
 

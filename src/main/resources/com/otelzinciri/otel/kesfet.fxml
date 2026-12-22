@@ -229,7 +229,7 @@
                                 <Label styleClass="harf, harf-koyu" text="D"/>
                                 <VBox spacing="2">
                                     <Label styleClass="alt-baslik" text="Biletini al"/>
-                                    <Label styleClass="soluk" text="Rezervasyon numaran hazır. Dolu odalar için bekleme listesi de var."/>
+                                    <Label styleClass="soluk" text="Rezervasyon numaran hazır, konaklama kartın Rezervasyonlarım ekranında."/>
                                 </VBox>
                             </HBox>
                         </VBox>
